@@ -98,10 +98,13 @@
   .nav button{font:inherit;color:var(--ink);background:none;border:1px solid var(--line);padding:8px 14px;cursor:pointer}
   .nav button:hover{background:var(--ink);color:var(--paper)}
   .nav button:disabled{opacity:.3;pointer-events:none}
+  .support{margin-top:70px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-family:var(--mono);font-size:.72rem;color:var(--muted)}
+  .support img{display:block;height:28px;width:auto}
   .wip{margin:22px 0 0;padding:9px 12px;border-left:3px solid var(--blue);font-family:var(--mono);font-size:.72rem;line-height:1.6;color:var(--ink);background:color-mix(in srgb,var(--blue) 9%,transparent)}
   .wip b{color:var(--blue);font-weight:600;margin-right:6px}
   .soon{margin-top:56px;font-family:var(--mono);font-size:.74rem;color:var(--muted)}
 
+  .support+footer{margin-top:28px}
   footer{margin-top:110px;padding-top:14px;border-top:1px solid var(--line);display:flex;justify-content:space-between;
     font-family:var(--mono);font-size:.66rem;color:var(--muted)}
 
@@ -147,6 +150,7 @@
   <div class="nav"><button id="prev" type="button">← prev</button><span id="count">01 / 02</span><button id="next" type="button">next →</button></div>
 
   <p class="soon">&gt; more soon_</p>
+  <div class="support"><span>// like what I do? you can support me</span><a href="https://ko-fi.com/K8L129VI21" target="_blank" rel="noopener"><img src="https://ko-fi.com/img/githubbutton_sm.svg" alt="Support me on Ko-fi"></a></div>
   <footer><span>© 2026 iuer0</span><span>iuer0.com/lab</span></footer>
 </div>
 
