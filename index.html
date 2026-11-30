@@ -343,8 +343,8 @@
     <p>[ click to enter ]</p>
   </div></div>
   <div id="musicCtl">
-    <span id="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><button id="musicBtn">[ so: on ]</button>
-    <span id="volLbl">vol</span><input type="range" id="vol" min="0" max="100" step="1" aria-label="Volum"><span id="volVal"></span>
+    <span id="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><button id="musicBtn">[ sound: on ]</button>
+    <span id="volLbl">vol</span><input type="range" id="vol" min="0" max="100" step="1" aria-label="Volume"><span id="volVal"></span>
   </div>
   <div id="yt"></div>
   <audio id="audio" loop preload="auto"></audio>
@@ -483,7 +483,7 @@ CONFIG.links.forEach(l => {
     a.addEventListener("click", e => {
       e.preventDefault();
       navigator.clipboard?.writeText(l.copy);
-      a.classList.add("copied"); a.querySelector("span").textContent = "copiat!";
+      a.classList.add("copied"); a.querySelector("span").textContent = "copied!";
       setTimeout(() => { a.classList.remove("copied"); a.querySelector("span").textContent = l.label; }, 1400);
     });
   } else {
@@ -558,9 +558,9 @@ window.onYouTubeIframeAPIReady = () => {
       onReady: () => { ytReady = true; player.setVolume(0); if (wantPlay) startSong(); },
       onError: e => {
         // 2 = ID incorrecte · 100 = vídeo no existeix · 101/150 = el propietari no deixa incrustar-lo · 153 = pàgina oberta com a arxiu
-        const why = { 2:"id", 5:"html5", 100:"no existeix", 101:"no incrustable", 150:"no incrustable", 153:"obre-la per http" }[e.data] || e.data;
+        const why = { 2:"id", 5:"html5", 100:"not found", 101:"not embeddable", 150:"not embeddable", 153:"open via http" }[e.data] || e.data;
         $("musicCtl").style.display = "flex";
-        $("musicBtn").textContent = `[ so: error ${e.data} · ${why} ]`;
+        $("musicBtn").textContent = `[ sound: error ${e.data} · ${why} ]`;
         console.warn("YouTube error", e.data, why);
       }
     }
@@ -601,7 +601,7 @@ $("enter").addEventListener("click", () => {
     // si el navegador (sobretot al mòbil) bloqueja l'àudio, ho diu i es pot activar amb un toc
     setTimeout(() => {
       if (player && ytReady && player.getPlayerState && player.getPlayerState() !== 1 && $("musicBtn").textContent.indexOf("error") < 0)
-        $("musicBtn").textContent = "[ toca per activar el so ]";
+        $("musicBtn").textContent = "[ tap to enable sound ]";
     }, 2500);
   }
 });
@@ -610,7 +610,7 @@ const kick = () => {
   if (useFile || !player || !ytReady || !wantPlay) return;
   if (player.getPlayerState && player.getPlayerState() !== 1){
     startSong();
-    $("musicBtn").textContent = "[ so: on ]";
+    $("musicBtn").textContent = "[ sound: on ]";
   }
 };
 document.addEventListener("pointerdown", kick);
@@ -629,22 +629,22 @@ vol.addEventListener("input", e => {
   setVol(e.target.value);
   // si estava silenciat i puges el volum, es torna a activar
   if (+e.target.value > 0){
-    if (useFile && audio.muted){ audio.muted = false; $("musicBtn").textContent = "[ so: on ]"; }
-    if (!useFile && player && ytReady && muted){ player.unMute(); muted = false; $("musicBtn").textContent = "[ so: on ]"; }
+    if (useFile && audio.muted){ audio.muted = false; $("musicBtn").textContent = "[ sound: on ]"; }
+    if (!useFile && player && ytReady && muted){ player.unMute(); muted = false; $("musicBtn").textContent = "[ sound: on ]"; }
   }
 });
 $("musicBtn").addEventListener("click", () => {
   if (useFile){
     if (audio.paused){ audio.play(); audio.muted = false; }
     else audio.muted = !audio.muted;
-    $("musicBtn").textContent = audio.muted ? "[ so: off ]" : "[ so: on ]";
+    $("musicBtn").textContent = audio.muted ? "[ sound: off ]" : "[ sound: on ]";
     return;
   }
   if (!player || !ytReady) return;
-  if (player.getPlayerState && player.getPlayerState() !== 1){ player.unMute(); player.playVideo(); muted = false; $("musicBtn").textContent = "[ so: on ]"; return; }
+  if (player.getPlayerState && player.getPlayerState() !== 1){ player.unMute(); player.playVideo(); muted = false; $("musicBtn").textContent = "[ sound: on ]"; return; }
   muted = !muted;
   muted ? player.mute() : player.unMute();
-  $("musicBtn").textContent = muted ? "[ so: off ]" : "[ so: on ]";
+  $("musicBtn").textContent = muted ? "[ sound: off ]" : "[ sound: on ]";
 });
 
 $("cstatus").textContent = CONFIG.lang;
