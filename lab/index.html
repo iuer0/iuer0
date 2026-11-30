@@ -42,10 +42,25 @@
   .top nav a:hover,.top nav button:hover{color:var(--ink)}
 
   /* intro */
-  .intro{padding:72px 0 48px}
+  .intro{padding:72px 0 48px;display:flex;gap:40px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap}
+  .intro-main{flex:1 1 380px}
   h1{font-weight:900;font-size:clamp(3rem,10vw,5.6rem);letter-spacing:-.06em;line-height:.95}
   h1 i{font-style:normal;color:var(--blue)}
   .intro p{font-family:var(--mono);font-size:.78rem;color:var(--muted);margin-top:18px;max-width:46ch;line-height:1.7}
+
+  .spec{flex:0 0 250px;position:relative;border:1px solid var(--line);background:var(--card);padding:30px 16px 14px;font-family:var(--mono);font-size:.66rem}
+  .spec::before,.spec::after{content:"";position:absolute;width:6px;height:6px;background:var(--ink)}
+  .spec::before{left:-3px;top:-3px} .spec::after{right:-3px;bottom:-3px}
+  .spec-h{position:absolute;left:16px;top:10px;color:var(--muted);letter-spacing:.08em}
+  .spec-n{position:absolute;right:16px;top:10px;color:var(--blue);letter-spacing:.08em}
+  .spec dl div{display:flex;justify-content:space-between;gap:14px;padding:7px 0;border-bottom:1px dashed var(--soft)}
+  .spec dt{color:var(--muted)} .spec dd{color:var(--ink);text-align:right}
+  .spec .dot{display:inline-block;width:6px;height:6px;margin-right:7px;background:var(--blue);vertical-align:1px;animation:blink 1.4s steps(2,jump-none) infinite}
+  @keyframes blink{50%{opacity:.2}}
+  .spec-bar{margin-top:12px;height:10px;opacity:.8;
+    background:repeating-linear-gradient(90deg,var(--ink) 0 1px,transparent 1px 3px,var(--ink) 3px 5px,transparent 5px 6px,var(--ink) 6px 7px,transparent 7px 10px)}
+  @media (prefers-reduced-motion:reduce){.spec .dot{animation:none}}
+  @media (max-width:640px){.intro{padding:48px 0 36px}.spec{flex:1 1 100%}}
 
   /* tabs + deck */
   .tabs{display:flex;gap:0;border-bottom:1px solid var(--line);overflow-x:auto}
@@ -109,8 +124,20 @@
   </header>
 
   <section class="intro">
+    <div class="intro-main">
     <h1>lab<i>.</i></h1>
     <p>// I'm iuer0, an IT student into networking and cybersecurity. This is where I put the personal projects I build while learning: small, and always a work in progress.</p>
+    </div>
+    <aside class="spec" aria-label="lab summary">
+      <span class="spec-h">// lab.status</span><span class="spec-n">v0.1</span>
+      <dl>
+        <div><dt>projects</dt><dd id="specN">02</dd></div>
+        <div><dt>status</dt><dd><i class="dot"></i>in progress</dd></div>
+        <div><dt>focus</dt><dd>networking · security</dd></div>
+        <div><dt>stack</dt><dd>html · css · js</dd></div>
+      </dl>
+      <div class="spec-bar"></div>
+    </aside>
   </section>
 
   <p class="wip" role="note"><b>[ wip ]</b>This page is under construction and is not in its final version yet.</p>
@@ -161,6 +188,7 @@ const PROJECTS = [
 
 const esc = s => s.replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]));
 const pad = n => String(n).padStart(2, "0");
+document.getElementById("specN").textContent = pad(PROJECTS.length);
 const track = document.getElementById("track"), tabs = document.getElementById("tabs");
 track.innerHTML = PROJECTS.map((p, i) => `
   <article class="slide" data-i="${i}" aria-label="${esc(p.title)}">
