@@ -45,9 +45,9 @@
   .sky{position:fixed;z-index:0;left:50%;top:50%;
     width:min(780px,92vw);height:min(500px,66vh);
     transform:translate(-44%,-54%);overflow:hidden;
-    background:linear-gradient(172deg,#1c66db 0%,#4f98f2 42%,#a9d1ff 78%,#e8f3ff 100%)}
+    background:radial-gradient(rgba(11,15,23,.55) .9px,transparent 1.4px) 0 0/37px 41px,radial-gradient(rgba(11,15,23,.35) .7px,transparent 1.2px) 13px 19px/53px 47px,linear-gradient(172deg,#1c66db 0%,#4f98f2 42%,#a9d1ff 78%,#e8f3ff 100%)}
   .sky.small{width:min(230px,30vw);height:min(150px,18vh);transform:translate(150%,95%);
-    background:linear-gradient(180deg,#2f7cf6,#9cc9ff)}
+    background:radial-gradient(rgba(11,15,23,.55) .9px,transparent 1.4px) 0 0/37px 41px,radial-gradient(rgba(11,15,23,.35) .7px,transparent 1.2px) 13px 19px/53px 47px,linear-gradient(180deg,#2f7cf6,#9cc9ff)}
   .cloud{position:absolute;border-radius:50%;background:#fff;filter:blur(26px);opacity:.7;
     animation:drift linear infinite}
   @keyframes drift{from{transform:translateX(-30px)}to{transform:translateX(60px)}}
@@ -225,9 +225,9 @@
 
   /* ---------- capa maximalista ---------- */
   .sky.tall{width:min(150px,14vw);height:min(420px,52vh);transform:translate(-330%,-88%);
-    background:linear-gradient(180deg,#e8f3ff,#4f98f2 55%,#1c66db)}
+    background:radial-gradient(rgba(11,15,23,.55) .9px,transparent 1.4px) 0 0/37px 41px,radial-gradient(rgba(11,15,23,.35) .7px,transparent 1.2px) 13px 19px/53px 47px,linear-gradient(180deg,#e8f3ff,#4f98f2 55%,#1c66db)}
   .sky.strip{width:min(520px,46vw);height:26px;transform:translate(-20%,560%);
-    background:linear-gradient(90deg,#1c66db,#7fb6ff 60%,transparent)}
+    background:radial-gradient(rgba(11,15,23,.55) .9px,transparent 1.4px) 0 0/37px 41px,radial-gradient(rgba(11,15,23,.35) .7px,transparent 1.2px) 13px 19px/53px 47px,linear-gradient(90deg,#1c66db,#7fb6ff 60%,transparent)}
   .frame{position:fixed;z-index:1;border:1px solid var(--frame);pointer-events:none}
   .frame.f1{width:min(820px,94vw);height:min(540px,70vh);left:50%;top:50%;transform:translate(-47%,-51%)}
   .frame.f2{width:min(260px,32vw);height:min(170px,22vh);left:50%;top:50%;transform:translate(138%,84%);border-style:dashed}
