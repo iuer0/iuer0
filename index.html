@@ -217,11 +217,10 @@
   #eq.on i:nth-child(4){animation-duration:.75s}
   #eq.on i:nth-child(5){animation-duration:.95s}
   @keyframes eq{0%{height:2px}100%{height:11px}}
-  /* cursor de HUD (només amb ratolí) */
+  /* cursor de HUD (només amb ratolí); amb vora blanca perquè es vegi sobre qualsevol fons */
   @media (hover:hover) and (pointer:fine){
-    html,body{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cg stroke='%230b0f17' stroke-width='1.5'%3E%3Cpath d='M12 1v7M12 16v7M1 12h7M16 12h7'/%3E%3C/g%3E%3Crect x='10.5' y='10.5' width='3' height='3' fill='%232f7cf6'/%3E%3C/svg%3E") 12 12, crosshair}
-    a,button,#enter,#vol,[role=button]{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cg fill='none' stroke='%232f7cf6' stroke-width='1.5'%3E%3Cpath d='M1 7V1h6M17 1h6v6M23 17v6h-6M7 23H1v-6'/%3E%3C/g%3E%3Crect x='9.5' y='9.5' width='5' height='5' fill='%232f7cf6'/%3E%3C/svg%3E") 12 12, pointer}
-    html.dark,html.dark body{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cg stroke='%23e2e9f4' stroke-width='1.5'%3E%3Cpath d='M12 1v7M12 16v7M1 12h7M16 12h7'/%3E%3C/g%3E%3Crect x='10.5' y='10.5' width='3' height='3' fill='%232f7cf6'/%3E%3C/svg%3E") 12 12, crosshair}
+    html,body{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cpath d='M12 1v7M12 16v7M1 12h7M16 12h7' stroke='%23fff' stroke-width='3.5'/%3E%3Cpath d='M12 1v7M12 16v7M1 12h7M16 12h7' stroke='%230b0f17' stroke-width='1.5'/%3E%3Crect x='9.5' y='9.5' width='5' height='5' fill='%23fff'/%3E%3Crect x='10.5' y='10.5' width='3' height='3' fill='%232f7cf6'/%3E%3C/svg%3E") 12 12, crosshair}
+    a,button,#enter,#vol,#musicBtn,[role=button]{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cpath d='M1.5 7.5v-6h6M16.5 1.5h6v6M22.5 16.5v6h-6M7.5 22.5h-6v-6' fill='none' stroke='%23fff' stroke-width='4'/%3E%3Cpath d='M1.5 7.5v-6h6M16.5 1.5h6v6M22.5 16.5v6h-6M7.5 22.5h-6v-6' fill='none' stroke='%230b0f17' stroke-width='2'/%3E%3Crect x='8.5' y='8.5' width='7' height='7' fill='%23fff' stroke='%230b0f17' stroke-width='1.5'/%3E%3C/svg%3E") 12 12, pointer !important}
   }
 
   /* ---------- capa maximalista ---------- */
@@ -654,8 +653,12 @@ async function lanyard(){
   if (!CONFIG.discordId) return;
   try{
     const j = await (await fetch(`https://api.lanyard.rest/v1/users/${CONFIG.discordId}`)).json();
-    if (!j.success) return;
-    const d = j.data;
+    if (j.success) presence(j.data);
+  }catch(e){}
+}
+// pinta l'estat (arriba per HTTP o pel WebSocket)
+function presence(d){
+  try{
     if (FORCE) d.discord_status = FORCE;
     setTheme(d.discord_status);
     const col = { online:"#23a55a", idle:"#f0b232", dnd:"#f23f43", offline:"#9aa3af" };
@@ -679,7 +682,27 @@ async function lanyard(){
     act.style.display = rows.length ? "flex" : "none";
   }catch(e){}
 }
-lanyard(); setInterval(lanyard, 30000);
+// temps real: WebSocket de Lanyard (op 2 = subscriure's, op 3 = heartbeat, op 0 = esdeveniments)
+let wsLive = false;
+function lanyardSocket(){
+  if (!CONFIG.discordId || !("WebSocket" in window)) return;
+  let ws, hb;
+  try{ ws = new WebSocket("wss://api.lanyard.rest/socket"); }catch(e){ return; }
+  ws.onmessage = ev => {
+    let m; try{ m = JSON.parse(ev.data); }catch(e){ return; }
+    if (m.op === 1){
+      ws.send(JSON.stringify({ op: 2, d: { subscribe_to_id: CONFIG.discordId } }));
+      clearInterval(hb);
+      hb = setInterval(() => { if (ws.readyState === 1) ws.send(JSON.stringify({ op: 3 })); }, m.d.heartbeat_interval);
+    } else if (m.op === 0 && (m.t === "INIT_STATE" || m.t === "PRESENCE_UPDATE")){
+      wsLive = true; presence(m.d);
+    }
+  };
+  ws.onclose = () => { wsLive = false; clearInterval(hb); setTimeout(lanyardSocket, 4000); };   // es reconnecta sol
+  ws.onerror = () => { try{ ws.close(); }catch(e){} };
+}
+lanyard(); lanyardSocket();
+setInterval(() => { if (!wsLive) lanyard(); }, 30000);   // reserva si el socket no va
 // barra de progrés de Spotify: es mou cada segon amb les marques de temps que dona Discord
 function fmt(ms){ const t = Math.max(0, Math.floor(ms / 1000)); return Math.floor(t / 60) + ":" + String(t % 60).padStart(2, "0"); }
 setInterval(() => {
@@ -695,7 +718,6 @@ setInterval(() => {
   if (useFile) on = !audio.paused && !audio.muted;
   else if (player && ytReady && player.getPlayerState) on = player.getPlayerState() === 1 && !muted;
   $("eq").classList.toggle("on", on);
-  document.documentElement.classList.toggle("dark", N > .5);
 }, 400);
 
 // --- fons: cintes de cristall/crom ---
