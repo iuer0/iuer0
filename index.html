@@ -28,7 +28,7 @@
     --paper:#f5f7fa;
     --muted:#6b7686;
     --oninv:#fff; --card:rgba(255,255,255,.84); --solid:#fff;
-    --dots:rgba(11,15,23,.16); --frame:rgba(11,15,23,.55); --ghost:rgba(11,15,23,.13);
+    --dots:rgba(11,15,23,.16); --frame:rgba(11,15,23,.55); --ghost:rgba(11,15,23,.30); --ghostfill:rgba(11,15,23,.035);
     --n:0; --d:0;
     --mono:'JetBrains Mono',ui-monospace,monospace;
     --sans:'Inter','Helvetica Neue',Helvetica,Arial,sans-serif;
@@ -233,8 +233,8 @@
   .frame.f2{width:min(260px,32vw);height:min(170px,22vh);left:50%;top:50%;transform:translate(138%,84%);border-style:dashed}
   .frame.f3{width:120px;height:120px;left:6%;top:58%;border-color:rgba(47,124,246,.7)}
   .ghost{position:fixed;z-index:0;left:-2vw;bottom:-6vw;font-family:var(--sans);font-weight:900;
-    font-size:24vw;letter-spacing:.01em;line-height:.8;color:transparent;
-    -webkit-text-stroke:1px var(--ghost);pointer-events:none;user-select:none}
+    font-size:24vw;letter-spacing:.01em;line-height:.8;color:var(--ghostfill);
+    -webkit-text-stroke:1.5px var(--ghost);pointer-events:none;user-select:none}
   .ruler{position:fixed;z-index:2;left:0;right:0;top:0;height:9px;pointer-events:none;opacity:.6;
     background:repeating-linear-gradient(90deg,var(--ink) 0 1px,transparent 1px 10px),
                repeating-linear-gradient(90deg,var(--ink) 0 1px,transparent 1px 50px);
@@ -436,7 +436,7 @@ const PAL = {   // [dia, nit] en rgba
   muted:[[107,118,134,1],[133,146,168,1]],  oninv:[[255,255,255,1],[6,10,20,1]],
   card:[[255,255,255,.84],[44,66,112,.8],[10,16,30,.78]],  solid:[[255,255,255,1],[48,72,120,1],[12,19,35,1]],
   dots:[[11,15,23,.16],[150,180,230,.16]],  frame:[[11,15,23,.55],[170,195,235,.35]],
-  ghost:[[11,15,23,.13],[170,200,255,.12]]
+  ghost:[[11,15,23,.30],[170,200,255,.30]], ghostfill:[[11,15,23,.035],[170,200,255,.045]]
 };
 const THEMES = { online:[0,0], dnd:[1,1], idle:[1,0], offline:[1,0] };
 const lerp = (a, b, t) => a + (b - a) * t;
