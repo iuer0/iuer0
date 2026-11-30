@@ -16,7 +16,7 @@ My personal page, basically a digital introduction: it gathers my social network
 
 | Night | Day |
 |---|---|
-| ![Night scheme](lab/img/site-night.jpg) | ![Day scheme](lab/img/site-day.jpg) |
+| ![Night scheme](lab/img/site-night-v2.jpg) | ![Day scheme](lab/img/site-day-v2.jpg) |
 
 ## How it works
 
