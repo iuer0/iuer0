@@ -654,8 +654,12 @@ async function lanyard(){
   if (!CONFIG.discordId) return;
   try{
     const j = await (await fetch(`https://api.lanyard.rest/v1/users/${CONFIG.discordId}`)).json();
-    if (!j.success) return;
-    const d = j.data;
+    if (j.success) presence(j.data);
+  }catch(e){}
+}
+// pinta l'estat (arriba per HTTP o pel WebSocket)
+function presence(d){
+  try{
     if (FORCE) d.discord_status = FORCE;
     setTheme(d.discord_status);
     const col = { online:"#23a55a", idle:"#f0b232", dnd:"#f23f43", offline:"#9aa3af" };
@@ -679,7 +683,27 @@ async function lanyard(){
     act.style.display = rows.length ? "flex" : "none";
   }catch(e){}
 }
-lanyard(); setInterval(lanyard, 30000);
+// temps real: WebSocket de Lanyard (op 2 = subscriure's, op 3 = heartbeat, op 0 = esdeveniments)
+let wsLive = false;
+function lanyardSocket(){
+  if (!CONFIG.discordId || !("WebSocket" in window)) return;
+  let ws, hb;
+  try{ ws = new WebSocket("wss://api.lanyard.rest/socket"); }catch(e){ return; }
+  ws.onmessage = ev => {
+    let m; try{ m = JSON.parse(ev.data); }catch(e){ return; }
+    if (m.op === 1){
+      ws.send(JSON.stringify({ op: 2, d: { subscribe_to_id: CONFIG.discordId } }));
+      clearInterval(hb);
+      hb = setInterval(() => { if (ws.readyState === 1) ws.send(JSON.stringify({ op: 3 })); }, m.d.heartbeat_interval);
+    } else if (m.op === 0 && (m.t === "INIT_STATE" || m.t === "PRESENCE_UPDATE")){
+      wsLive = true; presence(m.d);
+    }
+  };
+  ws.onclose = () => { wsLive = false; clearInterval(hb); setTimeout(lanyardSocket, 4000); };   // es reconnecta sol
+  ws.onerror = () => { try{ ws.close(); }catch(e){} };
+}
+lanyard(); lanyardSocket();
+setInterval(() => { if (!wsLive) lanyard(); }, 30000);   // reserva si el socket no va
 // barra de progrés de Spotify: es mou cada segon amb les marques de temps que dona Discord
 function fmt(ms){ const t = Math.max(0, Math.floor(ms / 1000)); return Math.floor(t / 60) + ":" + String(t % 60).padStart(2, "0"); }
 setInterval(() => {
