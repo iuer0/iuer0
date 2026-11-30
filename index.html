@@ -178,9 +178,7 @@
 
   .foot{display:flex;justify-content:space-between;align-items:center;margin-top:16px;
     font-family:var(--mono);font-size:.58rem;color:var(--muted)}
-  .lablink{color:inherit;text-decoration:none;border-bottom:1px solid currentColor}
-  .lablink:hover{color:var(--ink)}
-  .barcode{width:90px;height:12px;
+  .barcode{flex:1;min-width:0;margin-left:14px;height:12px;
     background:repeating-linear-gradient(90deg,var(--ink) 0 1px,transparent 1px 3px,var(--ink) 3px 5px,transparent 5px 6px,var(--ink) 6px 7px,transparent 7px 10px)}
 
   /* ---------- entrada ---------- */
@@ -256,6 +254,13 @@
   .tagbox.t1{top:13%;left:31%}
   .tagbox.t2{bottom:11%;right:27%}
   .tagbox.t3{top:47%;left:4%}
+  .labbtn{position:fixed;z-index:3;bottom:17%;right:12%;display:flex;align-items:stretch;font-family:var(--mono);font-size:.66rem;
+    text-decoration:none;color:var(--ink);background:var(--paper);border:1px solid var(--ink);box-shadow:3px 3px 0 var(--blue);
+    transition:transform .15s,box-shadow .15s;-webkit-tap-highlight-color:transparent}
+  .labbtn b{background:var(--ink);color:var(--oninv);padding:7px 9px;font-weight:600;letter-spacing:.1em}
+  .labbtn span{padding:7px 11px;white-space:nowrap}
+  .labbtn:hover,.labbtn:focus-visible{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--blue)}
+  .labbtn:active{transform:translate(1px,1px);box-shadow:1px 1px 0 var(--blue)}
   .blocks{position:fixed;z-index:2;display:grid;grid-template-columns:repeat(6,8px);gap:3px;pointer-events:none}
   .blocks i{display:block;width:8px;height:8px;background:var(--ink)}
   .blocks i:nth-child(3n){background:var(--blue)} .blocks i:nth-child(4n+1){background:transparent;border:1px solid var(--ink)}
@@ -293,6 +298,9 @@
     .card{padding:18px 16px 14px}
   }
   @media (max-width:640px){
+    .labbtn{bottom:calc(40px + env(safe-area-inset-bottom));right:auto;left:50%;transform:translateX(-50%)}
+    .labbtn:hover,.labbtn:focus-visible,.labbtn:active{transform:translateX(-50%)}
+    body{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
     .sky.tall,.sky.strip,.frame.f2,.frame.f3,.ghost,.vtext,.halftone,.tagbox,.blocks{display:none}
     .sky{transform:translate(-50%,-50%);height:72vh;height:72dvh}
     .sky.small,.log,.vbar,.cross{display:none}
@@ -334,6 +342,7 @@
   <div class="vtext">iuer0.com — music &amp; networking — node_00 — 2026</div>
   <div class="tagbox t1"><b>LAYER</b><span>01/07</span></div>
   <div class="tagbox t2"><b>SIGNAL</b><span>stable</span></div>
+  <a class="labbtn" href="lab/"><b>LAB</b><span>check out my projects ! →</span></a>
   <div class="tagbox t3"><b>RX</b><span id="rx">0 kb/s</span></div>
   <div class="blocks b1"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
   <div class="blocks b2"><i></i><i></i><i></i><i></i><i></i><i></i></div>
@@ -371,7 +380,7 @@
       <p class="typed"><span id="typed"></span><span class="cursor"></span></p>
       <div class="activity" id="activity"></div>
       <nav class="links" id="links"></nav>
-      <div class="foot"><span>© 2026 iuer0 · <a class="lablink" href="lab/">lab →</a></span><div class="barcode"></div></div>
+      <div class="foot"><span>© 2026 iuer0</span><div class="barcode"></div></div>
     </main>
   </div>
 
