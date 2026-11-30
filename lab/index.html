@@ -141,11 +141,12 @@ const PROJECTS = [
   {
     id: "iuer0-com", title: "iuer0.com", badge: "personal page · open source", kind: "personal page", year: "2026", ver: "live",
     tags: ["html", "css", "javascript", "canvas", "lanyard"],
-    desc: "My personal landing page: a single self-contained file with an animated wireframe scene, a music player and a live status. The colours change with my Discord presence (day when online, dusk when busy, night when away) and it shows what I'm playing or listening to in real time.",
+    desc: "My personal biolink and cover letter: one self-contained HTML file with no frameworks and no build step. A wireframe scene of glass towers and a chrome sphere sits behind a HUD-style card, and the whole palette follows my Discord status in real time.",
     points: [
-      "Discord presence over a WebSocket (Lanyard), with the theme blending smoothly between states.",
-      "Canvas scene: perspective floor, glass towers, chrome sphere and ribbons that follow the cursor.",
-      "Hosted on GitHub Pages with a custom domain."
+      "Live status through Lanyard (WebSocket with a polling fallback): day when I'm online, dusk when busy, night when away, with a smooth blend between them.",
+      "Shows what I'm playing or listening to right now, plus ambient music with its own volume control.",
+      "Canvas scene drawn by hand (perspective floor, towers, sphere); only the ribbons react to the cursor, so it stays calm.",
+      "Respects reduced motion, has a custom HUD cursor, and is hosted on GitHub Pages with my own domain."
     ],
     shots: [
       ["img/site-night.jpg", "Night scheme"],
