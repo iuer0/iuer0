@@ -83,6 +83,8 @@
   .nav button{font:inherit;color:var(--ink);background:none;border:1px solid var(--line);padding:8px 14px;cursor:pointer}
   .nav button:hover{background:var(--ink);color:var(--paper)}
   .nav button:disabled{opacity:.3;pointer-events:none}
+  .wip{margin:22px 0 0;padding:9px 12px;border-left:3px solid var(--blue);font-family:var(--mono);font-size:.72rem;line-height:1.6;color:var(--ink);background:color-mix(in srgb,var(--blue) 9%,transparent)}
+  .wip b{color:var(--blue);font-weight:600;margin-right:6px}
   .soon{margin-top:56px;font-family:var(--mono);font-size:.74rem;color:var(--muted)}
 
   footer{margin-top:110px;padding-top:14px;border-top:1px solid var(--line);display:flex;justify-content:space-between;
@@ -110,6 +112,8 @@
     <h1>lab<i>.</i></h1>
     <p>// projects and experiments. small things I build while learning networking, systems and a bit of design.</p>
   </section>
+
+  <p class="wip" role="note"><b>[ wip ]</b>This page is under construction and is not in its final version yet.</p>
 
   <div class="tabs" id="tabs" role="tablist"></div>
   <section class="deck" id="deck" aria-roledescription="carousel"><div class="track" id="track"></div></section>
