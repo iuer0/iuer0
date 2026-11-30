@@ -254,13 +254,20 @@
   .tagbox.t1{top:13%;left:31%}
   .tagbox.t2{bottom:11%;right:27%}
   .tagbox.t3{top:47%;left:4%}
-  .labbtn{position:fixed;z-index:3;bottom:17%;right:12%;display:flex;align-items:stretch;font-family:var(--mono);font-size:.66rem;
-    text-decoration:none;color:var(--ink);background:var(--paper);border:1px solid var(--ink);box-shadow:3px 3px 0 var(--blue);
+  .labbtn{position:fixed;z-index:3;bottom:17%;right:12%;display:flex;align-items:stretch;font-family:var(--mono);font-size:.7rem;
+    text-decoration:none;color:#fff;background:var(--blue);border:1px solid var(--ink);box-shadow:4px 4px 0 var(--ink);
     transition:transform .15s,box-shadow .15s;-webkit-tap-highlight-color:transparent}
-  .labbtn b{background:var(--ink);color:var(--oninv);padding:7px 9px;font-weight:600;letter-spacing:.1em}
-  .labbtn span{padding:7px 11px;white-space:nowrap}
-  .labbtn:hover,.labbtn:focus-visible{transform:translate(-2px,-2px);box-shadow:5px 5px 0 var(--blue)}
-  .labbtn:active{transform:translate(1px,1px);box-shadow:1px 1px 0 var(--blue)}
+  .labbtn::after{content:"";position:absolute;inset:-1px;border:1px solid var(--blue);pointer-events:none;animation:labping 2.4s ease-out infinite}
+  @keyframes labping{0%{transform:scale(1);opacity:.9}70%,100%{transform:scale(1.22,1.7);opacity:0}}
+  .labbtn b{background:var(--ink);color:var(--oninv);padding:9px 10px;font-weight:600;letter-spacing:.1em;display:flex;align-items:center;gap:7px}
+  .labbtn b::before{content:"";width:6px;height:6px;background:var(--blue);animation:labblink 1.1s steps(2,jump-none) infinite}
+  @keyframes labblink{50%{opacity:0}}
+  .labbtn span{padding:9px 13px;white-space:nowrap;font-weight:500}
+  .labbtn em{font-style:normal;display:inline-block;animation:labarrow 1.3s ease-in-out infinite}
+  @keyframes labarrow{50%{transform:translateX(5px)}}
+  .labbtn i{position:absolute;top:-9px;right:10px;font-style:normal;font-size:.5rem;letter-spacing:.14em;padding:1px 5px;background:var(--paper);color:var(--ink);border:1px solid var(--ink)}
+  .labbtn:hover,.labbtn:focus-visible{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
+  .labbtn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
   .blocks{position:fixed;z-index:2;display:grid;grid-template-columns:repeat(6,8px);gap:3px;pointer-events:none}
   .blocks i{display:block;width:8px;height:8px;background:var(--ink)}
   .blocks i:nth-child(3n){background:var(--blue)} .blocks i:nth-child(4n+1){background:transparent;border:1px solid var(--ink)}
@@ -276,7 +283,7 @@
     #musicBtn{padding:10px 4px}
   }
   @media (prefers-reduced-motion:reduce){
-    .cloud,.live,.cursor,.wrap.show,#enter .bar,#enter p,#eq i{animation:none}
+    .cloud,.live,.cursor,.wrap.show,#enter .bar,#enter p,#eq i,.labbtn::after,.labbtn b::before,.labbtn em{animation:none}
     .wrap{opacity:1;transform:none}
     #enter .bar{width:100%}
   }
@@ -342,7 +349,7 @@
   <div class="vtext">iuer0.com — music &amp; networking — node_00 — 2026</div>
   <div class="tagbox t1"><b>LAYER</b><span>01/07</span></div>
   <div class="tagbox t2"><b>SIGNAL</b><span>stable</span></div>
-  <a class="labbtn" href="lab/"><b>LAB</b><span>check out my projects ! →</span></a>
+  <a class="labbtn" href="lab/"><i>NEW</i><b>LAB</b><span>check out my projects ! <em>→</em></span></a>
   <div class="tagbox t3"><b>RX</b><span id="rx">0 kb/s</span></div>
   <div class="blocks b1"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
   <div class="blocks b2"><i></i><i></i><i></i><i></i><i></i><i></i></div>
