@@ -409,8 +409,9 @@ const CONFIG = {
   ],
   tags: ["ensopit"],          // la resta (available / afk) s'afegeix sola segons Discord
   discordId: "620169027612049409",            // la teva ID de Discord (via Lanyard) per l'estat en directe
+  bpm: 0,                   // opcional: tempo de la cançó (ex: 72) perquè les barres vagin més ajustades al ritme; 0 = ritme orgànic
   music: "",                // un mp3 teu a la mateixa carpeta, ex: "music.mp3" (té prioritat sobre YouTube)
-  youtube: "uhwtQqGkepA",   // ID del vídeo de YouTube per a la música (buit = sense música)
+  youtube: "YZMwZJjagjA",   // ID del vídeo de YouTube per a la música (buit = sense música)
   volume: 100,              // volum inicial de la barra, 0-100
   master: 0.3,              // volum general: la barra al 100 sona al 30% real
   // url = obre un enllaç · copy = copia el text al porta-retalls (per a IDs sense pàgina pública)
@@ -894,6 +895,35 @@ function hudArt(t){
 
 // --- escena 3D de filferro: terra en perspectiva, torres de vidre, esfera cromada en gàbia ---
 const TOWERS = [[-7,13,2.2,9,2],[-4,10,1.6,6,1.6],[4.5,11,1.8,7.5,1.8],[7.5,14,2.4,10,2.2],[0,16,2,11,2]];
+// --- barres de so sobre l'horitzó ---
+// YouTube no deixa llegir l'àudio de la pàgina, així que les barres són una simulació: es mouen només mentre sona la música
+let eqOn = false, eqLvl = 0, eqLast = 0;
+function eqPoll(now){
+  if (now - eqLast < 250) return; eqLast = now;
+  try{
+    if (useFile) eqOn = !audio.paused && !audio.muted && CONFIG.volume > 0;
+    else eqOn = !!(player && ytReady && player.getPlayerState && player.getPlayerState() === 1 && !muted && CONFIG.volume > 0);
+  }catch(e){ eqOn = false; }
+}
+function eqBars(t, hy){
+  eqPoll(t * 1000);
+  eqLvl += ((eqOn ? 1 : 0) - eqLvl) * (eqOn ? .06 : .05);
+  const bw = MOBILE ? 4 : 5, gap = MOBILE ? 3 : 4, step = bw + gap, n = Math.floor(W / step);
+  const maxH = H * (MOBILE ? .07 : .11), bps = (CONFIG.bpm || 78) / 60;
+  const beat = Math.pow(.5 + .5 * Math.cos(t * Math.PI * 2 * bps), 3);
+  ctx.fillStyle = C.hz;
+  for (let i = 0; i < n; i++){
+    const v = (Math.sin(t * 1.7 + i * .45) + Math.sin(t * 2.9 + i * .21 + 1.3) + Math.sin(t * .9 + i * .9)) / 3;   // -1..1
+    const r = .5 + .5 * Math.sin(i * 12.9898);                                                                       // variació fixa per barra
+    const a = Math.max(0, .5 + .5 * v) * (.55 + .45 * beat) * (.6 + .4 * r);
+    const h = 2 + maxH * eqLvl * a, x = i * step + (W - n * step) / 2;
+    ctx.globalAlpha = .55 + .4 * eqLvl;
+    ctx.fillRect(x, hy - 1 - h, bw, h);
+    ctx.globalAlpha = .14 * (.4 + eqLvl);                      // reflex suau a terra
+    ctx.fillRect(x, hy + 2, bw, h * .45);
+  }
+  ctx.globalAlpha = 1;
+}
 function scene3d(t){
   const vpx = W * .5, hy = H * (MOBILE ? .62 : .6), f = H * .95, camH = 1.3;
   const P = (X, Y, Z) => [vpx + X * f / Z, hy + (camH - Y) * f / Z];
@@ -944,6 +974,7 @@ function scene3d(t){
   const lg = ctx.createLinearGradient(0, 0, W, 0);
   lg.addColorStop(0, C.e0); lg.addColorStop(.25, C.hz); lg.addColorStop(.75, C.hz); lg.addColorStop(1, C.e0);
   ctx.strokeStyle = lg; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.moveTo(0, hy); ctx.lineTo(W, hy); ctx.stroke();
+  eqBars(t, hy);
 }
 function sphereCage(t){
   if (MOBILE) return;
