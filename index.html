@@ -785,7 +785,9 @@ const CP = {   // colors del canvas [dia, nit]
   ice:[[234,244,255,1],[70,110,190,.9]], e2:[[160,200,255,.7],[60,100,190,.5]],
   top:[[255,255,255,.95],[175,210,255,.6]], bot:[[10,30,70,.45],[0,0,0,.55]],
   hB:[[47,124,246,.5],[80,145,255,.45]], hI:[[11,15,23,.28],[190,210,240,.14]],
-  rI:[[11,15,23,.18],[190,210,240,.12]], rB:[[47,124,246,.3],[80,145,255,.3]]
+  rI:[[11,15,23,.18],[190,210,240,.12]], rB:[[47,124,246,.3],[80,145,255,.3]],
+  sL:[[255,255,255,.85],[130,175,255,.55]], sD:[[47,100,225,.8],[18,45,130,.8]], sK:[[8,16,50,.7],[4,8,26,.85]],
+  sE:[[20,40,110,.75],[200,225,255,.65]], hud:[[11,15,23,.5],[190,215,255,.5]]
 };
 let C = {}, CN = -1;
 function canvasColors(){ if (CN === N) return; CN = N; for (const k in CP) C[k] = mixc(CP[k], N); }
@@ -822,6 +824,50 @@ function drawRibbon(r, t, cx, cy, L){
   ctx.globalAlpha = 1;
 }
 
+// --- cristalls angulosos + gràfics HUD (estètica Y2K chrome / vector shards) ---
+const SH = Array.from({ length: MOBILE ? 12 : 22 }, () => ({
+  a: rnd(0, Math.PI * 2), len: .15 + Math.pow(Math.random(), 1.6) * .7, wid: rnd(.014, .055),
+  r0: rnd(0, .03), p: rnd(0, 6), v: rnd(.15, .4), k: Math.random() < .25
+}));
+const BARS = Array.from({ length: 34 }, () => (Math.random() < .5 ? 1 : 2) + (Math.random() < .2 ? 2 : 0));
+function shard(cx, cy, s, t, R){
+  const a = s.a + Math.sin(t * .07 + s.p) * .05 + t * .004;
+  const len = R * s.len * (1 + .05 * Math.sin(t * s.v + s.p)), w = R * s.wid, r0 = R * s.r0;
+  const ca = Math.cos(a), sa = Math.sin(a), nx = -sa, ny = ca;
+  const bx = cx + ca * r0, by = cy + sa * r0, tx = cx + ca * len, ty = cy + sa * len;
+  const mx_ = bx + ca * len * .35, my_ = by + sa * len * .35;
+  ctx.beginPath(); ctx.moveTo(bx + nx * w, by + ny * w); ctx.lineTo(tx, ty); ctx.lineTo(mx_, my_); ctx.closePath();
+  ctx.fillStyle = C.sL; ctx.fill();
+  ctx.beginPath(); ctx.moveTo(bx - nx * w * .8, by - ny * w * .8); ctx.lineTo(tx, ty); ctx.lineTo(mx_, my_); ctx.closePath();
+  ctx.fillStyle = s.k ? C.sK : C.sD; ctx.fill();
+  ctx.beginPath(); ctx.moveTo(bx + nx * w, by + ny * w); ctx.lineTo(tx, ty); ctx.lineTo(bx - nx * w * .8, by - ny * w * .8);
+  ctx.strokeStyle = C.sE; ctx.lineWidth = .8; ctx.stroke();
+}
+let pmx = -1, pmy = -1;
+addEventListener("pointermove", e => { pmx = e.clientX; pmy = e.clientY; });
+function hudArt(t){
+  ctx.save();
+  ctx.strokeStyle = C.hud; ctx.fillStyle = C.hud; ctx.lineWidth = .8;
+  ctx.font = "9px 'JetBrains Mono', monospace";
+  if (!MOBILE){
+    // escala de rectangles
+    const sx = W * .62, sy = H * .05;
+    ctx.beginPath(); ctx.moveTo(sx, sy);
+    for (let i = 0; i < 6; i++){ ctx.lineTo(sx + (i + 1) * 30, sy + i * 20); ctx.lineTo(sx + (i + 1) * 30, sy + (i + 1) * 20); }
+    ctx.stroke();
+  }
+  // creu de punteria que segueix el cursor (amb coordenades)
+  if (pmx >= 0 && !MOBILE){
+    ctx.globalAlpha = .55;
+    ctx.beginPath(); ctx.moveTo(pmx - 18, pmy); ctx.lineTo(pmx - 6, pmy); ctx.moveTo(pmx + 6, pmy); ctx.lineTo(pmx + 18, pmy);
+    ctx.moveTo(pmx, pmy - 18); ctx.lineTo(pmx, pmy - 6); ctx.moveTo(pmx, pmy + 6); ctx.lineTo(pmx, pmy + 18); ctx.stroke();
+    ctx.fillText(Math.round(pmx).toString().padStart(4, "0") + "," + Math.round(pmy).toString().padStart(4, "0"), pmx + 12, pmy - 10);
+    ctx.globalAlpha = 1;
+  }
+  ctx.globalAlpha = .4; ctx.beginPath(); ctx.moveTo(W * .04, H * .74); ctx.lineTo(W * .96, H * .74); ctx.moveTo(W * .3, 0); ctx.lineTo(W * .3, H); ctx.stroke();
+  ctx.restore();
+}
+
 let frameN = 0;
 (function loop(ms){
   if (MOBILE && !REDUCED && (frameN++ & 1)){ requestAnimationFrame(loop); return; }   // 30 fps al mòbil: menys bateria
@@ -844,6 +890,9 @@ let frameN = 0;
     ctx.strokeStyle = k % 2 ? C.rI : C.rB;
     ctx.beginPath(); ctx.ellipse(cx, cy, 90 * k + Math.sin(t * .4 + k) * 6, 40 * k, -.35, 0, Math.PI * 2); ctx.stroke();
   }
+  hudArt(t);
+  const R = Math.min(W, H) * (MOBILE ? .7 : .85), bx0 = W * .14 + mx * 20, by0 = H * .86 + my * 15;
+  for (const sh of SH) shard(bx0, by0, sh, t, R);
   const cx2 = W * .86 - mx * 25, cy2 = H * .8 - my * 20;
   for (const r of RIB2) drawRibbon(r, t, cx2, cy2, Math.max(W, H) * .55);
   for (const r of RIB) drawRibbon(r, t, cx, cy, L * .8);
