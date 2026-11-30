@@ -409,7 +409,6 @@ const CONFIG = {
   ],
   tags: ["ensopit"],          // la resta (available / afk) s'afegeix sola segons Discord
   discordId: "620169027612049409",            // la teva ID de Discord (via Lanyard) per l'estat en directe
-  bpm: 0,                   // opcional: tempo de la cançó (ex: 72) perquè les barres vagin més ajustades al ritme; 0 = ritme orgànic
   music: "",                // un mp3 teu a la mateixa carpeta, ex: "music.mp3" (té prioritat sobre YouTube)
   youtube: "YZMwZJjagjA",   // ID del vídeo de YouTube per a la música (buit = sense música)
   volume: 100,              // volum inicial de la barra, 0-100
@@ -896,26 +895,48 @@ function hudArt(t){
 // --- escena 3D de filferro: terra en perspectiva, torres de vidre, esfera cromada en gàbia ---
 const TOWERS = [[-7,13,2.2,9,2],[-4,10,1.6,6,1.6],[4.5,11,1.8,7.5,1.8],[7.5,14,2.4,10,2.2],[0,16,2,11,2]];
 // --- barres de so sobre l'horitzó ---
-// YouTube no deixa llegir l'àudio de la pàgina, així que les barres són una simulació: es mouen només mentre sona la música
-let eqOn = false, eqLvl = 0, eqLast = 0;
+// YouTube no deixa llegir l'àudio de la pàgina: les barres segueixen un anàlisi de la cançó fet abans (eq.bin: 32 bandes a 25 fps)
+// i s'alineen amb el temps de reproducció. Si eq.bin no es pot carregar, fan una simulació.
+let eqOn = false, eqLvl = 0, eqLast = 0, eqT0 = 0, eqP0 = 0, EQ = null, eqSm = [];
+if (!CONFIG.music){
+  fetch("eq.bin").then(r => r.ok ? r.arrayBuffer() : Promise.reject()).then(buf => {
+    const u = new Uint8Array(buf); EQ = { B: u[0], fps: u[1], d: u.subarray(2) }; EQ.n = Math.floor(EQ.d.length / EQ.B);
+  }).catch(() => {});
+}
 function eqPoll(now){
   if (now - eqLast < 250) return; eqLast = now;
   try{
-    if (useFile) eqOn = !audio.paused && !audio.muted && CONFIG.volume > 0;
-    else eqOn = !!(player && ytReady && player.getPlayerState && player.getPlayerState() === 1 && !muted && CONFIG.volume > 0);
+    if (useFile){ eqOn = !audio.paused && !audio.muted && CONFIG.volume > 0; eqT0 = audio.currentTime; }
+    else {
+      eqOn = !!(player && ytReady && player.getPlayerState && player.getPlayerState() === 1 && !muted && CONFIG.volume > 0);
+      if (eqOn && player.getCurrentTime) eqT0 = player.getCurrentTime();
+    }
+    eqP0 = now;
   }catch(e){ eqOn = false; }
 }
 function eqBars(t, hy){
   eqPoll(t * 1000);
-  eqLvl += ((eqOn ? 1 : 0) - eqLvl) * (eqOn ? .06 : .05);
+  eqLvl += ((eqOn ? 1 : 0) - eqLvl) * (eqOn ? .08 : .05);
   const bw = MOBILE ? 4 : 5, gap = MOBILE ? 3 : 4, step = bw + gap, n = Math.floor(W / step);
-  const maxH = H * (MOBILE ? .07 : .11), bps = (CONFIG.bpm || 78) / 60;
-  const beat = Math.pow(.5 + .5 * Math.cos(t * Math.PI * 2 * bps), 3);
+  const maxH = H * (MOBILE ? .08 : .12), c = (n - 1) / 2;
+  let f0 = 0, f1 = 0, fk = 0;
+  if (EQ){   // frame actual (interpolat entre dos) segons el temps de la cançó
+    const tt = ((eqT0 + (eqOn ? (t * 1000 - eqP0) / 1000 : 0)) * EQ.fps) % EQ.n;
+    f0 = Math.floor(tt); f1 = (f0 + 1) % EQ.n; fk = tt - f0;
+  }
   ctx.fillStyle = C.hz;
   for (let i = 0; i < n; i++){
-    const v = (Math.sin(t * 1.7 + i * .45) + Math.sin(t * 2.9 + i * .21 + 1.3) + Math.sin(t * .9 + i * .9)) / 3;   // -1..1
-    const r = .5 + .5 * Math.sin(i * 12.9898);                                                                       // variació fixa per barra
-    const a = Math.max(0, .5 + .5 * v) * (.55 + .45 * beat) * (.6 + .4 * r);
+    let a;
+    if (EQ){   // greus a les vores, aguts cap al centre (el centre el tapa la targeta)
+      const bp = (1 - Math.abs(i - c) / c) * (EQ.B - 1), b0 = Math.floor(bp), b1 = Math.min(EQ.B - 1, b0 + 1), bk = bp - b0;
+      const g = (f, b) => EQ.d[f * EQ.B + b];
+      const v0 = g(f0, b0) * (1 - bk) + g(f0, b1) * bk, v1 = g(f1, b0) * (1 - bk) + g(f1, b1) * bk;
+      a = Math.pow((v0 * (1 - fk) + v1 * fk) / 255, 1.6);
+    } else {
+      const v = (Math.sin(t * 1.7 + i * .45) + Math.sin(t * 2.9 + i * .21 + 1.3) + Math.sin(t * .9 + i * .9)) / 3;
+      a = Math.max(0, .5 + .5 * v) * (.6 + .4 * (.5 + .5 * Math.sin(i * 12.9898)));
+    }
+    const prev = eqSm[i] || 0; a = eqSm[i] = prev + (a - prev) * (a > prev ? .6 : .18);   // puja ràpid, baixa suau
     const h = 2 + maxH * eqLvl * a, x = i * step + (W - n * step) / 2;
     ctx.globalAlpha = .55 + .4 * eqLvl;
     ctx.fillRect(x, hy - 1 - h, bw, h);
