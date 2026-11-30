@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>iuer0 / lab</title>
+<meta name="description" content="Projects and experiments by iuer0.">
+<link rel="icon" href="../favicon.ico?v=4" sizes="any">
+<link rel="icon" type="image/png" sizes="64x64" href="../favicon.png?v=4">
+<link rel="apple-touch-icon" href="../favicon-192.png?v=4">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f5f7fa; --ink:#0b0f17; --muted:#6b7686; --blue:#2f7cf6;
+    --card:rgba(255,255,255,.7); --line:rgba(11,15,23,.55); --soft:rgba(11,15,23,.14); --dots:rgba(11,15,23,.14);
+    --mono:'JetBrains Mono',ui-monospace,monospace;
+    --sans:'Inter','Helvetica Neue',Helvetica,Arial,sans-serif;
+  }
+  html[data-theme="night"]{
+    --paper:#060a14; --ink:#e2e9f4; --muted:#8592a8;
+    --card:rgba(12,19,35,.7); --line:rgba(170,195,235,.45); --soft:rgba(170,195,235,.16); --dots:rgba(150,180,230,.14);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--paper); color:var(--ink); font-family:var(--sans);
+    background-image:radial-gradient(var(--dots) 1px, transparent 1.3px); background-size:22px 22px;
+    min-height:100vh; -webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit}
+  .page{max-width:880px;margin:0 auto;padding:28px 24px 80px}
+
+  /* top bar */
+  .top{display:flex;justify-content:space-between;align-items:baseline;font-family:var(--mono);font-size:.7rem;
+    padding-bottom:14px;border-bottom:1px solid var(--line)}
+  .top .logo{font-family:var(--sans);font-weight:900;font-size:1.05rem;letter-spacing:-.04em;text-decoration:none}
+  .top .logo i{font-style:normal;color:var(--blue)}
+  .top nav{display:flex;gap:18px;color:var(--muted)}
+  .top nav a,.top nav button{color:inherit;text-decoration:none;background:none;border:0;font:inherit;cursor:pointer}
+  .top nav a:hover,.top nav button:hover{color:var(--ink)}
+
+  /* intro */
+  .intro{padding:72px 0 48px}
+  h1{font-weight:900;font-size:clamp(3rem,10vw,5.6rem);letter-spacing:-.06em;line-height:.95}
+  h1 i{font-style:normal;color:var(--blue)}
+  .intro p{font-family:var(--mono);font-size:.78rem;color:var(--muted);margin-top:18px;max-width:46ch;line-height:1.7}
+
+  /* tabs + deck */
+  .tabs{display:flex;gap:0;border-bottom:1px solid var(--line);overflow-x:auto}
+  .tab{font-family:var(--mono);font-size:.72rem;padding:12px 18px 12px 0;margin-right:18px;background:none;border:0;color:var(--muted);
+    cursor:pointer;white-space:nowrap;border-bottom:2px solid transparent;margin-bottom:-1px}
+  .tab:hover{color:var(--ink)}
+  .tab.on{color:var(--ink);border-bottom-color:var(--blue)}
+  .deck{margin-top:26px;overflow:hidden;border:1px solid var(--line);background:var(--card);touch-action:pan-y}
+  .track{display:flex;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+  .slide{flex:0 0 100%;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);min-height:460px}
+  .media{border-right:1px solid var(--line);display:flex;flex-direction:column}
+  .stage{flex:1;display:flex;align-items:center;justify-content:center;padding:16px;min-height:260px;
+    background-image:radial-gradient(var(--dots) 1px, transparent 1.3px);background-size:18px 18px}
+  .stage img{display:block;width:100%;height:auto;border:1px solid var(--line);background:var(--paper)}
+  .thumbs{display:flex;gap:8px;padding:10px 14px;border-top:1px solid var(--line);font-family:var(--mono);font-size:.62rem;align-items:center;color:var(--muted)}
+  .thumbs button{font:inherit;color:inherit;background:none;border:1px solid var(--line);padding:3px 8px;cursor:pointer}
+  .thumbs button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  .thumbs .cap{margin-left:auto;text-align:right}
+  .info{padding:28px 28px 24px;display:flex;flex-direction:column}
+  .info h2{font-weight:900;font-size:clamp(1.7rem,4vw,2.3rem);letter-spacing:-.05em}
+  .info h2::before{content:"";display:inline-block;width:.3em;height:.3em;background:var(--blue);margin:0 .28em .12em 0}
+  .badge{align-self:flex-start;font-family:var(--mono);font-size:.62rem;letter-spacing:.06em;text-transform:uppercase;padding:4px 10px;
+    border:1px solid var(--line);border-radius:99px;margin:12px 0 12px}
+  .stack{font-family:var(--mono);font-size:.7rem;color:var(--muted);margin-bottom:14px}
+  .info .desc{line-height:1.6;font-size:.94rem}
+  .info ul{margin-top:14px;list-style:none;font-size:.86rem;line-height:1.55;color:var(--muted)}
+  .info li{padding-left:16px;position:relative;margin-top:6px}
+  .info li::before{content:"";position:absolute;left:0;top:.6em;width:6px;height:6px;background:var(--blue)}
+  .links{display:flex;gap:10px;margin-top:auto;padding-top:22px;flex-wrap:wrap}
+  .links a{font-family:var(--mono);font-size:.72rem;font-weight:600;letter-spacing:.06em;text-decoration:none;
+    padding:9px 14px;border:1px solid var(--ink);transition:background .15s,color .15s}
+  .links a:first-child{background:var(--ink);color:var(--paper)}
+  .links a:hover{background:var(--blue);border-color:var(--blue);color:#fff}
+  .nav{display:flex;align-items:center;justify-content:space-between;margin-top:16px;font-family:var(--mono);font-size:.72rem;color:var(--muted)}
+  .nav button{font:inherit;color:var(--ink);background:none;border:1px solid var(--line);padding:8px 14px;cursor:pointer}
+  .nav button:hover{background:var(--ink);color:var(--paper)}
+  .nav button:disabled{opacity:.3;pointer-events:none}
+  .wip{margin:22px 0 0;padding:9px 12px;border-left:3px solid var(--blue);font-family:var(--mono);font-size:.72rem;line-height:1.6;color:var(--ink);background:color-mix(in srgb,var(--blue) 9%,transparent)}
+  .wip b{color:var(--blue);font-weight:600;margin-right:6px}
+  .soon{margin-top:56px;font-family:var(--mono);font-size:.74rem;color:var(--muted)}
+
+  footer{margin-top:110px;padding-top:14px;border-top:1px solid var(--line);display:flex;justify-content:space-between;
+    font-family:var(--mono);font-size:.66rem;color:var(--muted)}
+
+  @media (max-width:760px){
+    .slide{grid-template-columns:1fr}.media{border-right:0;border-bottom:1px solid var(--line)}.info{padding:22px 18px}
+  }
+  @media (max-width:560px){
+    .page{padding:20px 16px 60px}.intro{padding:48px 0 32px}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="top">
+    <a class="logo" href="../">iuer0<i>.</i></a>
+    <nav>
+      <a href="../">← home</a>
+      <button id="theme" type="button" aria-label="toggle theme">[ day / night ]</button>
+    </nav>
+  </header>
+
+  <section class="intro">
+    <h1>lab<i>.</i></h1>
+    <p>// projects and experiments. small things I build while learning networking, systems and a bit of design.</p>
+  </section>
+
+  <p class="wip" role="note"><b>[ wip ]</b>This page is under construction and is not in its final version yet.</p>
+
+  <div class="tabs" id="tabs" role="tablist"></div>
+  <section class="deck" id="deck" aria-roledescription="carousel"><div class="track" id="track"></div></section>
+  <div class="nav"><button id="prev" type="button">← prev</button><span id="count">01 / 02</span><button id="next" type="button">next →</button></div>
+
+  <p class="soon">&gt; more soon_</p>
+  <footer><span>© 2026 iuer0</span><span>iuer0.com/lab</span></footer>
+</div>
+
+<script>
+// ── Afegir un projecte = afegir un objecte a aquesta llista ──
+const PROJECTS = [
+  {
+    id: "vectorheart", title: "Vectorheart", badge: "theme · open source · free", kind: "spicetify theme", year: "2026", ver: "v1.0",
+    tags: ["css", "javascript", "canvas", "spicetify"],
+    desc: "A Spicetify theme for the Spotify desktop client in a Y2K / HUD sci-fi style: chrome ribbons and crystal shards drifting behind the interface, thin technical frames, rulers and mono labels. Same look as my personal page, with a night and a day scheme.",
+    points: [
+      "Animated canvas background that stays behind covers and text.",
+      "Square buttons and chips, blue accent instead of Spotify green, sky-blue banners instead of cover colours.",
+      "Day and night colour schemes; respects reduced-motion settings."
+    ],
+    shots: [
+      ["img/vh-home-night.jpg", "Home · night (sample content)"],
+      ["img/vh-playlist-night.jpg", "Playlist · themed banner and track list"],
+      ["img/vh-home-day.jpg", "Home · day scheme"]
+    ],
+    links: [["code ↗", "https://github.com/iuer0/vectorheart-spotify-theme"]]
+  },
+  {
+    id: "iuer0-com", title: "iuer0.com", badge: "personal page · open source", kind: "personal page", year: "2026", ver: "live",
+    tags: ["html", "css", "javascript", "canvas", "lanyard"],
+    desc: "My personal page, basically a digital introduction: it gathers my social networks in one place and links to the personal projects I publish.",
+    points: [
+      "One self-contained HTML file, no frameworks and no build step.",
+      "Its colours follow my Discord status: day, dusk or night.",
+      "Hosted on GitHub Pages with my own domain."
+    ],
+    shots: [
+      ["img/site-night.jpg", "Night scheme"],
+      ["img/site-day.jpg", "Day scheme"]
+    ],
+    links: [["code ↗", "https://github.com/iuer0/iuer0"], ["open page ↗", "../"]]
+  }
+];
+
+const esc = s => s.replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]));
+const pad = n => String(n).padStart(2, "0");
+const track = document.getElementById("track"), tabs = document.getElementById("tabs");
+track.innerHTML = PROJECTS.map((p, i) => `
+  <article class="slide" data-i="${i}" aria-label="${esc(p.title)}">
+    <div class="media">
+      <div class="stage"><img src="${p.shots[0][0]}" alt="${esc(p.title)}"></div>
+      <div class="thumbs">${p.shots.map((s, k) => `<button type="button" data-k="${k}" class="${k ? "" : "on"}">${k + 1}</button>`).join("")}<span class="cap">${esc(p.shots[0][1])}</span></div>
+    </div>
+    <div class="info">
+      <h2>${esc(p.title)}</h2>
+      <span class="badge">${esc(p.badge)}</span>
+      <div class="stack">${p.tags.map(esc).join(" · ")}</div>
+      <p class="desc">${esc(p.desc)}</p>
+      <ul>${p.points.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
+      <div class="links">${p.links.map(([l, u]) => `<a href="${u}"${u.startsWith("http") ? ' target="_blank" rel="noopener"' : ""}>${l}</a>`).join("")}</div>
+    </div>
+  </article>`).join("");
+tabs.innerHTML = PROJECTS.map((p, i) => `<button class="tab" role="tab" type="button" data-i="${i}">${pad(i + 1)} ${esc(p.title)}</button>`).join("");
+// captures dins de cada projecte
+track.addEventListener("click", e => {
+  const b = e.target.closest(".thumbs button"); if (!b) return;
+  const sl = b.closest(".slide"), p = PROJECTS[+sl.dataset.i], k = +b.dataset.k;
+  sl.querySelector(".stage img").src = p.shots[k][0];
+  sl.querySelector(".cap").textContent = p.shots[k][1];
+  sl.querySelectorAll(".thumbs button").forEach(x => x.classList.toggle("on", x === b));
+});
+// carrusel
+let cur = 0;
+function go(i, push = true){
+  cur = Math.max(0, Math.min(PROJECTS.length - 1, i));
+  track.style.transform = `translateX(${-cur * 100}%)`;
+  tabs.querySelectorAll(".tab").forEach((t, k) => t.classList.toggle("on", k === cur));
+  document.getElementById("count").textContent = `${pad(cur + 1)} / ${pad(PROJECTS.length)}`;
+  document.getElementById("prev").disabled = cur === 0;
+  document.getElementById("next").disabled = cur === PROJECTS.length - 1;
+  if (push) history.replaceState(null, "", "#" + PROJECTS[cur].id);
+}
+tabs.addEventListener("click", e => { const t = e.target.closest(".tab"); if (t) go(+t.dataset.i); });
+document.getElementById("prev").onclick = () => go(cur - 1);
+document.getElementById("next").onclick = () => go(cur + 1);
+addEventListener("keydown", e => { if (e.key === "ArrowLeft") go(cur - 1); if (e.key === "ArrowRight") go(cur + 1); });
+// lliscar amb el dit o el ratolí
+{ let x0 = null; const d = document.getElementById("deck");
+  d.addEventListener("pointerdown", e => { if (!e.target.closest("a,button")) x0 = e.clientX; });
+  addEventListener("pointerup", e => { if (x0 === null) return; const dx = e.clientX - x0; x0 = null; if (Math.abs(dx) > 50) go(cur + (dx < 0 ? 1 : -1)); }); }
+const start = PROJECTS.findIndex(p => "#" + p.id === location.hash);
+go(start < 0 ? 0 : start, false);
+
+// tema: el mateix que la pàgina principal (online = dia), si no el del sistema; botó per canviar-lo
+const root = document.documentElement;
+function initial(){
+  try{ const s = localStorage.getItem("iuer0-status"); if (s) return s === "online" ? "day" : "night"; }catch(e){}
+  return matchMedia("(prefers-color-scheme: dark)").matches ? "night" : "day";
+}
+function setTheme(t){ root.dataset.theme = t; try{ localStorage.setItem("iuer0-lab-theme", t); }catch(e){} }
+let saved = null; try{ saved = localStorage.getItem("iuer0-lab-theme"); }catch(e){}
+setTheme(saved || initial());
+document.getElementById("theme").addEventListener("click", () => setTheme(root.dataset.theme === "night" ? "day" : "night"));
+</script>
+</body>
+</html>

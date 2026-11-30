@@ -178,6 +178,8 @@
 
   .foot{display:flex;justify-content:space-between;align-items:center;margin-top:16px;
     font-family:var(--mono);font-size:.58rem;color:var(--muted)}
+  .lablink{color:inherit;text-decoration:none;border-bottom:1px solid currentColor}
+  .lablink:hover{color:var(--ink)}
   .barcode{width:90px;height:12px;
     background:repeating-linear-gradient(90deg,var(--ink) 0 1px,transparent 1px 3px,var(--ink) 3px 5px,transparent 5px 6px,var(--ink) 6px 7px,transparent 7px 10px)}
 
@@ -369,7 +371,7 @@
       <p class="typed"><span id="typed"></span><span class="cursor"></span></p>
       <div class="activity" id="activity"></div>
       <nav class="links" id="links"></nav>
-      <div class="foot"><span>© 2026 iuer0</span><div class="barcode"></div></div>
+      <div class="foot"><span>© 2026 iuer0 · <a class="lablink" href="lab/">lab →</a></span><div class="barcode"></div></div>
     </main>
   </div>
 
