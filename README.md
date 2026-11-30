@@ -6,7 +6,7 @@ I'm an IT student (CFGM in Microcomputer Systems and Networks). Networking is wh
 - **[iuer0.com/lab](https://iuer0.com/lab)**: the personal projects I'm working on.
 - **[Vectorheart](https://github.com/iuer0/vectorheart-spotify-theme)**: a Spotify theme I made with Spicetify.
 
-If you like what I do, you can support me here:
+If you'd like to, you can support me here:
 
 [![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/K8L129VI21)
 
