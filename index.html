@@ -733,18 +733,18 @@ function resize(){
 addEventListener("resize", resize); resize();
 
 const rnd = (a, b) => a + Math.random() * (b - a);
-const RIB_N = MOBILE ? 9 : 16;
+const RIB_N = MOBILE ? 5 : 8;
 const RIB = Array.from({ length: RIB_N }, (_, i) => ({
   a: (i / RIB_N) * Math.PI + rnd(-.2, .2),
   amp: rnd(30, 120), f: rnd(1.2, 3), s: rnd(.15, .45), p: rnd(0, 6),
-  w: rnd(5, 34), dark: Math.random() < .35
+  w: rnd(3, 15), dark: Math.random() < .35
 }));
 // segona explosió, més petita, a baix a la dreta
-const RIB2_N = MOBILE ? 4 : 7;
+const RIB2_N = MOBILE ? 2 : 4;
 const RIB2 = Array.from({ length: RIB2_N }, (_, i) => ({
   a: (i / RIB2_N) * Math.PI + rnd(-.3, .3),
   amp: rnd(15, 60), f: rnd(1.5, 3.5), s: rnd(.2, .5), p: rnd(0, 6),
-  w: rnd(3, 16), dark: Math.random() < .4
+  w: rnd(2, 7), dark: Math.random() < .4
 }));
 // destells en forma d'estrella
 const GLINT = Array.from({ length: MOBILE ? 7 : 14 }, () => ({ x: rnd(.08, .95), y: rnd(.08, .92), s: rnd(6, 22), p: rnd(0, 6), v: rnd(.6, 1.6) }));
@@ -761,7 +761,7 @@ function glint(x, y, size, a){
   }
   ctx.closePath(); ctx.fill(); ctx.restore();
 }
-const HAIR = Array.from({ length: MOBILE ? 12 : 26 }, () => ({
+const HAIR = Array.from({ length: MOBILE ? 6 : 12 }, () => ({
   a: rnd(0, Math.PI), amp: rnd(10, 80), f: rnd(.8, 2.5), s: rnd(.1, .3), p: rnd(0, 6), blue: Math.random() < .3
 }));
 
@@ -817,9 +817,9 @@ function drawRibbon(r, t, cx, cy, L){
   ctx.beginPath();
   top.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y));
   for (let i = bot.length - 1; i >= 0; i--) ctx.lineTo(bot[i][0], bot[i][1]);
-  ctx.closePath(); ctx.fillStyle = g; ctx.globalAlpha = .9; ctx.fill();
+  ctx.closePath(); ctx.fillStyle = g; ctx.globalAlpha = .5; ctx.fill();
   // vores: brillantor i ombra
-  ctx.globalAlpha = .9; ctx.lineWidth = 1;
+  ctx.globalAlpha = .55; ctx.lineWidth = 1;
   ctx.strokeStyle = C.top;
   ctx.beginPath(); top.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.stroke();
   ctx.strokeStyle = C.bot; ctx.lineWidth = .8;
@@ -962,8 +962,8 @@ let frameN = 0;
   canvasColors();
   mx += (tmx - mx) * .05; my += (tmy - my) * .05;
   ctx.clearRect(0, 0, W, H);
-  const cx = W * .56 + mx * 40, cy = H * .47 + my * 30;
-  const L = Math.max(W, H) * 1.7;
+  const cx = W * .07 + mx * 40, cy = H * .16 + my * 30;
+  const L = Math.max(W, H) * 1.15;
 
   scene3d(t);
   for (const h of HAIR){
@@ -981,8 +981,8 @@ let frameN = 0;
   hudArt(t);
   sphereCage(t);
   const R = Math.min(W, H) * (MOBILE ? .7 : .85), bx0 = W * .14 + mx * 20, by0 = H * .86 + my * 15;
-  const cx2 = W * .86 - mx * 25, cy2 = H * .8 - my * 20;
-  for (const r of RIB2) drawRibbon(r, t, cx2, cy2, Math.max(W, H) * .55);
+  const cx2 = W * .93 - mx * 25, cy2 = H * .9 - my * 20;
+  for (const r of RIB2) drawRibbon(r, t, cx2, cy2, Math.max(W, H) * .4);
   for (const r of RIB) drawRibbon(r, t, cx, cy, L * .8);
   for (const g of GLINT){
     const a = Math.max(0, Math.sin(t * g.v + g.p));
