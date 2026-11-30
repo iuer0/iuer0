@@ -733,18 +733,18 @@ function resize(){
 addEventListener("resize", resize); resize();
 
 const rnd = (a, b) => a + Math.random() * (b - a);
-const RIB_N = MOBILE ? 9 : 16;
+const RIB_N = MOBILE ? 5 : 8;
 const RIB = Array.from({ length: RIB_N }, (_, i) => ({
   a: (i / RIB_N) * Math.PI + rnd(-.2, .2),
   amp: rnd(30, 120), f: rnd(1.2, 3), s: rnd(.15, .45), p: rnd(0, 6),
-  w: rnd(5, 34), dark: Math.random() < .35
+  w: rnd(3, 15), dark: Math.random() < .35
 }));
 // segona explosió, més petita, a baix a la dreta
-const RIB2_N = MOBILE ? 4 : 7;
+const RIB2_N = MOBILE ? 2 : 4;
 const RIB2 = Array.from({ length: RIB2_N }, (_, i) => ({
   a: (i / RIB2_N) * Math.PI + rnd(-.3, .3),
   amp: rnd(15, 60), f: rnd(1.5, 3.5), s: rnd(.2, .5), p: rnd(0, 6),
-  w: rnd(3, 16), dark: Math.random() < .4
+  w: rnd(2, 7), dark: Math.random() < .4
 }));
 // destells en forma d'estrella
 const GLINT = Array.from({ length: MOBILE ? 7 : 14 }, () => ({ x: rnd(.08, .95), y: rnd(.08, .92), s: rnd(6, 22), p: rnd(0, 6), v: rnd(.6, 1.6) }));
@@ -761,7 +761,7 @@ function glint(x, y, size, a){
   }
   ctx.closePath(); ctx.fill(); ctx.restore();
 }
-const HAIR = Array.from({ length: MOBILE ? 12 : 26 }, () => ({
+const HAIR = Array.from({ length: MOBILE ? 6 : 12 }, () => ({
   a: rnd(0, Math.PI), amp: rnd(10, 80), f: rnd(.8, 2.5), s: rnd(.1, .3), p: rnd(0, 6), blue: Math.random() < .3
 }));
 
@@ -785,7 +785,12 @@ const CP = {   // colors del canvas [dia, nit]
   ice:[[234,244,255,1],[70,110,190,.9]], e2:[[160,200,255,.7],[60,100,190,.5]],
   top:[[255,255,255,.95],[175,210,255,.6]], bot:[[10,30,70,.45],[0,0,0,.55]],
   hB:[[47,124,246,.5],[80,145,255,.45]], hI:[[11,15,23,.28],[190,210,240,.14]],
-  rI:[[11,15,23,.18],[190,210,240,.12]], rB:[[47,124,246,.3],[80,145,255,.3]]
+  rI:[[11,15,23,.18],[190,210,240,.12]], rB:[[47,124,246,.3],[80,145,255,.3]],
+  sL:[[255,255,255,.85],[130,175,255,.55]], sD:[[47,100,225,.8],[18,45,130,.8]], sK:[[8,16,50,.7],[4,8,26,.85]],
+  sE:[[20,40,110,.75],[200,225,255,.65]], hud:[[11,15,23,.5],[190,215,255,.5]],
+  gl:[[47,100,225,.55],[150,190,255,.55]], hz:[[47,124,246,.95],[130,175,255,.95]],
+  fg:[[244,247,251,1],[6,10,20,1]], gw:[[255,255,255,.35],[120,160,230,.14]], gx:[[47,100,225,.7],[190,215,255,.7]],
+  sp0:[[255,255,255,1],[230,240,255,1]], sp1:[[120,160,225,1],[70,100,180,1]], sp2:[[30,60,140,1],[10,20,60,1]]
 };
 let C = {}, CN = -1;
 function canvasColors(){ if (CN === N) return; CN = N; for (const k in CP) C[k] = mixc(CP[k], N); }
@@ -812,14 +817,142 @@ function drawRibbon(r, t, cx, cy, L){
   ctx.beginPath();
   top.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y));
   for (let i = bot.length - 1; i >= 0; i--) ctx.lineTo(bot[i][0], bot[i][1]);
-  ctx.closePath(); ctx.fillStyle = g; ctx.globalAlpha = .9; ctx.fill();
+  ctx.closePath(); ctx.fillStyle = g; ctx.globalAlpha = .5; ctx.fill();
   // vores: brillantor i ombra
-  ctx.globalAlpha = .9; ctx.lineWidth = 1;
+  ctx.globalAlpha = .55; ctx.lineWidth = 1;
   ctx.strokeStyle = C.top;
   ctx.beginPath(); top.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.stroke();
   ctx.strokeStyle = C.bot; ctx.lineWidth = .8;
   ctx.beginPath(); bot.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.stroke();
   ctx.globalAlpha = 1;
+}
+
+// --- cristalls angulosos + gràfics HUD (estètica Y2K chrome / vector shards) ---
+const SH = Array.from({ length: MOBILE ? 12 : 22 }, () => ({
+  a: rnd(0, Math.PI * 2), len: .15 + Math.pow(Math.random(), 1.6) * .7, wid: rnd(.014, .055),
+  r0: rnd(0, .03), p: rnd(0, 6), v: rnd(.15, .4), k: Math.random() < .25
+}));
+const BARS = Array.from({ length: 34 }, () => (Math.random() < .5 ? 1 : 2) + (Math.random() < .2 ? 2 : 0));
+function shard(cx, cy, s, t, R){
+  const a = s.a + Math.sin(t * .07 + s.p) * .05 + t * .004;
+  const len = R * s.len * (1 + .05 * Math.sin(t * s.v + s.p)), w = R * s.wid, r0 = R * s.r0;
+  const ca = Math.cos(a), sa = Math.sin(a), nx = -sa, ny = ca;
+  const bx = cx + ca * r0, by = cy + sa * r0, tx = cx + ca * len, ty = cy + sa * len;
+  const mx_ = bx + ca * len * .35, my_ = by + sa * len * .35;
+  ctx.beginPath(); ctx.moveTo(bx + nx * w, by + ny * w); ctx.lineTo(tx, ty); ctx.lineTo(mx_, my_); ctx.closePath();
+  ctx.fillStyle = C.sL; ctx.fill();
+  ctx.beginPath(); ctx.moveTo(bx - nx * w * .8, by - ny * w * .8); ctx.lineTo(tx, ty); ctx.lineTo(mx_, my_); ctx.closePath();
+  ctx.fillStyle = s.k ? C.sK : C.sD; ctx.fill();
+  ctx.beginPath(); ctx.moveTo(bx + nx * w, by + ny * w); ctx.lineTo(tx, ty); ctx.lineTo(bx - nx * w * .8, by - ny * w * .8);
+  ctx.strokeStyle = C.sE; ctx.lineWidth = .8; ctx.stroke();
+}
+let pmx = -1, pmy = -1;
+addEventListener("pointermove", e => { pmx = e.clientX; pmy = e.clientY; });
+function hudArt(t){
+  ctx.save();
+  ctx.strokeStyle = C.hud; ctx.fillStyle = C.hud; ctx.lineWidth = .8;
+  ctx.font = "9px 'JetBrains Mono', monospace";
+  if (!MOBILE){
+    // escala de rectangles
+    const sx = W * .62, sy = H * .05;
+    ctx.beginPath(); ctx.moveTo(sx, sy);
+    for (let i = 0; i < 6; i++){ ctx.lineTo(sx + (i + 1) * 30, sy + i * 20); ctx.lineTo(sx + (i + 1) * 30, sy + (i + 1) * 20); }
+    ctx.stroke();
+  }
+  // creu de punteria que segueix el cursor (amb coordenades)
+  if (pmx >= 0 && !MOBILE){
+    ctx.globalAlpha = .55;
+    ctx.beginPath(); ctx.moveTo(pmx - 18, pmy); ctx.lineTo(pmx - 6, pmy); ctx.moveTo(pmx + 6, pmy); ctx.lineTo(pmx + 18, pmy);
+    ctx.moveTo(pmx, pmy - 18); ctx.lineTo(pmx, pmy - 6); ctx.moveTo(pmx, pmy + 6); ctx.lineTo(pmx, pmy + 18); ctx.stroke();
+    ctx.fillText(Math.round(pmx).toString().padStart(4, "0") + "," + Math.round(pmy).toString().padStart(4, "0"), pmx + 12, pmy - 10);
+    ctx.globalAlpha = 1;
+  }
+  ctx.globalAlpha = .4; ctx.beginPath(); ctx.moveTo(W * .04, H * .74); ctx.lineTo(W * .96, H * .74); ctx.moveTo(W * .3, 0); ctx.lineTo(W * .3, H); ctx.stroke();
+  ctx.restore();
+}
+
+// --- escena 3D de filferro: terra en perspectiva, torres de vidre, esfera cromada en gàbia ---
+const TOWERS = [[-7,13,2.2,9,2],[-4,10,1.6,6,1.6],[4.5,11,1.8,7.5,1.8],[7.5,14,2.4,10,2.2],[0,16,2,11,2]];
+function scene3d(t){
+  const vpx = W * .5 + mx * 70, hy = H * (MOBILE ? .62 : .6) + my * 25, f = H * .95, camH = 1.3;
+  const P = (X, Y, Z) => [vpx + X * f / Z, hy + (camH - Y) * f / Z];
+  // terra: degradat + línies
+  let g = ctx.createLinearGradient(0, hy, 0, H);
+  g.addColorStop(0, C.gw); g.addColorStop(1, C.e0);
+  ctx.fillStyle = g; ctx.fillRect(0, hy, W, H - hy);
+  g = ctx.createLinearGradient(0, hy, 0, H);
+  g.addColorStop(0, "rgba(0,0,0,0)"); g.addColorStop(1, C.gl);
+  ctx.save(); ctx.strokeStyle = g; ctx.lineWidth = .9;
+  const rows = MOBILE ? 12 : 18, off = REDUCED ? 0 : (t * .12) % 1;
+  for (let i = 0; i < rows; i++){
+    const u = ((i + off) / rows), y = hy + (H - hy) * Math.pow(u, 2.2);
+    ctx.globalAlpha = Math.min(1, u * 1.4);
+    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+  }
+  ctx.globalAlpha = 1;
+  for (let j = -16; j <= 16; j++){
+    ctx.beginPath(); ctx.moveTo(vpx + j * 14, hy); ctx.lineTo(vpx + j * W * .13, H); ctx.stroke();
+  }
+  ctx.restore();
+  // torres de vidre (plans amb retícula)
+  for (const [X, Z, w, h, d] of TOWERS){
+    const x0 = X - w / 2, x1 = X + w / 2, z0 = Z - d / 2;
+    const a = P(x0, 0, z0), b = P(x1, 0, z0), c = P(x1, h, z0), e = P(x0, h, z0);
+    const side = X > 0 ? P(x0, 0, z0 + d) : P(x1, 0, z0 + d), sideT = X > 0 ? P(x0, h, z0 + d) : P(x1, h, z0 + d);
+    const gg = ctx.createLinearGradient(0, e[1], 0, a[1]);
+    gg.addColorStop(0, C.e0); gg.addColorStop(.7, C.gw); gg.addColorStop(1, C.gl);
+    ctx.fillStyle = gg;
+    ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.lineTo(c[0], c[1]); ctx.lineTo(e[0], e[1]); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = C.gx; ctx.lineWidth = .8; ctx.globalAlpha = .75;
+    ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.lineTo(c[0], c[1]); ctx.lineTo(e[0], e[1]); ctx.closePath(); ctx.stroke();
+    ctx.globalAlpha = .38;
+    ctx.beginPath();
+    for (let k = 1; k < 6; k++){ const u = k / 6; ctx.moveTo(a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u); ctx.lineTo(e[0] + (c[0] - e[0]) * u, e[1] + (c[1] - e[1]) * u); }
+    for (let k = 1; k < 14; k++){ const u = k / 14; ctx.moveTo(a[0] + (e[0] - a[0]) * u, a[1] + (e[1] - a[1]) * u); ctx.lineTo(b[0] + (c[0] - b[0]) * u, b[1] + (c[1] - b[1]) * u); }
+    ctx.stroke();
+    // cara lateral
+    const sx = X > 0 ? a : b, sxT = X > 0 ? e : c;
+    ctx.globalAlpha = .55;
+    ctx.beginPath(); ctx.moveTo(sx[0], sx[1]); ctx.lineTo(side[0], side[1]); ctx.lineTo(sideT[0], sideT[1]); ctx.lineTo(sxT[0], sxT[1]); ctx.closePath(); ctx.stroke();
+    ctx.globalAlpha = 1;
+  }
+  // horitzó brillant + boira
+  const hg = ctx.createLinearGradient(0, hy - 60, 0, hy + 40);
+  hg.addColorStop(0, "rgba(0,0,0,0)"); hg.addColorStop(.6, C.gw); hg.addColorStop(1, "rgba(0,0,0,0)");
+  ctx.fillStyle = hg; ctx.fillRect(0, hy - 60, W, 100);
+  const lg = ctx.createLinearGradient(0, 0, W, 0);
+  lg.addColorStop(0, C.e0); lg.addColorStop(.25, C.hz); lg.addColorStop(.75, C.hz); lg.addColorStop(1, C.e0);
+  ctx.strokeStyle = lg; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.moveTo(0, hy); ctx.lineTo(W, hy); ctx.stroke();
+}
+function sphereCage(t){
+  if (MOBILE) return;
+  const cx = W * .8 + mx * -30, cy = H * .34 + my * -20, r = Math.min(W, H) * .105, R = r * 2.1;
+  // esfera cromada
+  const sg = ctx.createRadialGradient(cx - r * .35, cy - r * .4, r * .05, cx, cy, r);
+  sg.addColorStop(0, C.sp0); sg.addColorStop(.35, C.sp1); sg.addColorStop(1, C.sp2);
+  ctx.save(); ctx.globalAlpha = .95;
+  ctx.beginPath(); ctx.arc(cx, cy, r, 0, 7); ctx.fillStyle = sg; ctx.fill(); ctx.clip();
+  ctx.strokeStyle = C.top; ctx.lineWidth = .8; ctx.globalAlpha = .6;
+  for (let k = 0; k < 7; k++){      // reflexos de la gàbia a dins
+    const ph = t * .15 + k * .9;
+    ctx.beginPath(); ctx.ellipse(cx + Math.sin(ph) * r * .3, cy, r * (.25 + k * .13), r * .98, ph * .3, 0, 7); ctx.stroke();
+  }
+  ctx.restore();
+  ctx.strokeStyle = C.sE; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(cx, cy, r, 0, 7); ctx.stroke();
+  // gàbia de filferro al voltant
+  ctx.save(); ctx.strokeStyle = C.gx; ctx.lineWidth = .9;
+  for (let k = 0; k < 6; k++){
+    const a = t * .06 + k * Math.PI / 6;
+    ctx.globalAlpha = .55;
+    ctx.beginPath(); ctx.ellipse(cx, cy, R * Math.abs(Math.cos(a)) + 2, R, 0, 0, 7); ctx.stroke();
+  }
+  for (let k = -3; k <= 3; k++){
+    ctx.globalAlpha = .4;
+    ctx.beginPath(); ctx.ellipse(cx, cy + k * R * .26, R * Math.sqrt(1 - Math.pow(k * .26, 2)), R * .12, 0, 0, 7); ctx.stroke();
+  }
+  ctx.globalAlpha = .8; ctx.lineWidth = 2.2; ctx.strokeStyle = C.wh;
+  ctx.beginPath(); ctx.arc(cx, cy, R * 1.25, -2.6 + Math.sin(t * .1) * .1, -.4); ctx.stroke();
+  ctx.restore();
 }
 
 let frameN = 0;
@@ -829,9 +962,10 @@ let frameN = 0;
   canvasColors();
   mx += (tmx - mx) * .05; my += (tmy - my) * .05;
   ctx.clearRect(0, 0, W, H);
-  const cx = W * .56 + mx * 40, cy = H * .47 + my * 30;
-  const L = Math.max(W, H) * 1.7;
+  const cx = W * .07 + mx * 40, cy = H * .16 + my * 30;
+  const L = Math.max(W, H) * 1.15;
 
+  scene3d(t);
   for (const h of HAIR){
     const pts = path(h, t, cx, cy, L, 50);
     ctx.strokeStyle = h.blue ? C.hB : C.hI;
@@ -844,8 +978,11 @@ let frameN = 0;
     ctx.strokeStyle = k % 2 ? C.rI : C.rB;
     ctx.beginPath(); ctx.ellipse(cx, cy, 90 * k + Math.sin(t * .4 + k) * 6, 40 * k, -.35, 0, Math.PI * 2); ctx.stroke();
   }
-  const cx2 = W * .86 - mx * 25, cy2 = H * .8 - my * 20;
-  for (const r of RIB2) drawRibbon(r, t, cx2, cy2, Math.max(W, H) * .55);
+  hudArt(t);
+  sphereCage(t);
+  const R = Math.min(W, H) * (MOBILE ? .7 : .85), bx0 = W * .14 + mx * 20, by0 = H * .86 + my * 15;
+  const cx2 = W * .93 - mx * 25, cy2 = H * .9 - my * 20;
+  for (const r of RIB2) drawRibbon(r, t, cx2, cy2, Math.max(W, H) * .4);
   for (const r of RIB) drawRibbon(r, t, cx, cy, L * .8);
   for (const g of GLINT){
     const a = Math.max(0, Math.sin(t * g.v + g.p));
