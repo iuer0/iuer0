@@ -1,4 +1,14 @@
-# iuer0.com
+# Hi, I'm Marc
+
+I'm an IT student (CFGM in Microcomputer Systems and Networks). Networking is what I enjoy most, and cybersecurity in particular. I learn by building small things, so this is where I keep them.
+
+- **[iuer0.com](https://iuer0.com)**: my personal page, with my social networks.
+- **[iuer0.com/lab](https://iuer0.com/lab)**: the personal projects I'm working on.
+- **[Vectorheart](https://github.com/iuer0/vectorheart-spotify-theme)**: a Spotify theme I made with Spicetify.
+
+---
+
+## About this repository
 
 My personal page, basically a digital introduction: it gathers my social networks in one place and links to the personal projects I publish. Live at **[iuer0.com](https://iuer0.com)**, with the projects at **[iuer0.com/lab](https://iuer0.com/lab)**.
 
