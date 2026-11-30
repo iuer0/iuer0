@@ -792,8 +792,21 @@ const CP = {   // colors del canvas [dia, nit]
   fg:[[244,247,251,1],[6,10,20,1]], gw:[[255,255,255,.35],[120,160,230,.14]], gx:[[47,100,225,.7],[190,215,255,.7]],
   sp0:[[255,255,255,1],[230,240,255,1]], sp1:[[120,160,225,1],[70,100,180,1]], sp2:[[30,60,140,1],[10,20,60,1]]
 };
-let C = {}, CN = -1;
-function canvasColors(){ if (CN === N) return; CN = N; for (const k in CP) C[k] = mixc(CP[k], N); }
+const DK = {   // capvespre (dnd): colors que substitueixen els de nit quan D → 1
+  hz:[255,170,150,.95], gl:[196,165,235,.6], gx:[215,195,250,.7], gw:[210,150,190,.22], hud:[255,215,205,.5],
+  sp0:[255,228,218,1], sp1:[205,135,195,1], sp2:[52,40,112,1], sL:[255,195,175,.6], sD:[112,84,204,.82], sE:[255,212,202,.7],
+  top:[255,226,216,.65], e1:[255,205,195,.6], ice:[205,175,242,.9], midL:[112,92,204,1], m2L:[132,112,222,1], wh:[255,232,222,.95]
+};
+let C = {}, CN = -1, CD = -1;
+const rgbaS = a => `rgba(${Math.round(a[0])},${Math.round(a[1])},${Math.round(a[2])},${a[3].toFixed(3)})`;
+function canvasColors(){
+  if (CN === N && CD === D) return; CN = N; CD = D;
+  for (const k in CP){
+    if (!DK[k] || D <= 0){ C[k] = mixc(CP[k], N); continue; }
+    const a = CP[k][0], b = CP[k][1], base = a.map((v, i) => lerp(v, b[i], N));
+    C[k] = rgbaS(base.map((v, i) => lerp(v, DK[k][i], D)));
+  }
+}
 function drawRibbon(r, t, cx, cy, L){
   const pts = path(r, t, cx, cy, L, 70), top = [], bot = [];
   for (let i = 0; i < pts.length; i++){
@@ -846,8 +859,6 @@ function shard(cx, cy, s, t, R){
   ctx.beginPath(); ctx.moveTo(bx + nx * w, by + ny * w); ctx.lineTo(tx, ty); ctx.lineTo(bx - nx * w * .8, by - ny * w * .8);
   ctx.strokeStyle = C.sE; ctx.lineWidth = .8; ctx.stroke();
 }
-let pmx = -1, pmy = -1;
-addEventListener("pointermove", e => { pmx = e.clientX; pmy = e.clientY; });
 function hudArt(t){
   ctx.save();
   ctx.strokeStyle = C.hud; ctx.fillStyle = C.hud; ctx.lineWidth = .8;
@@ -859,14 +870,6 @@ function hudArt(t){
     for (let i = 0; i < 6; i++){ ctx.lineTo(sx + (i + 1) * 30, sy + i * 20); ctx.lineTo(sx + (i + 1) * 30, sy + (i + 1) * 20); }
     ctx.stroke();
   }
-  // creu de punteria que segueix el cursor (amb coordenades)
-  if (pmx >= 0 && !MOBILE){
-    ctx.globalAlpha = .55;
-    ctx.beginPath(); ctx.moveTo(pmx - 18, pmy); ctx.lineTo(pmx - 6, pmy); ctx.moveTo(pmx + 6, pmy); ctx.lineTo(pmx + 18, pmy);
-    ctx.moveTo(pmx, pmy - 18); ctx.lineTo(pmx, pmy - 6); ctx.moveTo(pmx, pmy + 6); ctx.lineTo(pmx, pmy + 18); ctx.stroke();
-    ctx.fillText(Math.round(pmx).toString().padStart(4, "0") + "," + Math.round(pmy).toString().padStart(4, "0"), pmx + 12, pmy - 10);
-    ctx.globalAlpha = 1;
-  }
   ctx.globalAlpha = .4; ctx.beginPath(); ctx.moveTo(W * .04, H * .74); ctx.lineTo(W * .96, H * .74); ctx.moveTo(W * .3, 0); ctx.lineTo(W * .3, H); ctx.stroke();
   ctx.restore();
 }
@@ -874,7 +877,7 @@ function hudArt(t){
 // --- escena 3D de filferro: terra en perspectiva, torres de vidre, esfera cromada en gàbia ---
 const TOWERS = [[-7,13,2.2,9,2],[-4,10,1.6,6,1.6],[4.5,11,1.8,7.5,1.8],[7.5,14,2.4,10,2.2],[0,16,2,11,2]];
 function scene3d(t){
-  const vpx = W * .5 + mx * 70, hy = H * (MOBILE ? .62 : .6) + my * 25, f = H * .95, camH = 1.3;
+  const vpx = W * .5, hy = H * (MOBILE ? .62 : .6), f = H * .95, camH = 1.3;
   const P = (X, Y, Z) => [vpx + X * f / Z, hy + (camH - Y) * f / Z];
   // terra: degradat + línies
   let g = ctx.createLinearGradient(0, hy, 0, H);
@@ -926,7 +929,7 @@ function scene3d(t){
 }
 function sphereCage(t){
   if (MOBILE) return;
-  const cx = W * .8 + mx * -30, cy = H * .34 + my * -20, r = Math.min(W, H) * .105, R = r * 2.1;
+  const cx = W * .8, cy = H * .34, r = Math.min(W, H) * .105, R = r * 2.1;
   // esfera cromada
   const sg = ctx.createRadialGradient(cx - r * .35, cy - r * .4, r * .05, cx, cy, r);
   sg.addColorStop(0, C.sp0); sg.addColorStop(.35, C.sp1); sg.addColorStop(1, C.sp2);
@@ -972,11 +975,11 @@ let frameN = 0;
     ctx.lineWidth = .7;
     ctx.beginPath(); pts.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.stroke();
   }
-  // anells concèntrics al voltant del centre
-  ctx.lineWidth = .6;
+  // anells concèntrics (fixos)
+  ctx.lineWidth = .6; const rcx = W * .07, rcy = H * .16;
   for (let k = 1; k <= 4; k++){
     ctx.strokeStyle = k % 2 ? C.rI : C.rB;
-    ctx.beginPath(); ctx.ellipse(cx, cy, 90 * k + Math.sin(t * .4 + k) * 6, 40 * k, -.35, 0, Math.PI * 2); ctx.stroke();
+    ctx.beginPath(); ctx.ellipse(rcx, rcy, 90 * k + Math.sin(t * .4 + k) * 6, 40 * k, -.35, 0, Math.PI * 2); ctx.stroke();
   }
   hudArt(t);
   sphereCage(t);
