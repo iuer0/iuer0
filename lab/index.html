@@ -75,6 +75,7 @@
   .stage{flex:1;display:flex;align-items:center;justify-content:center;padding:16px;min-height:260px;
     background-image:radial-gradient(var(--dots) 1px, transparent 1.3px);background-size:18px 18px}
   .stage img{display:block;width:100%;height:auto;border:1px solid var(--line);background:var(--paper)}
+  .stage.soon{font-family:var(--mono);font-size:.72rem;color:var(--muted);letter-spacing:.06em;min-height:300px}
   .thumbs{display:flex;gap:8px;padding:10px 14px;border-top:1px solid var(--line);font-family:var(--mono);font-size:.62rem;align-items:center;color:var(--muted)}
   .thumbs button{font:inherit;color:inherit;background:none;border:1px solid var(--line);padding:3px 8px;cursor:pointer}
   .thumbs button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
@@ -204,6 +205,17 @@ const PROJECTS = [
       ["img/raulette-apuntando-al-rival.jpg", "Aiming at the rival"]
     ],
     links: []
+  },
+  {
+    id: "kde-theme", title: "KDE theme", badge: "theme · in progress", kind: "desktop theme", year: "2026", ver: "wip",
+    tags: ["kde plasma", "debian"],
+    desc: "A theme for the KDE Plasma desktop on my Debian, with the same look as this page.",
+    points: [
+      "The idea is to bring the page's colours and shapes to the whole desktop.",
+      "It is still in progress, so there is nothing to preview or download yet."
+    ],
+    shots: [],
+    links: []
   }
 ];
 
@@ -214,8 +226,9 @@ const track = document.getElementById("track"), tabs = document.getElementById("
 track.innerHTML = PROJECTS.map((p, i) => `
   <article class="slide" data-i="${i}" aria-label="${esc(p.title)}">
     <div class="media">
-      <div class="stage"><img src="${p.shots[0][0]}" alt="${esc(p.title)}"></div>
-      <div class="thumbs">${p.shots.map((s, k) => `<button type="button" data-k="${k}" class="${k ? "" : "on"}">${k + 1}</button>`).join("")}<span class="cap">${esc(p.shots[0][1])}</span></div>
+      ${p.shots.length ? `<div class="stage"><img src="${p.shots[0][0]}" alt="${esc(p.title)}"></div>
+      <div class="thumbs">${p.shots.map((s, k) => `<button type="button" data-k="${k}" class="${k ? "" : "on"}">${k + 1}</button>`).join("")}<span class="cap">${esc(p.shots[0][1])}</span></div>` : `<div class="stage soon"><span>// preview coming soon</span></div>
+      <div class="thumbs"><span class="cap">work in progress</span></div>`}
     </div>
     <div class="info">
       <h2>${esc(p.title)}</h2>
