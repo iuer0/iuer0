@@ -68,9 +68,18 @@
     cursor:pointer;white-space:nowrap;border-bottom:2px solid transparent;margin-bottom:-1px}
   .tab:hover{color:var(--ink)}
   .tab.on{color:var(--ink);border-bottom-color:var(--blue)}
-  .deck{margin-top:26px;overflow:hidden;border:1px solid var(--line);background:var(--card);touch-action:pan-y}
-  .track{display:flex;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
-  .slide{flex:0 0 100%;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);min-height:460px}
+  .idx{position:sticky;top:0;z-index:5;display:flex;overflow-x:auto;background:var(--paper);border-bottom:1px solid var(--line);margin-top:22px}
+  .idx a{font-family:var(--mono);font-size:.72rem;padding:12px 18px 12px 0;margin-right:18px;color:var(--muted);text-decoration:none;white-space:nowrap;border-bottom:2px solid transparent;margin-bottom:-1px}
+  .idx a:hover{color:var(--ink)}
+  .idx a.on{color:var(--ink);border-bottom-color:var(--blue)}
+  .proj{margin-top:46px;scroll-margin-top:64px}
+  .proj-h{font-family:var(--mono);font-size:.68rem;letter-spacing:.08em;color:var(--muted);margin-bottom:12px}
+  .proj-h b{color:var(--blue);font-weight:600;margin-right:8px}
+  .proj .tabs{margin-bottom:0;border-bottom:0}
+  .deck{margin-top:0;overflow:hidden;border:1px solid var(--line);background:var(--card)}
+  .proj .tabs+.deck{margin-top:12px}
+  .slide[hidden]{display:none}
+  .slide{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);min-height:460px}
   .media{border-right:1px solid var(--line);display:flex;flex-direction:column}
   .stage{flex:1;display:flex;align-items:center;justify-content:center;padding:16px;min-height:260px;
     background-image:radial-gradient(var(--dots) 1px, transparent 1.3px);background-size:18px 18px}
@@ -96,10 +105,6 @@
   .links a:first-child{background:var(--ink);color:var(--paper)}
   .priv{font-family:var(--mono);font-size:.72rem;color:var(--muted)}
   .links a:hover{background:var(--blue);border-color:var(--blue);color:#fff}
-  .nav{display:flex;align-items:center;justify-content:space-between;margin-top:16px;font-family:var(--mono);font-size:.72rem;color:var(--muted)}
-  .nav button{font:inherit;color:var(--ink);background:none;border:1px solid var(--line);padding:8px 14px;cursor:pointer}
-  .nav button:hover{background:var(--ink);color:var(--paper)}
-  .nav button:disabled{opacity:.3;pointer-events:none}
   .support{margin-top:70px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-family:var(--mono);font-size:.72rem;color:var(--muted)}
   .support img{display:block;height:28px;width:auto}
   .wip{margin:22px 0 0;padding:9px 12px;border-left:3px solid var(--blue);font-family:var(--mono);font-size:.72rem;line-height:1.6;color:var(--ink);background:color-mix(in srgb,var(--blue) 9%,transparent)}
@@ -147,9 +152,8 @@
 
   <p class="wip" role="note"><b>[ wip ]</b>This page is under construction and is not in its final version yet.</p>
 
-  <div class="tabs" id="tabs" role="tablist"></div>
-  <section class="deck" id="deck" aria-roledescription="carousel"><div class="track" id="track"></div></section>
-  <div class="nav"><button id="prev" type="button">← prev</button><span id="count">01 / 02</span><button id="next" type="button">next →</button></div>
+  <nav class="idx" id="idx" aria-label="projects"></nav>
+  <div id="sections"></div>
 
   <p class="soon">&gt; more soon_</p>
   <div class="support"><span>// like what I do? you can support me</span><a href="https://ko-fi.com/K8L129VI21" target="_blank" rel="noopener"><img src="https://ko-fi.com/img/githubbutton_sm.svg" alt="Support me on Ko-fi"></a></div>
@@ -160,7 +164,7 @@
 // ── Afegir un projecte = afegir un objecte a aquesta llista ──
 const PROJECTS = [
   {
-    id: "vectorheart", title: "Vectorheart", badge: "theme · open source · free", kind: "spicetify theme", year: "2026", ver: "v1.0",
+    id: "vectorheart", group: "themes", title: "Vectorheart", badge: "theme · open source · free", kind: "spicetify theme", year: "2026", ver: "v1.0",
     tags: ["css", "javascript", "canvas", "spicetify"],
     desc: "A custom theme for the Spotify desktop client, built with Spicetify. It restyles the interface with a similar aesthetic as my personal page, in a night and a day scheme.",
     points: [
@@ -207,7 +211,7 @@ const PROJECTS = [
     links: []
   },
   {
-    id: "kde-theme", title: "KDE theme", badge: "theme · in progress", kind: "desktop theme", year: "2026", ver: "wip",
+    id: "kde-theme", group: "themes", title: "KDE theme", badge: "theme · in progress", kind: "desktop theme", year: "2026", ver: "wip",
     tags: ["kde plasma", "debian"],
     desc: "A theme for the KDE Plasma desktop on my Debian, with the same look as this page.",
     points: [
@@ -222,9 +226,9 @@ const PROJECTS = [
 const esc = s => s.replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]));
 const pad = n => String(n).padStart(2, "0");
 document.getElementById("specN").textContent = pad(PROJECTS.length);
-const track = document.getElementById("track"), tabs = document.getElementById("tabs");
-track.innerHTML = PROJECTS.map((p, i) => `
-  <article class="slide" data-i="${i}" aria-label="${esc(p.title)}">
+
+const card = p => `
+  <article class="slide" data-id="${p.id}" aria-label="${esc(p.title)}">
     <div class="media">
       ${p.shots.length ? `<div class="stage"><img src="${p.shots[0][0]}" alt="${esc(p.title)}"></div>
       <div class="thumbs">${p.shots.map((s, k) => `<button type="button" data-k="${k}" class="${k ? "" : "on"}">${k + 1}</button>`).join("")}<span class="cap">${esc(p.shots[0][1])}</span></div>` : `<div class="stage soon"><span>// preview coming soon</span></div>
@@ -238,38 +242,54 @@ track.innerHTML = PROJECTS.map((p, i) => `
       <ul>${p.points.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
       <div class="links">${p.links.length ? p.links.map(([l, u]) => `<a href="${u}"${u.startsWith("http") ? ' target="_blank" rel="noopener"' : ""}>${l}</a>`).join("") : `<span class="priv">// source code is private</span>`}</div>
     </div>
-  </article>`).join("");
-tabs.innerHTML = PROJECTS.map((p, i) => `<button class="tab" role="tab" type="button" data-i="${i}">${pad(i + 1)} ${esc(p.title)}</button>`).join("");
-// captures dins de cada projecte
-track.addEventListener("click", e => {
+  </article>`;
+
+// seccions: els projectes amb el mateix "group" comparteixen bloc amb pestanyes; els altres van sols
+const SECTIONS = [];
+PROJECTS.forEach(p => {
+  const key = p.group || p.id;
+  let s = SECTIONS.find(x => x.key === key);
+  if (!s) SECTIONS.push(s = { key, title: p.group || p.title, items: [] });
+  s.items.push(p);
+});
+document.getElementById("idx").innerHTML = SECTIONS.map((s, i) => `<a href="#sec-${s.key}" data-key="${s.key}">${pad(i + 1)} ${esc(s.title)}</a>`).join("");
+document.getElementById("sections").innerHTML = SECTIONS.map((s, i) => `
+  <section class="proj" id="sec-${s.key}" data-key="${s.key}">
+    <div class="proj-h"><b>${pad(i + 1)}</b>// ${esc(s.title)}</div>
+    ${s.items.length > 1 ? `<div class="tabs" role="tablist">${s.items.map(p => `<button class="tab" role="tab" type="button" data-id="${p.id}">${esc(p.title)}</button>`).join("")}</div>` : ""}
+    <div class="deck">${s.items.map(card).join("")}</div>
+  </section>`).join("");
+
+// pestanyes dins d'un bloc
+function showItem(sec, id){
+  sec.querySelectorAll(".slide").forEach(a => a.hidden = a.dataset.id !== id);
+  sec.querySelectorAll(".tab").forEach(t => t.classList.toggle("on", t.dataset.id === id));
+}
+document.querySelectorAll(".proj").forEach(sec => showItem(sec, SECTIONS.find(s => s.key === sec.dataset.key).items[0].id));
+document.getElementById("sections").addEventListener("click", e => {
+  const t = e.target.closest(".tab");
+  if (t){ showItem(t.closest(".proj"), t.dataset.id); history.replaceState(null, "", "#" + t.dataset.id); return; }
   const b = e.target.closest(".thumbs button"); if (!b) return;
-  const sl = b.closest(".slide"), p = PROJECTS[+sl.dataset.i], k = +b.dataset.k;
+  const sl = b.closest(".slide"), p = PROJECTS.find(x => x.id === sl.dataset.id), k = +b.dataset.k;
   sl.querySelector(".stage img").src = p.shots[k][0];
   sl.querySelector(".cap").textContent = p.shots[k][1];
   sl.querySelectorAll(".thumbs button").forEach(x => x.classList.toggle("on", x === b));
 });
-// carrusel
-let cur = 0;
-function go(i, push = true){
-  cur = Math.max(0, Math.min(PROJECTS.length - 1, i));
-  track.style.transform = `translateX(${-cur * 100}%)`;
-  tabs.querySelectorAll(".tab").forEach((t, k) => t.classList.toggle("on", k === cur));
-  document.getElementById("count").textContent = `${pad(cur + 1)} / ${pad(PROJECTS.length)}`;
-  document.getElementById("prev").disabled = cur === 0;
-  document.getElementById("next").disabled = cur === PROJECTS.length - 1;
-  if (push) history.replaceState(null, "", "#" + PROJECTS[cur].id);
-}
-tabs.addEventListener("click", e => { const t = e.target.closest(".tab"); if (t) go(+t.dataset.i); });
-document.getElementById("prev").onclick = () => go(cur - 1);
-document.getElementById("next").onclick = () => go(cur + 1);
-addEventListener("keydown", e => { if (e.key === "ArrowLeft") go(cur - 1); if (e.key === "ArrowRight") go(cur + 1); });
-// lliscar amb el dit o el ratolí
-{ let x0 = null; const d = document.getElementById("deck");
-  d.addEventListener("pointerdown", e => { if (e.pointerType !== "mouse" && !e.target.closest("a,button")) x0 = e.clientX; });
-  addEventListener("pointercancel", () => { x0 = null; });
-  addEventListener("pointerup", e => { if (x0 === null) return; const dx = e.clientX - x0; x0 = null; if (String(getSelection()).length) return; if (Math.abs(dx) > 50) go(cur + (dx < 0 ? 1 : -1)); }); }
-const start = PROJECTS.findIndex(p => "#" + p.id === location.hash);
-go(start < 0 ? 0 : start, false);
+
+// enllaç directe: #vectorheart, #kde-theme, #raulette…
+{ const id = location.hash.slice(1), p = PROJECTS.find(x => x.id === id);
+  if (p){ const sec = document.getElementById("sec-" + (p.group || p.id)); showItem(sec, p.id); sec.scrollIntoView(); } }
+
+// l'índex de dalt marca el bloc que estàs veient
+{ const links = [...document.querySelectorAll("#idx a")];
+  const mark = key => links.forEach(a => a.classList.toggle("on", a.dataset.key === key));
+  mark(SECTIONS[0].key);
+  const upd = () => {
+    let cur = SECTIONS[0].key;
+    document.querySelectorAll(".proj").forEach(sec => { if (sec.getBoundingClientRect().top <= 120) cur = sec.dataset.key; });
+    mark(cur);
+  };
+  addEventListener("scroll", upd, { passive: true }); upd(); }
 
 // tema: el mateix que la pàgina principal (online = dia), si no el del sistema; botó per canviar-lo
 const root = document.documentElement;
