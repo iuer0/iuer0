@@ -198,16 +198,20 @@
     font-family:var(--mono);font-size:.62rem;color:var(--ink)}
   #musicCtl .mrow{display:flex;align-items:center;gap:8px}
   /* now playing */
-  #np{display:none;max-width:min(300px,72vw);text-align:right;line-height:1.5;padding:3px 6px;background:color-mix(in srgb,var(--paper) 78%,transparent)}
-  #np.on{display:block}
-  #np .npl{color:var(--muted);letter-spacing:.06em}
-  #npNext{font:inherit;color:var(--ink);background:none;border:0;cursor:pointer;padding:0 0 0 6px}
+  #np{display:none;align-items:stretch;gap:12px;width:min(320px,calc(100vw - 32px));padding:8px;text-align:left;line-height:1.5;
+    background:color-mix(in srgb,var(--paper) 92%,transparent);border:1px solid var(--ink);border-left:4px solid var(--blue);box-shadow:5px 5px 0 var(--blue)}
+  #np.on{display:flex}
+  #npArt{flex:none;width:72px;height:72px;object-fit:cover;background:var(--ink);border:1px solid var(--ink);display:block}
+  #npArt[hidden]{display:none}
+  #np .info{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:space-between;gap:4px}
+  #np .npl{display:flex;align-items:center;gap:6px;color:var(--blue);font-weight:600;letter-spacing:.1em;text-transform:uppercase;font-size:.58rem}
+  #np .npl::before{content:"";width:7px;height:7px;background:var(--blue);animation:pulse 1.2s infinite}
+  #npN{color:var(--muted);font-weight:400;letter-spacing:.06em}
+  #npNext{font:inherit;margin-left:auto;color:var(--ink);background:none;border:0;cursor:pointer;padding:0;text-transform:none;letter-spacing:0;font-weight:400}
   #npNext:hover{color:var(--blue)}
-  #np .txt{display:flex;justify-content:flex-end;gap:6px;min-width:0}
-  #npT{font-weight:600;font-size:.72rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:0 1 auto;min-width:0}
-  #npA{color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:0 100 auto;min-width:0}
-  #npA:not(:empty)::before{content:"· "}
-  #np .txt{animation:npin .5s ease both}
+  #np .txt{min-width:0;animation:npin .5s ease both}
+  #npT{font-family:var(--sans);font-weight:800;font-size:.95rem;line-height:1.2;letter-spacing:-.01em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  #npA{color:var(--muted);font-size:.68rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   @keyframes npin{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
   #vol{-webkit-appearance:none;appearance:none;width:110px;height:13px;background:transparent;cursor:pointer}
   #vol::-webkit-slider-runnable-track{height:1px;background:var(--ink)}
@@ -301,7 +305,7 @@
     #enter .bar{width:100%}
   }
   @media (max-width:640px), (max-height:520px){
-    body{padding:calc(126px + env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) calc(52px + env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left))}
+    body{padding:calc(168px + env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) calc(52px + env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left))}
     .hud-tl{top:calc(16px + env(safe-area-inset-top));left:max(16px, env(safe-area-inset-left))}
     .hud-tr{top:calc(16px + env(safe-area-inset-top));right:max(16px, env(safe-area-inset-right))}
     .hud-bl{bottom:calc(16px + env(safe-area-inset-bottom));left:max(16px, env(safe-area-inset-left))}
@@ -311,6 +315,7 @@
     .cloud{filter:blur(18px)}
     .typed{min-height:2.8em}
   }
+  @media (max-width:640px){ #np{gap:10px;padding:6px;box-shadow:4px 4px 0 var(--blue)} #npArt{width:56px;height:56px} #npT{font-size:.85rem} }
   @media (max-width:380px){
     .typed{font-size:.74rem}
     .title{font-size:2.2rem}
@@ -378,8 +383,11 @@
       <span id="volLbl">vol</span><input type="range" id="vol" min="0" max="100" step="1" aria-label="Volume"><span id="volVal"></span>
     </div>
     <div id="np" aria-live="polite">
-      <div class="npl">// now playing <span id="npN"></span><button id="npNext" type="button" aria-label="Next song">[ next ›]</button></div>
-      <div class="txt"><div id="npT"></div><div id="npA"></div></div>
+      <img id="npArt" alt="" hidden>
+      <div class="info">
+        <div class="npl">now playing <span id="npN"></span><button id="npNext" type="button" aria-label="Next song">[ next › ]</button></div>
+        <div class="txt"><div id="npT"></div><div id="npA"></div></div>
+      </div>
     </div>
   </div>
   <div id="yt"></div>
@@ -599,6 +607,8 @@ const track = () => TRACKS[order[pos]];
 function setTrackUI(){
   const t = track(); if (!t) return;
   $("npT").textContent = t.title; $("npA").textContent = t.artist || "";
+  const art = $("npArt"); art.hidden = true; art.onload = () => { art.hidden = false; }; art.onerror = () => { art.hidden = true; };
+  art.src = t.cover || `https://i.ytimg.com/vi/${t.id}/hqdefault.jpg`;   // portada: la miniatura de YouTube (o "cover" a la llista)
   $("npN").textContent = TRACKS.length > 1 ? `${order[pos] + 1}/${TRACKS.length}` : "";
   $("npNext").style.display = TRACKS.length > 1 ? "" : "none";
   $("np").classList.toggle("on", !!t.title);
