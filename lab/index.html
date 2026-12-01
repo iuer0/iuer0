@@ -30,7 +30,7 @@
     min-height:100vh; -webkit-font-smoothing:antialiased;
   }
   a{color:inherit}
-  .page{max-width:1360px;margin:0 auto;padding:28px 32px 80px}
+  .page{max-width:none;margin:0;padding:28px clamp(20px,3.5vw,64px) 80px}
 
   /* top bar */
   .top{display:flex;justify-content:space-between;align-items:baseline;font-family:var(--mono);font-size:.7rem;
@@ -107,20 +107,22 @@
   .links a:first-child{background:var(--ink);color:var(--paper)}
   .priv{font-family:var(--mono);font-size:.72rem;color:var(--muted)}
   .links a:hover{background:var(--blue);border-color:var(--blue);color:#fff}
-  .support{margin-top:70px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-family:var(--mono);font-size:.72rem;color:var(--muted)}
+  .support{margin-top:56px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-family:var(--mono);font-size:.72rem;color:var(--muted)}
+  .support-side{margin-top:6px;flex-direction:column;align-items:flex-start;gap:8px}
+  .support-bottom{display:none}
   .support img{display:block;height:28px;width:auto}
-  .wip{margin:0;padding:9px 12px;border-left:3px solid var(--blue);font-family:var(--mono);font-size:.72rem;line-height:1.6;color:var(--ink);background:color-mix(in srgb,var(--blue) 9%,transparent)}
-  .wip b{color:var(--blue);font-weight:600;margin-right:6px}
+  /* avís groc de "en desenvolupament" */
+  .devnote{--warn:#e0a800;display:flex;gap:12px;align-items:flex-start;margin:0;padding:11px 14px;font-family:var(--mono);font-size:.72rem;line-height:1.6;
+    color:var(--ink);background:color-mix(in srgb,var(--warn) 16%,transparent);border:1px solid color-mix(in srgb,var(--warn) 70%,transparent);border-left-width:4px}
+  html[data-theme="night"] .devnote{--warn:#f5c518}
+  .devnote svg{flex:none;margin-top:1px;color:var(--warn)}
+  .devnote b{display:block;font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:.66rem;color:var(--warn);margin-bottom:1px}
+  .info .devnote{margin-top:16px}
   .more{margin-top:8px;font-family:var(--mono);font-size:.74rem;color:var(--muted)}
 
   /* ampliació d'un projecte */
   .deep{margin-top:18px;border:1px solid var(--line);background:var(--card)}
-  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
-  .stats div{padding:16px 18px;border-right:1px dashed var(--soft)}
-  .stats div:last-child{border-right:0}
-  .stats b{display:block;font-weight:900;font-size:1.7rem;letter-spacing:-.05em;line-height:1.1}
-  .stats span{display:block;margin-top:4px;font-family:var(--mono);font-size:.62rem;color:var(--muted);line-height:1.4}
-  .blocks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--line)}
+  .blocks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
   .blk{padding:22px 24px 24px;border-bottom:1px solid var(--soft)}
   .blk.l{border-right:1px solid var(--soft)}
   .blk.w{grid-column:1/-1}
@@ -144,7 +146,7 @@
   footer{margin-top:110px;padding-top:14px;border-top:1px solid var(--line);display:flex;justify-content:space-between;
     font-family:var(--mono);font-size:.66rem;color:var(--muted)}
 
-  @media (max-width:999px){.lab{grid-template-columns:1fr;gap:28px;padding-top:40px}.idx{flex-direction:row;flex-wrap:wrap;gap:4px 18px;border-left:0}.idx a{border-left:0;border-bottom:2px solid transparent;padding:6px 0;margin:0}.idx a.on{border-bottom-color:var(--blue)}}
+  @media (max-width:999px){.support-side{display:none}.support-bottom{display:flex}.lab{grid-template-columns:1fr;gap:28px;padding-top:40px}.idx{flex-direction:row;flex-wrap:wrap;gap:4px 18px;border-left:0}.idx a{border-left:0;border-bottom:2px solid transparent;padding:6px 0;margin:0}.idx a.on{border-bottom-color:var(--blue)}}
   @media (max-width:760px){
     .slide{grid-template-columns:1fr}.media{border-right:0;border-bottom:1px solid var(--line)}.info{padding:22px 18px}
   }
@@ -177,14 +179,15 @@
         </dl>
         <div class="spec-bar"></div>
       </div>
-      <p class="wip" role="note"><b>[ wip ]</b>This page is under construction and is not in its final version yet.</p>
+      <div class="devnote" role="note"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><polygon fill="currentColor" points="20.9,9.1 18.1,11.9 12.1,5.9 14.9,3.1"/><g fill="none" stroke="currentColor" stroke-linecap="round"><path d="M5.5 20.5 L15.6 10.4" stroke-width="2.4"/><path d="M9.3 9.3 L19.2 19.2" stroke-width="2.6"/><path d="M6.44 3.85 A3.2 3.2 0 1 1 3.85 6.44" stroke-width="2.6" stroke-linecap="butt"/></g></svg><div><b>Under construction</b>This page is not in its final version yet.</div></div>
       <nav class="idx" id="idx" aria-label="projects"></nav>
+      <div class="support support-side"><span>// like what I do? you can support me</span><a href="https://ko-fi.com/K8L129VI21" target="_blank" rel="noopener"><img src="https://ko-fi.com/img/githubbutton_sm.svg" alt="Support me on Ko-fi"></a></div>
     </aside>
 
     <main class="main">
       <div id="sections"></div>
       <p class="more">&gt; more soon_</p>
-      <div class="support"><span>// like what I do? you can support me</span><a href="https://ko-fi.com/K8L129VI21" target="_blank" rel="noopener"><img src="https://ko-fi.com/img/githubbutton_sm.svg" alt="Support me on Ko-fi"></a></div>
+      <div class="support support-bottom"><span>// like what I do? you can support me</span><a href="https://ko-fi.com/K8L129VI21" target="_blank" rel="noopener"><img src="https://ko-fi.com/img/githubbutton_sm.svg" alt="Support me on Ko-fi"></a></div>
     </main>
   </div>
 
@@ -197,11 +200,12 @@ const PROJECTS = [
   {
     id: "vectorheart", group: "themes", title: "Vectorheart", badge: "theme · open source · free", kind: "spicetify theme", year: "2026", ver: "v1.0",
     tags: ["css", "javascript", "canvas", "spicetify"],
+    wip: "The theme is still being worked on. It features animated backgrounds, so it might lag on some PCs: I haven't run the performance tests yet.",
     desc: "A custom theme for the Spotify desktop client, built with Spicetify. It restyles the interface with a similar aesthetic as my personal page, in a night and a day scheme.",
     points: [
       "Spicetify loads it into Spotify: colours live in a scheme file, the layout in a stylesheet, and a small script adds the background.",
       "Nothing in Spotify is modified, so it can be removed or updated at any time.",
-      "Install steps are in the repo, it features animations on background so it might be laggy on some pcs but i haven't gotten to the performance test part yet so i might be wrong, besides theme is still in development."
+      "Install steps are in the repo."
     ],
     shots: [
       ["img/vh-home-night-v2.jpg", "Home · night (sample content)"],
@@ -228,7 +232,8 @@ const PROJECTS = [
   {
     id: "raulette", title: "Raulette", badge: "school project · team · private repo", kind: "game", year: "2026", ver: "v1",
     tags: ["unity", "c#", "blender", "mixamo"],
-    desc: "A two-player, turn-based game inspired by Buckshot Roulette, set at night in my school's staff room. It was the group project of my intermodular module. The game is still in early development stages.",
+    wip: "The game is still at an early stage and is being improved.",
+    desc: "A two-player, turn-based game inspired by Buckshot Roulette, set at night in my school's staff room. It was the group project of my intermodular module.",
     points: [
       "Players take turns firing a gun loaded with a random mix of live and blank rounds, and items change the odds.",
       "Built in Unity with 3D characters made in Blender and animated with Mixamo, in a pixelated retro look.",
@@ -243,49 +248,15 @@ const PROJECTS = [
       ["img/raulette/anim-sien.mp4", "Animation · shooting himself", "img/raulette/anim-sien-poster.webp"],
       ["img/raulette/luger-desmontada.webp", "The gun model as imported: loose parts"],
       ["img/raulette/luger-montada.webp", "The gun model, fixed and assembled"],
-      ["img/raulette/obj-esposas.webp", "Item · handcuffs"],
-      ["img/raulette/obj-lupa.webp", "Item · magnifying glass"],
-      ["img/raulette/obj-pildoras.webp", "Item · pills"],
-      ["img/raulette/obj-balas.webp", "Live bullets (red) and blanks"]
     ],
     deep: {
-      stats: [["6", "people on the team"], ["2 weeks", "to the first playable build"], ["~9.7k", "lines of C#"], ["~5.9k", "lines of Python"], ["7", "items with their own effect"], ["10", "versions of the shooting animation"]],
       blocks: [
-        { side: "l", h: "// how a match works", list: [
-          "Two players share one computer and sit on opposite sides of a table in the staff room. Each one plays as one of four characters: three teachers and a student.",
-          "A match has up to three rounds, with 2, 4 and 6 lives. Whoever wins two rounds wins the match.",
-          "Each load has between 4 and 8 bullets, with at least one live and one blank. The game says how many of each, but never in which order.",
-          "Shooting yourself with a blank keeps your turn. Any other shot passes it.",
-          "Every reload gives each player up to two new items, with a maximum of eight."
-        ]},
-        { side: "r", h: "// items", kv: [
-          ["Adrenaline", "Steals an item from the rival and uses it at once."],
-          ["Drink", "Ejects the current bullet and shows what it was."],
-          ["Handcuffs", "The rival loses their next turn."],
-          ["Magnifying glass", "Shows the current bullet."],
-          ["Pills", "50%: heals up to two lives. 50%: lose one."],
-          ["Phone", "Shows a random bullet from further ahead."],
-          ["Cigarette", "Recovers one life."]
-        ]},
         { side: "w", h: "// what it is built with", kv: [
           ["C# · Unity 6 + URP", "The game itself: match rules, table, camera, interface, audio and effects. Around 9.7k lines in 59 scripts, split between the match and the menu."],
           ["Python · Blender API", "Scripts that generate each character animation (shoot, empty chamber, shoot yourself, handcuffs, smoke) and export it to Unity. Around 5.9k lines."],
           ["Blender · Rigify", "Modelling and rigging of the characters. The rig of one of the teachers has 661 bones."],
           ["Mixamo", "Base animations for the arrival in the staff room."],
           ["Git · GitHub", "One shared repository for six people: code, models, animations and builds."]
-        ]},
-        { side: "l", h: "// timeline", tl: [
-          ["6 Oct", "Unity 6 project, the table, the physical objects and a first build."],
-          ["8 Oct", "The gun with its magazine, a cinematic camera and menu v1."],
-          ["13 Oct", "Shooting synced with the audio, muzzle flash and hit effects."],
-          ["15 Oct", "Model audit, victory screen and the Windows build."],
-          ["20 Oct", "The first teacher model replaces the placeholder rival, a tank with 1.8 million vertices."],
-          ["22 Oct", "First gameplay animations: shooting the player and shooting himself."],
-          ["Nov", "Menu v10, character select, more animations and the v1.0.0 build."]
-        ]},
-        { side: "r", h: "// animating by script", p: [
-          "Instead of keyframing by hand, each animation is a Python script run in Blender: the character sits down, takes the gun, aims, shoots and puts it back. The clip is then exported to Unity with markers that become animation events, like the shot or the click of the handcuffs.",
-          "The hard part was the hand. It took ten versions to make it hold the gun properly: fingers bending backwards, a thumb going through the grip, the index finger 3.7 cm away from the trigger. In the last version it sits 0.1 cm from it."
         ]},
         { side: "w", h: "// my part", list: [
           "Development of the game together with the rest of the team.",
@@ -300,10 +271,11 @@ const PROJECTS = [
   {
     id: "kde-theme", group: "themes", title: "KDE theme", badge: "theme · in progress", kind: "desktop theme", year: "2026", ver: "wip",
     tags: ["kde plasma", "debian"],
+    wip: "I am working on it. There is nothing to show yet.",
     desc: "A theme for the KDE Plasma desktop on my Debian, with the same look as this page.",
     points: [
       "The idea is to bring the page's colours and shapes to the whole desktop.",
-      "It is still in progress, so there is nothing to preview or download yet."
+      "Nothing to preview or download yet."
     ],
     shots: [],
     links: []
@@ -314,12 +286,12 @@ const esc = s => s.replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;
 const pad = n => String(n).padStart(2, "0");
 document.getElementById("specN").textContent = pad(PROJECTS.length);
 
+const ICON = '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><polygon fill="currentColor" points="20.9,9.1 18.1,11.9 12.1,5.9 14.9,3.1"/><g fill="none" stroke="currentColor" stroke-linecap="round"><path d="M5.5 20.5 L15.6 10.4" stroke-width="2.4"/><path d="M9.3 9.3 L19.2 19.2" stroke-width="2.6"/><path d="M6.44 3.85 A3.2 3.2 0 1 1 3.85 6.44" stroke-width="2.6" stroke-linecap="butt"/></g></svg>';
 const media = m => /\.mp4$/.test(m[0])
   ? `<video src="${m[0]}" poster="${m[2] || ""}" autoplay muted loop playsinline></video>`
   : `<img src="${m[0]}" alt="">`;
 const deepHtml = d => `
   <div class="deep">
-    <div class="stats">${d.stats.map(([v, l]) => `<div><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join("")}</div>
     <div class="blocks">${d.blocks.map(b => `
       <div class="blk ${b.side}">
         <h3>${esc(b.h)}</h3>
@@ -342,6 +314,7 @@ const card = p => `
       <div class="stack">${p.tags.map(esc).join(" · ")}</div>
       <p class="desc">${esc(p.desc)}</p>
       <ul>${p.points.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
+      ${p.wip ? `<div class="devnote" role="note">${ICON}<div><b>Under development</b>${esc(p.wip)}</div></div>` : ""}
       <div class="links">${p.links.length ? p.links.map(([l, u]) => `<a href="${u}"${u.startsWith("http") ? ' target="_blank" rel="noopener"' : ""}>${l}</a>`).join("") : `<span class="priv">// source code is private</span>`}</div>
     </div>
   </article>`;
