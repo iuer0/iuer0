@@ -2,7 +2,7 @@
 
 I'm an IT student (CFGM in Microcomputer Systems and Networks). Networking is what I enjoy most, and cybersecurity in particular. I learn by building small things, so this is where I keep them.
 
-Check out my personal page: **[iuer0.com](https://iuer0.com)** 
+You can check my portfolio on  **[iuer0.com](https://iuer0.com)** 
 
 If you'd like to, you can support me here:
 
