@@ -105,6 +105,9 @@
   .links a{font-family:var(--mono);font-size:.72rem;font-weight:600;letter-spacing:.06em;text-decoration:none;
     padding:9px 14px;border:1px solid var(--ink);transition:background .15s,color .15s}
   .links a:first-child{background:var(--ink);color:var(--paper)}
+  .site{margin-top:14px;font-family:var(--mono);font-size:.74rem;line-height:1.6;color:var(--muted)}
+  .site a{color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--blue)}
+  .site a:hover{color:var(--blue)}
   .priv{font-family:var(--mono);font-size:.72rem;color:var(--muted)}
   .links a:hover{background:var(--blue);border-color:var(--blue);color:#fff}
   .support{margin-top:56px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-family:var(--mono);font-size:.72rem;color:var(--muted)}
@@ -266,6 +269,7 @@ const PROJECTS = [
         ]}
       ]
     },
+    site: ["raulette.es", "https://raulette.es"],
     links: []
   },
   {
@@ -316,6 +320,7 @@ const card = p => `
       <ul>${p.points.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
       ${p.wip ? `<div class="devnote" role="note">${ICON}<div><b>Under development</b>${esc(p.wip)}</div></div>` : ""}
       <div class="links">${p.links.length ? p.links.map(([l, u]) => `<a href="${u}"${u.startsWith("http") ? ' target="_blank" rel="noopener"' : ""}>${l}</a>`).join("") : `<span class="priv">// source code is private</span>`}</div>
+      ${p.site ? `<p class="site">Find more info about this project at <a href="${p.site[1]}" target="_blank" rel="noopener">${p.site[0]}</a></p>` : ""}
     </div>
   </article>`;
 
