@@ -269,7 +269,7 @@ const PROJECTS = [
         ]}
       ]
     },
-    site: ["raulette.es", "https://raulette.es"],
+    site: ["raulette.es", "https://raulette.es", "SrCente", "https://github.com/SrCente"],
     links: []
   },
   {
@@ -320,7 +320,7 @@ const card = p => `
       <ul>${p.points.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
       ${p.wip ? `<div class="devnote" role="note">${ICON}<div><b>Under development</b>${esc(p.wip)}</div></div>` : ""}
       <div class="links">${p.links.length ? p.links.map(([l, u]) => `<a href="${u}"${u.startsWith("http") ? ' target="_blank" rel="noopener"' : ""}>${l}</a>`).join("") : `<span class="priv">// source code is private</span>`}</div>
-      ${p.site ? `<p class="site">Find more info about this project at <a href="${p.site[1]}" target="_blank" rel="noopener">${p.site[0]}</a></p>` : ""}
+      ${p.site ? `<p class="site">Find more info about this project at <a href="${p.site[1]}" target="_blank" rel="noopener">${p.site[0]}</a>${p.site[2] ? `<br>Website made by <a href="${p.site[3]}" target="_blank" rel="noopener">${p.site[2]}</a>.` : ""}</p>` : ""}
     </div>
   </article>`;
 
