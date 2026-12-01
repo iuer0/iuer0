@@ -194,8 +194,21 @@
   #enter p{font-family:var(--mono);font-size:.7rem;animation:pulse 1.6s infinite}
   @keyframes pulse{50%{opacity:.3}}
 
-  #musicCtl{position:fixed;z-index:5;top:72px;right:22px;display:none;align-items:center;gap:8px;
+  #musicCtl{position:fixed;z-index:5;top:72px;right:22px;display:none;flex-direction:column;align-items:flex-end;gap:8px;
     font-family:var(--mono);font-size:.62rem;color:var(--ink)}
+  #musicCtl .mrow{display:flex;align-items:center;gap:8px}
+  /* now playing */
+  #np{display:none;max-width:min(300px,72vw);text-align:right;line-height:1.5;padding:3px 6px;background:color-mix(in srgb,var(--paper) 78%,transparent)}
+  #np.on{display:block}
+  #np .npl{color:var(--muted);letter-spacing:.06em}
+  #npNext{font:inherit;color:var(--ink);background:none;border:0;cursor:pointer;padding:0 0 0 6px}
+  #npNext:hover{color:var(--blue)}
+  #np .txt{display:flex;justify-content:flex-end;gap:6px;min-width:0}
+  #npT{font-weight:600;font-size:.72rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:0 1 auto;min-width:0}
+  #npA{color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:0 100 auto;min-width:0}
+  #npA:not(:empty)::before{content:"· "}
+  #np .txt{animation:npin .5s ease both}
+  @keyframes npin{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
   #vol{-webkit-appearance:none;appearance:none;width:110px;height:13px;background:transparent;cursor:pointer}
   #vol::-webkit-slider-runnable-track{height:1px;background:var(--ink)}
   #vol::-moz-range-track{height:1px;background:var(--ink)}
@@ -283,12 +296,12 @@
     #musicBtn{padding:10px 4px}
   }
   @media (prefers-reduced-motion:reduce){
-    .cloud,.live,.cursor,.wrap.show,#enter .bar,#enter p,#eq i,.labbtn::after,.labbtn b svg,.labbtn em{animation:none}
+    .cloud,.live,.cursor,.wrap.show,#enter .bar,#enter p,#eq i,#np .txt,.labbtn::after,.labbtn b svg,.labbtn em{animation:none}
     .wrap{opacity:1;transform:none}
     #enter .bar{width:100%}
   }
   @media (max-width:640px), (max-height:520px){
-    body{padding:calc(98px + env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) calc(52px + env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left))}
+    body{padding:calc(126px + env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) calc(52px + env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left))}
     .hud-tl{top:calc(16px + env(safe-area-inset-top));left:max(16px, env(safe-area-inset-left))}
     .hud-tr{top:calc(16px + env(safe-area-inset-top));right:max(16px, env(safe-area-inset-right))}
     .hud-bl{bottom:calc(16px + env(safe-area-inset-bottom));left:max(16px, env(safe-area-inset-left))}
@@ -360,8 +373,14 @@
     <p>[ click to enter ]</p>
   </div></div>
   <div id="musicCtl">
-    <span id="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><button id="musicBtn">[ sound: on ]</button>
-    <span id="volLbl">vol</span><input type="range" id="vol" min="0" max="100" step="1" aria-label="Volume"><span id="volVal"></span>
+    <div class="mrow">
+      <span id="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><button id="musicBtn">[ sound: on ]</button>
+      <span id="volLbl">vol</span><input type="range" id="vol" min="0" max="100" step="1" aria-label="Volume"><span id="volVal"></span>
+    </div>
+    <div id="np" aria-live="polite">
+      <div class="npl">// now playing <span id="npN"></span><button id="npNext" type="button" aria-label="Next song">[ next ›]</button></div>
+      <div class="txt"><div id="npT"></div><div id="npA"></div></div>
+    </div>
   </div>
   <div id="yt"></div>
   <audio id="audio" loop preload="auto"></audio>
@@ -410,7 +429,16 @@ const CONFIG = {
   tags: ["ensopit"],          // la resta (available / afk) s'afegeix sola segons Discord
   discordId: "620169027612049409",            // la teva ID de Discord (via Lanyard) per l'estat en directe
   music: "",                // un mp3 teu a la mateixa carpeta, ex: "music.mp3" (té prioritat sobre YouTube)
-  youtube: "YZMwZJjagjA",   // ID del vídeo de YouTube per a la música (buit = sense música)
+  // Llista de cançons de YouTube: sonen en ordre aleatori i passen soles. "id" = ID del vídeo.
+  // Per a les barres de so, cada cançó té el seu anàlisi a eq/<id>.bin (si no n'hi ha, les barres fan una simulació).
+  playlist: [
+    { id: "coT-TN5U1V8", title: "still love you (slowed)", artist: "GLM-RST" },
+    { id: "aqGdsNSNi6Q", title: "OXMY!",                   artist: "ONIMXRU" },
+    { id: "zc7wi73HBBA", title: "genesis",                 artist: "" },
+    { id: "M0XovxlTUE8", title: "Stab The Voice",          artist: "Release" },
+    { id: "xC2VBEGJYDE", title: "Fe en Rebelión",          artist: "yaego" }
+  ],
+  youtube: "",              // alternativa: un sol ID de YouTube (només s'usa si "playlist" és buida)
   volume: 100,              // volum inicial de la barra, 0-100
   master: 0.3,              // volum general: la barra al 100 sona al 30% real
   // url = obre un enllaç · copy = copia el text al porta-retalls (per a IDs sense pàgina pública)
@@ -561,31 +589,64 @@ const audio = $("audio");
 const useFile = !!CONFIG.music;
 const realVol = v => Math.round(v * CONFIG.master);
 if (useFile){ audio.src = CONFIG.music; audio.volume = realVol(CONFIG.volume) / 100; }
-if (CONFIG.youtube && !useFile){
+
+// llista: ordre aleatori; quan s'acaba, es barreja de nou sense repetir la darrera
+const TRACKS = (CONFIG.playlist && CONFIG.playlist.length) ? CONFIG.playlist : (CONFIG.youtube ? [{ id: CONFIG.youtube, title: "", artist: "" }] : []);
+const HAS_YT = TRACKS.length > 0 && !useFile;
+const shuffle = a => { for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const order = shuffle(TRACKS.map((_, i) => i)); let pos = 0, fails = 0;
+const track = () => TRACKS[order[pos]];
+function setTrackUI(){
+  const t = track(); if (!t) return;
+  $("npT").textContent = t.title; $("npA").textContent = t.artist || "";
+  $("npN").textContent = TRACKS.length > 1 ? `${order[pos] + 1}/${TRACKS.length}` : "";
+  $("npNext").style.display = TRACKS.length > 1 ? "" : "none";
+  $("np").classList.toggle("on", !!t.title);
+  const el = $("np").querySelector(".txt"); el.style.animation = "none"; void el.offsetWidth; el.style.animation = "";
+  loadEq(t.id);
+}
+function nextTrack(){
+  if (!player || !ytReady || TRACKS.length < 2) return;
+  pos++;
+  if (pos >= order.length){
+    const last = order[order.length - 1]; shuffle(order);
+    if (order[0] === last){ [order[0], order[1]] = [order[1], order[0]]; }
+    pos = 0;
+  }
+  setTrackUI();
+  player.loadVideoById(track().id);
+}
+if (HAS_YT){
   const tag = document.createElement("script");
   tag.src = "https://www.youtube.com/iframe_api";
   document.head.appendChild(tag);
 }
 window.onYouTubeIframeAPIReady = () => {
   player = new YT.Player("yt", {
-    width: 200, height: 200, videoId: CONFIG.youtube,
-    playerVars: { autoplay: 0, controls: 0, loop: 1, playlist: CONFIG.youtube, playsinline: 1,
+    width: 200, height: 200, videoId: track().id,
+    playerVars: { autoplay: 0, controls: 0, playsinline: 1,
                   origin: location.protocol.startsWith("http") ? location.origin : undefined },
     events: {
-      onReady: () => { ytReady = true; player.setVolume(0); if (wantPlay) startSong(); },
+      onReady: () => { ytReady = true; player.setVolume(0); setTrackUI(); if (wantPlay) startSong(); },
+      onStateChange: e => {
+        if (e.data === 1) fails = 0;                                        // sona
+        if (e.data === 0){ if (TRACKS.length > 1) nextTrack(); else { player.seekTo(0); player.playVideo(); } }   // s'ha acabat: la següent
+      },
       onError: e => {
         // 2 = ID incorrecte · 100 = vídeo no existeix · 101/150 = el propietari no deixa incrustar-lo · 153 = pàgina oberta com a arxiu
         const why = { 2:"id", 5:"html5", 100:"not found", 101:"not embeddable", 150:"not embeddable", 153:"open via http" }[e.data] || e.data;
+        console.warn("YouTube error", e.data, why, track().id);
+        if (TRACKS.length > 1 && ++fails < TRACKS.length){ nextTrack(); return; }   // salta les que no es poden reproduir
         $("musicCtl").style.display = "flex";
         $("musicBtn").textContent = `[ sound: error ${e.data} · ${why} ]`;
-        console.warn("YouTube error", e.data, why);
       }
     }
   });
 };
+$("npNext").addEventListener("click", nextTrack);
 // el clic d'entrada espera que el reproductor estigui llest: així el navegador deixa activar el so amb el mateix clic
 const enterP = document.querySelector("#enter p"), enterTxt = enterP.textContent;
-let enterOk = useFile || !CONFIG.youtube;
+let enterOk = useFile || !HAS_YT;
 if (!enterOk){
   enterP.textContent = "[ loading... ]";
   const ok = () => { if (enterOk) return; enterOk = true; enterP.textContent = enterTxt; };
@@ -611,7 +672,7 @@ $("enter").addEventListener("click", () => {
   if (useFile){
     audio.play().catch(() => {});
     $("musicCtl").style.display = "flex";
-  } else if (CONFIG.youtube){
+  } else if (HAS_YT){
     wantPlay = true;
     if (ytReady) startSong();
     $("musicCtl").style.display = "flex";
@@ -898,8 +959,11 @@ const TOWERS = [[-7,13,2.2,9,2],[-4,10,1.6,6,1.6],[4.5,11,1.8,7.5,1.8],[7.5,14,2
 // YouTube no deixa llegir l'àudio de la pàgina: les barres segueixen un anàlisi de la cançó fet abans (eq.bin: 32 bandes a 25 fps)
 // i s'alineen amb el temps de reproducció. Si eq.bin no es pot carregar, fan una simulació.
 let eqOn = false, eqLvl = 0, eqLast = 0, eqT0 = 0, eqP0 = 0, EQ = null, eqSm = [];
-if (!CONFIG.music){
-  fetch("eq.bin").then(r => r.ok ? r.arrayBuffer() : Promise.reject()).then(buf => {
+function loadEq(id){
+  EQ = null;
+  if (CONFIG.music) return;
+  fetch(`eq/${id}.bin`).then(r => r.ok ? r.arrayBuffer() : Promise.reject()).then(buf => {
+    if (track() && track().id !== id) return;                       // ja ha canviat de cançó
     const u = new Uint8Array(buf); EQ = { B: u[0], fps: u[1], d: u.subarray(2) }; EQ.n = Math.floor(EQ.d.length / EQ.B);
   }).catch(() => {});
 }
