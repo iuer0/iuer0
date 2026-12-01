@@ -26,7 +26,7 @@ The whole page is a single self-contained HTML file (`index.html`): no framework
 
 - **Live status.** It reads my Discord presence through [Lanyard](https://github.com/Phineas/lanyard), using its WebSocket for real-time updates and falling back to polling if the socket drops. The status decides the colour scheme (online → day, busy → dusk, away/offline → night) and shows what I'm listening to or playing.
 - **Background scene.** A `<canvas>` draws the wireframe scene. The colours are blended between schemes, so changing status fades smoothly instead of jumping.
-- **Music.** Optional ambient music from a local `mp3` or a hidden YouTube player, with a volume control.
+- **Music.** A playlist of YouTube songs (`CONFIG.playlist`) that plays in random order through a hidden player, with a volume control, a "now playing" label with title and artist, and a next button. The sound bars above the horizon follow a spectrum analysed beforehand for each song (`eq/<video id>.bin`), because YouTube does not let the page read the audio; a song without one gets a simulated animation. A local `mp3` can be used instead.
 - **Accessibility.** Animations stop when the system asks for reduced motion.
 
 ## Files
