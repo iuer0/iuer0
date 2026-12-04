@@ -18,15 +18,15 @@ My personal page, basically a digital introduction: it gathers my social network
 
 | Night | Day |
 |---|---|
-| ![Night scheme](lab/img/site-night-v3.jpg) | ![Day scheme](lab/img/site-day-v3.jpg) |
+| ![Night scheme](lab/img/site-night-v4.jpg) | ![Day scheme](lab/img/site-day-v4.jpg) |
 
 ## How it works
 
-The whole page is a single self-contained HTML file (`index.html`): no frameworks, no dependencies and no build step. Styles, scripts, icons and the avatar are all inside it, so it can be opened locally or served from any static host.
+The page is a single HTML file (`index.html`): no frameworks, no packages and no build step. Styles, scripts, icons and the avatar are all inside it, so it can be served from any static host. Besides its own files it only loads the Google Fonts (Inter and JetBrains Mono), the YouTube player and the Lanyard API.
 
 - **Live status.** It reads my Discord presence through [Lanyard](https://github.com/Phineas/lanyard), using its WebSocket for real-time updates and falling back to polling if the socket drops. The status decides the colour scheme (online → day, busy → dusk, away/offline → night) and shows what I'm listening to or playing.
 - **Background scene.** A `<canvas>` draws the wireframe scene. The colours are blended between schemes, so changing status fades smoothly instead of jumping.
-- **Music.** A playlist of YouTube songs (`CONFIG.playlist`) that plays in random order through a hidden player, with a volume control, a "now playing" label with title and artist, and a next button. The sound bars above the horizon follow a spectrum analysed beforehand for each song (`eq/<video id>.bin`), because YouTube does not let the page read the audio; a song without one gets a simulated animation. A local `mp3` can be used instead.
+- **Music.** A playlist of YouTube songs (`CONFIG.playlist`) that plays in random order through a hidden player, with a volume control and a "now playing" card with the cover (the YouTube thumbnail), title, artist, position in the list and a next button. A song that cannot be embedded is skipped. The sound bars above the horizon follow a spectrum analysed beforehand for each song (`eq/<video id>.bin`), because YouTube does not let the page read the audio; a song without one gets a simulated animation. `tools/make-eq.py` generates one from an mp3. A local `mp3` can be used instead of YouTube.
 - **Accessibility.** Animations stop when the system asks for reduced motion.
 
 ## Files
@@ -34,15 +34,19 @@ The whole page is a single self-contained HTML file (`index.html`): no framework
 | Path | What it is |
 |---|---|
 | `index.html` | The page itself, with the settings at the top of its script |
+| `eq/` | One spectrum file per song for the sound bars (`<video id>.bin`) |
+| `tools/` | `make-eq.py`, which generates those spectrum files |
 | `lab/` | The portfolio page (`lab/index.html`) and its screenshots in `lab/img/` |
-| `avatar*.jpg`, `favicon*`, `og.png` | Avatar, icons and the link-preview image |
+| `avatar*.jpg`, `favicon*`, `og.png` | Avatars (day and night), icons and the link-preview image (1200×300, used by Discord and other apps) |
 | `CNAME` | Custom domain for GitHub Pages |
 
 ## Making it yours
 
-Everything personal is in the `CONFIG` object at the top of the script in `index.html`: name, avatar, language line, the rotating bio lines, tags, social links, music and your Discord ID.
+Everything personal is in the `CONFIG` object at the top of the script in `index.html`: name, avatar, language line, the rotating bio lines, tags, social links, the music playlist and your Discord ID.
 
 For the live status, set `discordId` to your own Discord user ID and join the [Lanyard server](https://discord.gg/lanyard), which is what lets it see your presence.
+
+For the music, list the YouTube videos in `playlist` (`id`, `title`, `artist`). To make the sound bars follow a song, run `python3 tools/make-eq.py song.mp3 VIDEO_ID` and commit the resulting `eq/VIDEO_ID.bin`.
 
 To preview a scheme without changing your real status, add `?status=` to the URL: `online`, `dnd`, `idle` or `offline` (for example `index.html?status=dnd`).
 
@@ -53,3 +57,4 @@ It is deployed with GitHub Pages straight from `main`, on a custom domain set in
 ## Related
 
 - [vectorheart-spotify-theme](https://github.com/iuer0/vectorheart-spotify-theme): a Spicetify theme for Spotify with the same look as this page.
+- [raulette](https://github.com/iuer0/raulette): the game of our intermodular project, built by a team of six. More info at [raulette.es](https://raulette.es).
