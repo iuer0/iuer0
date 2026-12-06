@@ -18,7 +18,11 @@ My personal page, basically a digital introduction: it gathers my social network
 
 | Night | Day |
 |---|---|
-| ![Night scheme](lab/img/site-night-v4.jpg) | ![Day scheme](lab/img/site-day-v4.jpg) |
+| ![Night scheme](lab/img/site-night-v5.jpg) | ![Day scheme](lab/img/site-day-v5.jpg) |
+
+The lab (`/lab`), with its animated ASCII background:
+
+![The lab](lab/img/lab-v1.jpg)
 
 ## How it works
 
@@ -36,7 +40,7 @@ The page is a single HTML file (`index.html`): no frameworks, no packages and no
 | `index.html` | The page itself, with the settings at the top of its script |
 | `eq/` | One spectrum file per song for the sound bars (`<video id>.bin`) |
 | `tools/` | `make-eq.py`, which generates those spectrum files |
-| `lab/` | The portfolio page (`lab/index.html`), its screenshots in `lab/img/` and `lab/flora-bg.js`, the animated ASCII lily-field background (no dependencies, options as `data-*` attributes on the script tag) |
+| `lab/` | The portfolio page (`lab/index.html`, night scheme only), its screenshots in `lab/img/`, its own ASCII `io.` favicon and `lab/flora-bg.js`, the animated ASCII lily-field background (no dependencies, options as `data-*` attributes on the script tag) |
 | `avatar*.jpg`, `favicon*`, `og.png` | Avatars (day and night), icons and the link-preview image (1200×300, used by Discord and other apps) |
 | `CNAME` | Custom domain for GitHub Pages |
 
