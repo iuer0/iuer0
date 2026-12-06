@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="night">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -171,7 +171,6 @@
     <a class="logo" href="../">iuer0<i>.</i></a>
     <nav>
       <a href="../">← home</a>
-      <button id="theme" type="button" aria-label="toggle theme">[ day / night ]</button>
     </nav>
   </header>
 
@@ -384,18 +383,9 @@ document.getElementById("sections").addEventListener("click", e => {
   };
   addEventListener("scroll", upd, { passive: true }); upd(); }
 
-// tema: el mateix que la pàgina principal (online = dia), si no el del sistema; botó per canviar-lo
-const root = document.documentElement;
-function initial(){
-  try{ const s = localStorage.getItem("iuer0-status"); if (s) return s === "online" ? "day" : "night"; }catch(e){}
-  return matchMedia("(prefers-color-scheme: dark)").matches ? "night" : "day";
-}
-function setTheme(t){ root.dataset.theme = t; try{ localStorage.setItem("iuer0-lab-theme", t); }catch(e){} }
-let saved = null; try{ saved = localStorage.getItem("iuer0-lab-theme"); }catch(e){}
-setTheme(saved || initial());
-document.getElementById("theme").addEventListener("click", () => setTheme(root.dataset.theme === "night" ? "day" : "night"));
+// el lab nomes te tema de nit (html data-theme="night")
 </script>
-<!-- fons animat de lliris en ASCII: nomes de nit (de dia es queda el fons de punts) -->
-<script src="flora-bg.js" defer data-only-theme="night" data-opacity=".9"></script>
+<!-- fons animat de lliris en ASCII -->
+<script src="flora-bg.js" defer data-opacity=".9"></script>
 </body>
 </html>
