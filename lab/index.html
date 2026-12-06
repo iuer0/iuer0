@@ -30,7 +30,14 @@
     min-height:100vh; -webkit-font-smoothing:antialiased;
   }
   a{color:inherit}
-  .page{max-width:none;margin:0;padding:28px clamp(20px,3.5vw,64px) 80px}
+  .page{position:relative;z-index:1;max-width:none;margin:0;padding:28px clamp(20px,3.5vw,64px) 80px}
+  /* de nit, un vel fosc darrere el text perque el fons animat (flora-bg.js) no molesti la lectura */
+  html[data-theme="night"] .page::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+    background:linear-gradient(90deg,rgba(6,10,20,.5),rgba(6,10,20,.14) 40%,rgba(6,10,20,.08))}
+  @media (max-width:700px){
+    html[data-theme="night"] .page::before{background:rgba(6,10,20,.5)}
+    .flora-bg{opacity:.55!important}
+  }
 
   /* top bar */
   .top{display:flex;justify-content:space-between;align-items:baseline;font-family:var(--mono);font-size:.7rem;
@@ -388,5 +395,7 @@ let saved = null; try{ saved = localStorage.getItem("iuer0-lab-theme"); }catch(e
 setTheme(saved || initial());
 document.getElementById("theme").addEventListener("click", () => setTheme(root.dataset.theme === "night" ? "day" : "night"));
 </script>
+<!-- fons animat de lliris en ASCII: nomes de nit (de dia es queda el fons de punts) -->
+<script src="flora-bg.js" defer data-only-theme="night" data-opacity=".9"></script>
 </body>
 </html>
