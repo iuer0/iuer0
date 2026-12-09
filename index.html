@@ -165,9 +165,11 @@
   .activity .prog span{flex:1;height:2px;background:var(--frame);position:relative}
   .activity .prog span i{position:absolute;left:0;top:0;bottom:0;background:var(--blue)}
 
-  .mid{display:flex;gap:14px;align-items:flex-start;margin-top:4px}
-  .mid .col{flex:1;min-width:0}
-  .links{display:grid;grid-template-columns:1fr;gap:6px;margin-top:12px;width:40%;flex:none}
+  .ident{position:relative;flex:1;min-width:0}
+  /* botons de xarxes: nomes la icona, en fila, a la cantonada inferior dreta del bloc del titol */
+  .links{position:absolute;right:0;bottom:-2px;display:flex;gap:6px;margin:0}
+  .top .links a{width:32px;height:32px;min-height:0;padding:0;justify-content:center}
+  .top .links a span{display:none}
   .links a{display:flex;align-items:center;gap:7px;padding:8px 9px;border:1px solid var(--ink);background:var(--solid);
     font-family:var(--mono);font-size:.66rem;color:var(--ink);text-decoration:none;
     transition:background .15s,color .15s,border-color .15s,transform .15s}
@@ -394,24 +396,20 @@
       <div class="stamp">07 // FEB</div>
       <div class="top">
         <div class="avatar" id="avatar"></div>
-        <div>
+        <div class="ident">
           <h1 class="title" id="name"></h1>
           <div class="role">IT Student</div>
           <div class="meta">
             <div class="cstatus" id="cstatus"></div>
             <div>iuer0.com</div>
           </div>
+          <nav class="links" id="links"></nav>
         </div>
       </div>
       <div class="rule"></div>
       <div class="tags" id="tags"></div>
-      <div class="mid">
-        <div class="col">
-          <p class="typed"><span id="typed"></span><span class="cursor"></span></p>
-          <div class="activity" id="activity"></div>
-        </div>
-        <nav class="links" id="links"></nav>
-      </div>
+      <p class="typed"><span id="typed"></span><span class="cursor"></span></p>
+      <div class="activity" id="activity"></div>
       <a class="labrow" href="lab/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6l-5.5 9.5A1.5 1.5 0 0 0 5.8 21h12.4a1.5 1.5 0 0 0 1.3-2.5L14 9V3"/><path d="M7.5 15h9"/><circle class="bub" cx="11" cy="18" r="1.2"/><circle class="bub" cx="14" cy="17" r=".9"/></svg><b>lab</b><span>see my projects</span><em>→</em></a>
       <div class="foot"><span>© 2026 iuer0</span><div class="barcode"></div></div>
     </main>
@@ -516,6 +514,7 @@ const FORCE = new URLSearchParams(location.search).get("status");
 CONFIG.links.forEach(l => {
   const a = document.createElement("a");
   a.innerHTML = `${ico(l.icon)}<span>${esc(l.label)}</span>`;
+  a.setAttribute("aria-label", l.label); a.title = l.copy || l.label;
   if (l.mail){
     a.href = "#";
     a.addEventListener("click", e => { e.preventDefault(); location.href = "mai" + "lto:" + l.mail.join("@"); });
