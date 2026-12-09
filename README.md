@@ -18,7 +18,7 @@ My personal page, basically a digital introduction: it gathers my social network
 
 | Night | Day |
 |---|---|
-| ![Night scheme](lab/img/site-night-v6.jpg) | ![Day scheme](lab/img/site-day-v6.jpg) |
+| ![Night scheme](lab/img/site-night-v7.jpg) | ![Day scheme](lab/img/site-day-v7.jpg) |
 
 The lab (`/lab`), with its animated ASCII background:
 
