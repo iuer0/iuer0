@@ -144,8 +144,9 @@
   #yt{position:fixed;width:200px;height:200px;left:0;bottom:0;opacity:0;pointer-events:none;z-index:-1}
   .links a.copied{background:var(--ink);border-color:var(--ink);color:var(--oninv)}
 
-  .typed{font-family:var(--mono);font-size:.8rem;margin-top:12px;min-height:1.4em}
-  .typed::before{content:"> ";color:var(--blue)}
+  .typed{font-family:var(--mono);font-size:.8rem;margin-top:12px;min-height:2.9em;line-height:1.45}
+  .typed .pr{color:var(--blue)}
+  .typed .out{color:var(--ink)}
   .cursor{display:inline-block;width:.5em;height:1em;background:var(--blue);vertical-align:-2px;margin-left:2px;
     animation:blink 1s steps(1) infinite}
   @keyframes blink{50%{opacity:0}}
@@ -310,7 +311,6 @@
     #musicCtl{top:calc(64px + env(safe-area-inset-top));right:max(16px, env(safe-area-inset-right))}
     .sky.tall,.sky.strip,.frame.f2,.frame.f3,.ghost,.vtext,.halftone,.tagbox,.blocks,.log,.vbar{display:none}
     .cloud{filter:blur(18px)}
-    .typed{min-height:2.8em}
   }
   @media (max-width:640px){ #np{gap:10px;padding:6px;box-shadow:4px 4px 0 var(--blue)} #npArt{width:56px;height:56px} #npT{font-size:.85rem} }
   @media (max-width:380px){
@@ -324,8 +324,6 @@
     .sky.tall,.sky.strip,.frame.f2,.frame.f3,.ghost,.vtext,.halftone,.tagbox,.blocks{display:none}
     .sky{transform:translate(-50%,-50%);height:72vh;height:72dvh}
     .sky.small,.log,.vbar,.cross{display:none}
-    .links{grid-template-columns:repeat(2,1fr)}
-    .links a:last-child:nth-child(odd){grid-column:span 2}
     .title{font-size:2.4rem}
     .avatar{width:92px;height:92px}
   }
@@ -421,14 +419,7 @@ const CONFIG = {
   avatar: AVATAR_DATA,
   avatarNight: "avatar-night.jpg",      // la pfp va dins del fitxer (base64), no cal cap altre arxiu     // la teva pfp (mateixa carpeta que l'index.html)
   lang: "cat / es / en",      // línia sota "IT Student"
-  bio: [
-    "learning how 2 break (& fix) stuff",
-    "it was dns (it's always dns)",
-    "fixing what i broke 5 min ago",
-    "networking: 80% theory, 20% crying",
-    "larp till you make it",
-    "root@iuer0:~# whoami"
-  ],
+  terminal: { prompt: "root@iuer0:~#", cmd: "whoami", out: "iuer0" },   // la línia animada sota "IT Student"
   tags: ["ensopit"],          // la resta (available / afk) s'afegeix sola segons Discord
   discordId: "620169027612049409",            // la teva ID de Discord (via Lanyard) per l'estat en directe
   music: "",                // un mp3 teu a la mateixa carpeta, ex: "music.mp3" (té prioritat sobre YouTube)
@@ -445,10 +436,7 @@ const CONFIG = {
   master: 0.3,              // volum general: la barra al 100 sona al 30% real
   // url = obre un enllaç · copy = copia el text al porta-retalls (per a IDs sense pàgina pública)
   links: [
-    { icon: "spotify",   label: "spotify", url: "https://open.spotify.com/user/zuh7qpa4j5euwswd0qdp341jw" },
     { icon: "discord",   label: "discord", url: "https://discord.com/users/620169027612049409" },
-    { icon: "tiktok",    label: "tiktok",  url: "https://www.tiktok.com/@iuer00" },
-    { icon: "steam",     label: "steam",   url: "https://steamcommunity.com/profiles/76561199447677121/" },
     { icon: "envelope",   label: "mail",    mail: ["me", "iuer0.com"] },  // [usuari, domini]: així els bots no el llegeixen
     { icon: "github",    label: "github",  url: "https://github.com/iuer0" }
   ]
@@ -571,16 +559,34 @@ function runLog(el, offset){
 }
 runLog($("logA"), 0); runLog($("logB"), 5);
 
-// --- màquina d'escriure ---
-function typewriter(lines){
-  let li = 0, ci = 0, del = false;
-  (function tick(){
-    const line = lines[li];
-    $("typed").textContent = line.slice(0, ci);
-    if (!del && ci < line.length){ ci++; setTimeout(tick, 65); }
-    else if (!del){ del = true; setTimeout(tick, 1800); }
-    else if (ci > 0){ ci--; setTimeout(tick, 30); }
-    else { del = false; li = (li + 1) % lines.length; setTimeout(tick, 300); }
+// --- terminal animat: escriu l'ordre, la "executa" i l'eixida es descodifica ---
+function terminal(t){
+  const el = $("typed"), still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const GL = "01#$%&*+<>/\\|~";
+  const draw = (cmd, out) => {
+    el.innerHTML = '<span class="pr">' + t.prompt + '</span> ' + cmd + (out === null ? "" : '<br><span class="out">' + out + '</span>');
+  };
+  if (still){ draw(t.cmd, t.out); return; }
+  (function run(){
+    let i = 0;
+    (function type(){
+      draw(t.cmd.slice(0, i), null);
+      if (i++ < t.cmd.length) return setTimeout(type, 90 + Math.random() * 70);
+      setTimeout(() => {                 // "Enter": l'eixida apareix escrambada i es resol lletra a lletra
+        let k = 0;
+        (function decode(){
+          const done = Math.floor(k / 3);
+          let o = t.out.slice(0, done);
+          for (let n = done; n < t.out.length; n++) o += GL[Math.floor(Math.random() * GL.length)];
+          draw(t.cmd, o);
+          if (done < t.out.length){ k++; setTimeout(decode, 45); }
+          else setTimeout(() => {         // pausa, esborra l'eixida i l'ordre i torna a començar
+            let d = t.cmd.length;
+            (function wipe(){ draw(t.cmd.slice(0, d), null); if (d-- > 0) setTimeout(wipe, 40); else setTimeout(run, 500); })();
+          }, 3200);
+        })();
+      }, 450);
+    })();
   })();
 }
 
@@ -672,7 +678,7 @@ $("enter").addEventListener("click", () => {
   if (!enterOk) return;
   $("enter").classList.add("hidden");
   $("wrap").classList.add("show");
-  typewriter(CONFIG.bio);
+  terminal(CONFIG.terminal);
   if (useFile){
     audio.play().catch(() => {});
     $("musicCtl").style.display = "flex";

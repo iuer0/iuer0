@@ -46,7 +46,7 @@ The page is a single HTML file (`index.html`): no frameworks, no packages and no
 
 ## Making it yours
 
-Everything personal is in the `CONFIG` object at the top of the script in `index.html`: name, avatar, language line, the rotating bio lines, tags, social links, the music playlist and your Discord ID.
+Everything personal is in the `CONFIG` object at the top of the script in `index.html`: name, avatar, language line, the animated terminal line (`terminal`), tags, social links, the music playlist and your Discord ID.
 
 For the live status, set `discordId` to your own Discord user ID and join the [Lanyard server](https://discord.gg/lanyard), which is what lets it see your presence.
 
