@@ -324,8 +324,6 @@
     .sky.tall,.sky.strip,.frame.f2,.frame.f3,.ghost,.vtext,.halftone,.tagbox,.blocks{display:none}
     .sky{transform:translate(-50%,-50%);height:72vh;height:72dvh}
     .sky.small,.log,.vbar,.cross{display:none}
-    .links{grid-template-columns:repeat(2,1fr)}
-    .links a:last-child:nth-child(odd){grid-column:span 2}
     .title{font-size:2.4rem}
     .avatar{width:92px;height:92px}
   }
@@ -438,10 +436,7 @@ const CONFIG = {
   master: 0.3,              // volum general: la barra al 100 sona al 30% real
   // url = obre un enllaç · copy = copia el text al porta-retalls (per a IDs sense pàgina pública)
   links: [
-    { icon: "spotify",   label: "spotify", url: "https://open.spotify.com/user/zuh7qpa4j5euwswd0qdp341jw" },
     { icon: "discord",   label: "discord", url: "https://discord.com/users/620169027612049409" },
-    { icon: "tiktok",    label: "tiktok",  url: "https://www.tiktok.com/@iuer00" },
-    { icon: "steam",     label: "steam",   url: "https://steamcommunity.com/profiles/76561199447677121/" },
     { icon: "envelope",   label: "mail",    mail: ["me", "iuer0.com"] },  // [usuari, domini]: així els bots no el llegeixen
     { icon: "github",    label: "github",  url: "https://github.com/iuer0" }
   ]
