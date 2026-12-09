@@ -384,7 +384,7 @@ const EXTRAS = [
   { title: "arch setup", stack: "Arch Linux · Hyprland · Quickshell", url: "https://github.com/iuer0/dotfiles" }
 ];
 document.getElementById("sec-extras").innerHTML = `
-  <div class="proj-h"><b>+</b>// dotfiles <span style="opacity:.7">· not projects</span></div>
+  <div class="proj-h"><b>+</b>// dotfiles </div>
   <div class="xlist">
     <p class="xint">check out my dotfiles</p>
     ${EXTRAS.map(x => `<div class="xrow"><b>${esc(x.title)}</b><span>${esc(x.stack)}</span><a href="${x.url}" target="_blank" rel="noopener">github ↗</a></div>`).join("")}
