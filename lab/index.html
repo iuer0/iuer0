@@ -132,6 +132,17 @@
   .devnote svg{flex:none;margin-top:1px;color:var(--warn)}
   .devnote b{display:block;font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:.66rem;color:var(--warn);margin-bottom:1px}
   .info .devnote{margin-top:16px}
+  /* extras: configuracions personals, no son projectes: bloc petit, de vora discontinua i sense carrusel */
+  .extras{margin-top:-24px;padding-bottom:48px;scroll-margin-top:28px}
+  .extras .proj-h b{color:var(--muted)}
+  .xlist{border:1px dashed var(--line);background:var(--card);padding:6px 16px}
+  .xlist .xint{margin:0;padding:8px 0 6px;font-family:var(--mono);font-size:.74rem;color:var(--muted)}
+  .xrow{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap;padding:9px 0;border-top:1px dashed var(--soft);font-family:var(--mono);font-size:.8rem}
+  .xrow b{font-weight:600;min-width:110px}
+  .xrow span{flex:1;min-width:180px;color:var(--muted);font-size:.74rem}
+  .xrow a{color:var(--ink);text-decoration:underline;text-underline-offset:3px;font-size:.72rem}
+  .xrow a:hover{color:var(--blue)}
+  .idx a.extra{margin-top:10px;font-style:italic;opacity:.8}
   .more{margin-top:8px;font-family:var(--mono);font-size:.74rem;color:var(--muted)}
 
   /* ampliació d'un projecte */
@@ -215,6 +226,7 @@
 
     <main class="main">
       <div id="sections"></div>
+      <section class="extras" id="sec-extras" data-key="extras"></section>
       <p class="more">&gt; more soon_</p>
       <div class="support support-bottom"><span>// like what I do? you can support me</span><a href="https://ko-fi.com/K8L129VI21" target="_blank" rel="noopener"><img src="https://ko-fi.com/img/githubbutton_sm.svg" alt="Support me on Ko-fi"></a></div>
     </main>
@@ -367,6 +379,18 @@ document.getElementById("sections").innerHTML = SECTIONS.map((s, i) => `
     ${s.items.map(p => `<div class="item" data-id="${p.id}"><div class="deck">${card(p)}</div>${p.deep ? deepHtml(p.deep) : ""}</div>`).join("")}
   </section>`).join("");
 
+// dotfiles: configuracions personals, no son projectes (llista curta; afegir-ne mes aqui)
+const EXTRAS = [
+  { title: "arch setup", stack: "Arch Linux · Hyprland · Quickshell", url: "https://github.com/iuer0/dotfiles" }
+];
+document.getElementById("sec-extras").innerHTML = `
+  <div class="proj-h"><b>+</b>// dotfiles <span style="opacity:.7">· not projects</span></div>
+  <div class="xlist">
+    <p class="xint">check out my dotfiles</p>
+    ${EXTRAS.map(x => `<div class="xrow"><b>${esc(x.title)}</b><span>${esc(x.stack)}</span><a href="${x.url}" target="_blank" rel="noopener">github ↗</a></div>`).join("")}
+  </div>`;
+document.getElementById("idx").insertAdjacentHTML("beforeend", `<a class="extra" href="#sec-extras" data-key="extras">+ dotfiles</a>`);
+
 // si l'usuari prefereix menys moviment, els vídeos no es reprodueixen sols
 const calm = matchMedia("(prefers-reduced-motion:reduce)").matches;
 function stillVideos(root){ if (calm) root.querySelectorAll("video").forEach(v => { v.removeAttribute("autoplay"); v.pause(); v.controls = true; }); }
@@ -400,6 +424,7 @@ document.getElementById("sections").addEventListener("click", e => {
   const upd = () => {
     let cur = SECTIONS[0].key;
     document.querySelectorAll(".proj").forEach(sec => { if (sec.getBoundingClientRect().top <= 120) cur = sec.dataset.key; });
+    if (document.getElementById("sec-extras").getBoundingClientRect().top <= 120) cur = "extras";
     mark(cur);
   };
   addEventListener("scroll", upd, { passive: true }); upd(); }
