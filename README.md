@@ -18,11 +18,11 @@ My personal page, basically a digital introduction: it gathers my social network
 
 | Night | Day |
 |---|---|
-| ![Night scheme](lab/img/site-night-v5.jpg) | ![Day scheme](lab/img/site-day-v5.jpg) |
+| ![Night scheme](lab/img/site-night-v6.jpg) | ![Day scheme](lab/img/site-day-v6.jpg) |
 
 The lab (`/lab`), with its animated ASCII background:
 
-![The lab](lab/img/lab-v1.jpg)
+![The lab](lab/img/lab-v2.jpg)
 
 ## How it works
 
