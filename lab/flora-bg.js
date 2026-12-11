@@ -91,23 +91,23 @@
 
   const BG = hx('#060a14'), WHITE = [255, 255, 255];
   const VARIANTS = {
-    navy: [hx('#0a1a40'), hx('#1f4fb0'), hx('#5b9bff')],
-    royal: [hx('#0b2a70'), hx('#2f7cf6'), hx('#9cc2ff')],
-    sky: [hx('#123a8a'), hx('#4f8ff7'), hx('#cfe2ff')],
-    ice: [hx('#1c4596'), hx('#8fbcff'), hx('#f0f6ff')],
-    white: [hx('#2a4f96'), hx('#a9c8ff'), hx('#eef5ff')],
+    navy: [hx('#351519'), hx('#933c48'), hx('#de7c89')],
+    royal: [hx('#5c1f27'), hx('#ce5767'), hx('#ebb0b8')],
+    sky: [hx('#722a34'), hx('#d5717e'), hx('#f5d9dc')],
+    ice: [hx('#7e343e'), hx('#e9a5ae'), hx('#f0f6ff')],
+    white: [hx('#804048'), hx('#eebac1'), hx('#eef5ff')],
   };
   const VNAMES = Object.keys(VARIANTS);
-  const LEAF = [hx('#0d1d3a'), hx('#2a5aa0'), hx('#7aa6e6')];
-  const STEM = [hx('#10224a'), hx('#2b58a6')];
-  const GRASS = [hx('#101d3c'), hx('#1a3260'), hx('#25498c'), hx('#3a6cc0')];
-  const STAMEN = hx('#9cc2ff');
-  const SPARK = [hx('#e2e9f4'), hx('#5b9bff'), hx('#1c3a6e')];
-  const SKY = [hx('#0a1430'), hx('#060a14')];
-  const MOON = [hx('#0a1736'), hx('#17357a'), hx('#3f78d8'), hx('#8fb8f5'), hx('#d6e6ff'), hx('#ffffff')];
+  const LEAF = [hx('#31161a'), hx('#88424b'), hx('#d09098')];
+  const STEM = [hx('#3e1c20'), hx('#8d444d')];
+  const GRASS = [hx('#33191c'), hx('#52282e'), hx('#773a42'), hx('#a55560')];
+  const STAMEN = hx('#ebb0b8');
+  const SPARK = [hx('#e2e9f4'), hx('#de7c89'), hx('#5e2c33')];
+  const SKY = [hx('#281215'), hx('#060a14')];
+  const MOON = [hx('#2d1316'), hx('#662b33'), hx('#b95e6a'), hx('#e1a3ac'), hx('#f7dee1'), hx('#ffffff')];
   const MOON_RAMP = ' .·:;-=+*x#%@';
-  const HALO = hx('#12275a');
-  const MOONLIT = hx('#e6f0ff');
+  const HALO = hx('#4c2026');
+  const MOONLIT = hx('#faebed');
   const BANDS = '@%#*+=-:';
   let LIGHT = Math.PI / 3; // la llum ve de la lluna (es recalcula)
 
@@ -470,7 +470,7 @@
             const k = Math.exp(-(d - 1) * 2.2), bgc = lerp(BG, HALO, k).map(v => v | 0);
             const step = d < 1.35 ? 2 : d < 1.8 ? 4 : 6;
             let ch = ' ', fg = null;
-            if (x % step === 0 && y % 2 === 0 && h32(x, y) % 3) { ch = d < 1.5 ? '·' : '.'; fg = grad([hx('#0c1a3a'), hx('#5b8fe0')], k); }
+            if (x % step === 0 && y % 2 === 0 && h32(x, y) % 3) { ch = d < 1.5 ? '·' : '.'; fg = grad([hx('#311519'), hx('#c57680')], k); }
             this.halo.push([x, y, ch, fg, bgc]);
           }
         }
@@ -482,7 +482,7 @@
         for (let j = 0, nr = rng.randint(2, 4); j < nr; j++) rows.push([j, rng.uniform(-8, 8), rng.uniform(mr * 2, mr * 4.5)]);
         this.clouds.push([rng.uniform(0, W), my + rng.uniform(-mr * 0.8, mr * 0.9), rng.uniform(0.6, 1.6), rows]);
       }
-      this.cloudCols = Array.from({ length: 33 }, (_, i) => pack(grad([hx('#0f1d3d'), hx('#28467f'), hx('#7f9fd6')], 0.25 + 0.75 * i / 32)));
+      this.cloudCols = Array.from({ length: 33 }, (_, i) => pack(grad([hx('#34181c'), hx('#6e3940'), hx('#c59097')], 0.25 + 0.75 * i / 32)));
       // estrelles
       this.stars = [];
       for (let i = 0, n = Math.floor(W * skyH / 45); i < n; i++) {
@@ -605,10 +605,10 @@
       const [mx, my] = this.moon;
       for (const [x, y, ch, fg, bgc] of this.halo) g.put(x, y, ci(ch), fg ? pack(fg) : NONE, pack(bgc));
       for (const [rx, ry, ch, col] of this.moonCells) g.put(mx + rx, my + ry, ci(ch), pack(col));
-      const hillC = pack(hx('#162a52'));
+      const hillC = pack(hx('#462227'));
       for (let x = 1; x < W - 1; x++)
         for (let y = this.hills[x]; y <= hz; y++) g.put(x, y, ci(y === this.hills[x] ? '_' : h32(x, y) % 5 === 0 ? '.' : ' '), hillC);
-      const pine = hx('#1b3263'), pc = pack(pine), pd = pack(shade(pine, 0.8));
+      const pine = hx('#55292f'), pc = pack(pine), pd = pack(shade(pine, 0.8));
       for (const [x, h] of this.pines) {
         const base = this.hills[x];
         for (let k = 0; k < h; k++) {
@@ -634,7 +634,7 @@
       g.ch.set(this.static.ch.subarray(0, n)); g.fg.set(this.static.fg.subarray(0, n)); g.bg.set(this.static.bg.subarray(0, n));
       const [mx, my, mr] = this.moon;
       // estrelles
-      const dotC = hx('#3a5488'), s0 = hx('#2a3a5c'), s1 = hx('#9cc2ff'), b0 = hx('#5b8fe0');
+      const dotC = hx('#784a50'), s0 = hx('#523438'), s1 = hx('#ebb0b8'), b0 = hx('#c57680');
       for (const [x, y, ph, sp, kind] of this.stars) {
         const v = 0.5 + 0.5 * Math.sin(t * sp + ph);
         if (kind === 0) { if (v > 0.35) g.put(x, y, ci('.'), pack(shade(dotC, 0.6 + 0.5 * v))); }
@@ -671,7 +671,7 @@
         }
       }
       // ratxes de vent
-      const streak = pack(hx('#16274a'));
+      const streak = pack(hx('#402025'));
       for (let k = 0; k < 3; k++) {
         const y = 2 + mod(k * 7 + Math.floor(t * 0.5), Math.max(3, hz - 3));
         let x0 = Math.floor(mod(t * 18 * (1 + k * 0.4) + k * 53, W + 40)) - 20;
@@ -702,7 +702,7 @@
         if (gr > 0) drawDaisy(g, tx, y - h, R * gr, ph + w * 0.3, VARIANTS[v], d);
       });
       // cuques de llum
-      const fA = hx('#2f7cf6'), fB = hx('#e2f0ff');
+      const fA = hx('#ce5767'), fB = hx('#f9e8ea');
       for (const [fx, fy, ph, sp] of this.flies) {
         const v = 0.5 + 0.5 * Math.sin(t * 2.2 * sp + ph);
         if (v < 0.35) continue;

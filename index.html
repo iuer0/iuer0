@@ -8,25 +8,25 @@
 <meta property="og:url" content="https://iuer0.com/">
 <meta property="og:site_name" content="iuer0.com">
 <meta property="og:title" content="me@iuer0.com">
-<meta property="og:image" content="https://iuer0.com/og.png?v=6">
+<meta property="og:image" content="https://iuer0.com/og.png?v=7">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="300">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="me@iuer0.com">
-<meta name="twitter:image" content="https://iuer0.com/og.png?v=6">
-<meta name="theme-color" content="#2f7cf6">
-<link rel="icon" href="favicon.ico?v=4" sizes="any">
-<link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=4">
-<link rel="apple-touch-icon" href="favicon-192.png?v=4">
+<meta name="twitter:image" content="https://iuer0.com/og.png?v=7">
+<meta name="theme-color" content="#ce5767">
+<link rel="icon" href="favicon.ico?v=5" sizes="any">
+<link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=5">
+<link rel="apple-touch-icon" href="favicon-192.png?v=5">
 <!-- Icones: Font Awesome Free (CC BY 4.0) · https://fontawesome.com/license/free — incrustades com a SVG, no cal connexió -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --blue:#2f7cf6;
-    --ink:#0b0f17;
-    --paper:#f5f7fa;
-    --muted:#6b7686;
+    --blue:#c13c58;
+    --ink:#1c1315;
+    --paper:#faedee;
+    --muted:#817073;
     --oninv:#fff; --card:rgba(255,255,255,.84); --solid:#fff;
     --dots:rgba(11,15,23,.16); --frame:rgba(11,15,23,.55); --ghost:rgba(11,15,23,.30); --ghostfill:rgba(11,15,23,.035);
     --n:0; --d:0;
@@ -45,9 +45,9 @@
   .sky{position:fixed;z-index:0;left:50%;top:50%;
     width:min(780px,92vw);height:min(500px,66vh);
     transform:translate(-44%,-54%);overflow:hidden;
-    background:radial-gradient(rgba(11,15,23,.55) .9px,transparent 1.4px) 0 0/37px 41px,radial-gradient(rgba(11,15,23,.35) .7px,transparent 1.2px) 13px 19px/53px 47px,linear-gradient(172deg,#1c66db 0%,#4f98f2 42%,#a9d1ff 78%,#e8f3ff 100%)}
+    background:radial-gradient(rgba(11,15,23,.55) .9px,transparent 1.4px) 0 0/37px 41px,radial-gradient(rgba(11,15,23,.35) .7px,transparent 1.2px) 13px 19px/53px 47px,linear-gradient(172deg,#a63a52 0%,#d1707d 40%,#f0b9b0 76%,#fdeee6 100%)}
   .sky.small{width:min(230px,30vw);height:min(150px,18vh);transform:translate(150%,95%);
-    background:radial-gradient(rgba(11,15,23,.55) .9px,transparent 1.4px) 0 0/37px 41px,radial-gradient(rgba(11,15,23,.35) .7px,transparent 1.2px) 13px 19px/53px 47px,linear-gradient(180deg,#2f7cf6,#9cc9ff)}
+    background:radial-gradient(rgba(11,15,23,.55) .9px,transparent 1.4px) 0 0/37px 41px,radial-gradient(rgba(11,15,23,.35) .7px,transparent 1.2px) 13px 19px/53px 47px,linear-gradient(180deg,#c13c58,#f0b9b0)}
   .cloud{position:absolute;border-radius:50%;background:#fff;filter:blur(26px);opacity:.7;
     animation:drift linear infinite}
   @keyframes drift{from{transform:translateX(-30px)}to{transform:translateX(60px)}}
@@ -55,17 +55,17 @@
   .sky::after,.sky::before{content:"";position:absolute;inset:0;pointer-events:none}
   .sky::after{z-index:1;opacity:var(--n);
     background:radial-gradient(rgba(255,255,255,.85) .9px,transparent 1.4px) 0 0/37px 41px,
-               radial-gradient(rgba(190,215,255,.55) .7px,transparent 1.2px) 13px 19px/53px 47px,
-               linear-gradient(172deg,#030817 0%,#0a2052 45%,#173f8a 80%,#2a5aab 100%)}
+               radial-gradient(rgba(242,203,208,.55) .7px,transparent 1.2px) 13px 19px/53px 47px,
+               linear-gradient(172deg,#0b0507 0%,#3a141b 45%,#6a2a35 80%,#8e4352 100%)}
   .sky::before{z-index:2;opacity:var(--d);
     background:radial-gradient(rgba(255,255,255,.7) .8px,transparent 1.3px) 7px 3px/43px 37px,
-               linear-gradient(172deg,#06102c 0%,#1d3474 38%,#5a5aa6 68%,#c98aa8 88%,#f0b39a 100%)}
-  .sky.small::after{background:linear-gradient(180deg,#0a2052,#2a5aab)}
-  .sky.small::before{background:linear-gradient(180deg,#1d3474,#c98aa8)}
-  .sky.tall::after{background:linear-gradient(180deg,#2a5aab,#0a2052 55%,#030817)}
-  .sky.tall::before{background:linear-gradient(180deg,#f0b39a,#5a5aa6 45%,#06102c)}
-  .sky.strip::after{background:linear-gradient(90deg,#0a2052,#2a5aab 60%,transparent)}
-  .sky.strip::before{background:linear-gradient(90deg,#1d3474,#c98aa8 60%,transparent)}
+               linear-gradient(172deg,#1a0a0d 0%,#6e2b3a 36%,#b0505f 66%,#e08a80 88%,#f6bc9f 100%)}
+  .sky.small::after{background:linear-gradient(180deg,#44181e,#91444e)}
+  .sky.small::before{background:linear-gradient(180deg,#6e2b3a,#e08a80)}
+  .sky.tall::after{background:linear-gradient(180deg,#91444e,#44181e 55%,#0b0507)}
+  .sky.tall::before{background:linear-gradient(180deg,#f6bc9f,#b0505f 45%,#1a0a0d)}
+  .sky.strip::after{background:linear-gradient(90deg,#44181e,#91444e 60%,transparent)}
+  .sky.strip::before{background:linear-gradient(90deg,#6e2b3a,#e08a80 60%,transparent)}
   .sky-label{position:absolute;z-index:3;left:18px;top:16px;font-family:var(--mono);font-size:.6rem;color:#fff;opacity:.9;
     letter-spacing:.08em}
 
@@ -115,7 +115,7 @@
   /* versió de nit (avatar-night.jpg): fons blau com el cel, traç blanc i ull amb el color original */
   .avatar img.night{position:absolute;inset:0;opacity:var(--n)}
   .avatar::after{content:"";position:absolute;inset:0;
-    background:linear-gradient(180deg,transparent 60%,rgba(47,124,246,.18))}
+    background:linear-gradient(180deg,transparent 60%,rgba(206,87,103,.18))}
   .title{font-weight:900;font-size:2.9rem;letter-spacing:-.07em;line-height:.85}
   .title span{color:var(--blue)}
   .meta{font-family:var(--mono);font-size:.64rem;color:var(--muted);margin-top:8px;line-height:1.6}
@@ -123,7 +123,7 @@
     font-family:var(--mono);font-size:.62rem;font-weight:600;letter-spacing:.08em}
   .role::before{content:"■ ";color:var(--blue)}
   .cstatus{max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .dot{display:inline-block;width:7px;height:7px;margin-right:5px;background:#9aa3af;vertical-align:0}
+  .dot{display:inline-block;width:7px;height:7px;margin-right:5px;background:#ab9ea0;vertical-align:0}
 
   .rule{position:relative;height:1px;background:var(--ink);margin:16px 0 12px}
   .rule::after{content:"";position:absolute;right:0;top:-3px;width:46px;height:7px;background:var(--ink)}
@@ -152,7 +152,7 @@
   @keyframes blink{50%{opacity:0}}
 
   .activity{display:none;margin-top:12px;padding:7px 10px;border-left:3px solid var(--blue);
-    background:rgba(47,124,246,.07);font-family:var(--mono);font-size:.66rem;gap:8px;flex-direction:column}
+    background:rgba(206,87,103,.07);font-family:var(--mono);font-size:.66rem;gap:8px;flex-direction:column}
   .activity .row{display:flex;gap:8px;align-items:center}
   .activity .ic{color:var(--blue);width:16px;height:16px}
   .activity small{display:block;color:var(--muted)}
@@ -256,13 +256,13 @@
 
   /* ---------- capa maximalista ---------- */
   .sky.tall{width:min(150px,14vw);height:min(420px,52vh);transform:translate(-330%,-88%);
-    background:radial-gradient(rgba(11,15,23,.55) .9px,transparent 1.4px) 0 0/37px 41px,radial-gradient(rgba(11,15,23,.35) .7px,transparent 1.2px) 13px 19px/53px 47px,linear-gradient(180deg,#e8f3ff,#4f98f2 55%,#1c66db)}
+    background:radial-gradient(rgba(11,15,23,.55) .9px,transparent 1.4px) 0 0/37px 41px,radial-gradient(rgba(11,15,23,.35) .7px,transparent 1.2px) 13px 19px/53px 47px,linear-gradient(180deg,#faedee,#d1707d 55%,#b54251)}
   .sky.strip{width:min(520px,46vw);height:26px;transform:translate(-20%,560%);
-    background:radial-gradient(rgba(11,15,23,.55) .9px,transparent 1.4px) 0 0/37px 41px,radial-gradient(rgba(11,15,23,.35) .7px,transparent 1.2px) 13px 19px/53px 47px,linear-gradient(90deg,#1c66db,#7fb6ff 60%,transparent)}
+    background:radial-gradient(rgba(11,15,23,.55) .9px,transparent 1.4px) 0 0/37px 41px,radial-gradient(rgba(11,15,23,.35) .7px,transparent 1.2px) 13px 19px/53px 47px,linear-gradient(90deg,#b54251,#e599a3 60%,transparent)}
   .frame{position:fixed;z-index:1;border:1px solid var(--frame);pointer-events:none}
   .frame.f1{width:min(820px,94vw);height:min(540px,70vh);left:50%;top:50%;transform:translate(-47%,-51%)}
   .frame.f2{width:min(260px,32vw);height:min(170px,22vh);left:50%;top:50%;transform:translate(138%,84%);border-style:dashed}
-  .frame.f3{width:120px;height:120px;left:6%;top:58%;border-color:rgba(47,124,246,.7)}
+  .frame.f3{width:120px;height:120px;left:6%;top:58%;border-color:rgba(206,87,103,.7)}
   .ghost{position:fixed;z-index:0;left:-2vw;bottom:-6vw;font-family:var(--sans);font-weight:900;
     font-size:24vw;letter-spacing:.01em;line-height:.8;color:var(--ghostfill);
     -webkit-text-stroke:1.5px var(--ghost);pointer-events:none;user-select:none}
@@ -472,11 +472,11 @@ renderTags("offline");   // per defecte afk, fins que Discord digui que ets conn
 
 // --- tema segons l'estat de Discord: dia (online/dnd), capvespre (idle), nit (offline) ---
 const PAL = {   // [dia, nit] en rgba
-  paper:[[245,247,250,1],[52,78,130,1],[6,10,20,1]],      ink:[[11,15,23,1],[226,233,244,1]],
-  muted:[[107,118,134,1],[133,146,168,1]],  oninv:[[255,255,255,1],[6,10,20,1]],
-  card:[[255,255,255,.84],[44,66,112,.8],[10,16,30,.78]],  solid:[[255,255,255,1],[48,72,120,1],[12,19,35,1]],
-  dots:[[11,15,23,.16],[150,180,230,.16]],  frame:[[11,15,23,.55],[170,195,235,.35]],
-  ghost:[[11,15,23,.30],[170,200,255,.30]], ghostfill:[[11,15,23,.035],[170,200,255,.045]]
+  paper:[[245,247,250,1],[114,68,74,1],[6,10,20,1]],      ink:[[11,15,23,1],[226,233,244,1]],
+  muted:[[129,112,115,1],[161,140,143,1]],  oninv:[[255,255,255,1],[6,10,20,1]],
+  card:[[255,255,255,.84],[98,58,63,.8],[18,10,13,.78]],  solid:[[255,255,255,1],[106,62,68,1],[30,17,18,1]],
+  dots:[[11,15,23,.16],[214,166,172,.16]],  frame:[[11,15,23,.55],[222,183,188,.35]],
+  ghost:[[11,15,23,.30],[238,187,194,.30]], ghostfill:[[11,15,23,.035],[238,187,194,.045]]
 };
 const THEMES = { online:[0,0], dnd:[1,1], idle:[1,0], offline:[1,0] };
 const lerp = (a, b, t) => a + (b - a) * t;
@@ -755,7 +755,7 @@ function presence(d){
   try{
     if (FORCE) d.discord_status = FORCE;
     setTheme(d.discord_status);
-    const col = { online:"#23a55a", idle:"#f0b232", dnd:"#f23f43", offline:"#9aa3af" };
+    const col = { online:"#23a55a", idle:"#f0b232", dnd:"#f23f43", offline:"#ab9ea0" };
     const names = { online:"online", idle:"away", dnd:"do not disturb", offline:"offline" };
     $("hudStatus").textContent = names[d.discord_status] || "offline";
     renderTags(d.discord_status);
@@ -845,7 +845,7 @@ const GLINT = Array.from({ length: MOBILE ? 7 : 14 }, () => ({ x: rnd(.08, .95),
 function glint(x, y, size, a){
   ctx.save(); ctx.globalAlpha = a; ctx.translate(x, y);
   const g = ctx.createRadialGradient(0, 0, 0, 0, 0, size);
-  g.addColorStop(0, "rgba(255,255,255,1)"); g.addColorStop(.3, "rgba(190,220,255,.6)"); g.addColorStop(1, "rgba(190,220,255,0)");
+  g.addColorStop(0, "rgba(255,255,255,1)"); g.addColorStop(.3, "rgba(242,203,208,.6)"); g.addColorStop(1, "rgba(242,203,208,0)");
   ctx.fillStyle = g;
   ctx.beginPath();
   for (let k = 0; k < 4; k++){
@@ -873,23 +873,23 @@ function path(r, t, cx, cy, L, steps){
 }
 
 const CP = {   // colors del canvas [dia, nit]
-  e0:[[255,255,255,0],[140,180,255,0]], e1:[[255,255,255,.95],[150,185,245,.55]],
-  midL:[[127,182,255,1],[30,66,140,1]], midD:[[15,47,110,1],[8,20,48,1]],
-  wh:[[255,255,255,1],[170,205,255,.95]], m2L:[[63,134,238,1],[40,100,210,1]], m2D:[[27,79,176,1],[18,45,110,1]],
-  ice:[[234,244,255,1],[70,110,190,.9]], e2:[[160,200,255,.7],[60,100,190,.5]],
-  top:[[255,255,255,.95],[175,210,255,.6]], bot:[[10,30,70,.45],[0,0,0,.55]],
-  hB:[[47,124,246,.5],[80,145,255,.45]], hI:[[11,15,23,.28],[190,210,240,.14]],
-  rI:[[11,15,23,.18],[190,210,240,.12]], rB:[[47,124,246,.3],[80,145,255,.3]],
-  sL:[[255,255,255,.85],[130,175,255,.55]], sD:[[47,100,225,.8],[18,45,130,.8]], sK:[[8,16,50,.7],[4,8,26,.85]],
-  sE:[[20,40,110,.75],[200,225,255,.65]], hud:[[11,15,23,.5],[190,215,255,.5]],
-  gl:[[47,100,225,.55],[150,190,255,.55]], hz:[[47,124,246,.95],[130,175,255,.95]],
-  fg:[[244,247,251,1],[6,10,20,1]], gw:[[255,255,255,.35],[120,160,230,.14]], gx:[[47,100,225,.7],[190,215,255,.7]],
-  sp0:[[255,255,255,1],[230,240,255,1]], sp1:[[120,160,225,1],[70,100,180,1]], sp2:[[30,60,140,1],[10,20,60,1]]
+  e0:[[255,255,255,0],[232,163,172,0]], e1:[[255,255,255,.95],[226,169,177,.55]],
+  midL:[[229,153,163,1],[118,52,61,1]], midD:[[91,34,42,1],[40,16,19,1]],
+  wh:[[255,255,255,1],[238,187,194,.95]], m2L:[[203,98,112,1],[176,74,88,1]], m2D:[[146,57,69,1],[92,36,44,1]],
+  ice:[[251,238,240,1],[166,94,104,.9]], e2:[[236,179,187,.7],[164,86,96,.5]],
+  top:[[255,255,255,.95],[239,191,197,.6]], bot:[[58,22,27,.45],[0,0,0,.55]],
+  hB:[[206,87,103,.5],[220,115,129,.45]], hI:[[11,15,23,.28],[230,200,204,.14]],
+  rI:[[11,15,23,.18],[230,200,204,.12]], rB:[[206,87,103,.3],[220,115,129,.3]],
+  sL:[[255,255,255,.85],[230,155,165,.55]], sD:[[189,83,97,.8],[108,40,49,.8]], sK:[[42,16,20,.7],[22,8,10,.85]],
+  sE:[[92,38,45,.75],[244,211,215,.65]], hud:[[11,15,23,.5],[242,203,208,.5]],
+  gl:[[189,83,97,.55],[234,171,179,.55]], hz:[[206,87,103,.95],[230,155,165,.95]],
+  fg:[[244,247,251,1],[6,10,20,1]], gw:[[255,255,255,.35],[208,142,151,.14]], gx:[[189,83,97,.7],[242,203,208,.7]],
+  sp0:[[255,255,255,1],[250,235,237,1]], sp1:[[204,141,149,1],[158,92,101,1]], sp2:[[118,52,61,1],[50,20,24,1]]
 };
 const DK = {   // capvespre (dnd): colors que substitueixen els de nit quan D → 1
-  hz:[255,170,150,.95], gl:[196,165,235,.6], gx:[215,195,250,.7], gw:[210,150,190,.22], hud:[255,215,205,.5],
-  sp0:[255,228,218,1], sp1:[205,135,195,1], sp2:[52,40,112,1], sL:[255,195,175,.6], sD:[112,84,204,.82], sE:[255,212,202,.7],
-  top:[255,226,216,.65], e1:[255,205,195,.6], ice:[205,175,242,.9], midL:[112,92,204,1], m2L:[132,112,222,1], wh:[255,232,222,.95]
+  hz:[255,176,148,.95], gl:[221,179,185,.6], gx:[239,206,210,.7], gw:[238,158,146,.22], hud:[255,215,205,.5],
+  sp0:[255,228,218,1], sp1:[228,136,130,1], sp2:[98,54,60,1], sL:[255,195,175,.6], sD:[180,108,118,.82], sE:[255,212,202,.7],
+  top:[255,226,216,.65], e1:[255,205,195,.6], ice:[229,188,194,.9], midL:[182,114,123,1], m2L:[200,134,143,1], wh:[255,232,222,.95]
 };
 let C = {}, CN = -1, CD = -1;
 const rgbaS = a => `rgba(${Math.round(a[0])},${Math.round(a[1])},${Math.round(a[2])},${a[3].toFixed(3)})`;

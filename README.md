@@ -16,13 +16,13 @@ My personal page, basically a digital introduction: it gathers my social network
 
 `html` · `css` · `javascript` · `canvas` · `lanyard` · `github-pages`
 
-| Night | Day |
-|---|---|
-| ![Night scheme](lab/img/site-night-v8.jpg) | ![Day scheme](lab/img/site-day-v8.jpg) |
+| Night | Day | Busy |
+|---|---|---|
+| ![Night scheme](lab/img/site-night-v9.jpg) | ![Day scheme](lab/img/site-day-v9.jpg) | ![Busy scheme](lab/img/site-dusk-v9.jpg) |
 
 The lab (`/lab`), with its animated ASCII background:
 
-![The lab](lab/img/lab-v2.jpg)
+![The lab](lab/img/lab-v3.jpg)
 
 ## How it works
 
