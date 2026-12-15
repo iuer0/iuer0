@@ -425,7 +425,7 @@
   </div>
 
 <section id="lab" aria-label="lab"><div id="floraBox"></div><div id="labshadow"></div></section>
-<div id="scrollhint" aria-hidden="true" title="lab"><svg class="fl" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5.5 9.5A1.5 1.5 0 0 0 5.8 21h12.4a1.5 1.5 0 0 0 1.3-2.5L14 9V3"/><path d="M7.5 15h9"/><circle class="bub" cx="11" cy="18" r="1.2"/><circle class="bub" cx="14" cy="17" r=".9"/></svg><svg class="ar" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></div>
+<div id="scrollhint" aria-hidden="true"><svg class="fl" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5.5 9.5A1.5 1.5 0 0 0 5.8 21h12.4a1.5 1.5 0 0 0 1.3-2.5L14 9V3"/><path d="M7.5 15h9"/><circle class="bub" cx="11" cy="18" r="1.2"/><circle class="bub" cx="14" cy="17" r=".9"/></svg><svg class="ar" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></div>
 <template id="labtpl"><style>
   :host{all:initial;display:block;position:relative;color:#f2e6e8;font-family:'Inter','Helvetica Neue',Helvetica,Arial,sans-serif;
     background:#060a14 radial-gradient(rgba(214,166,172,.14) 1px, transparent 1.3px) 0 0/22px 22px;-webkit-font-smoothing:antialiased;
@@ -743,12 +743,12 @@ const FORCE = new URLSearchParams(location.search).get("status");
 CONFIG.links.forEach(l => {
   const a = document.createElement("a");
   a.innerHTML = `${ico(l.icon)}<span>${esc(l.label)}</span>`;
-  a.setAttribute("aria-label", l.label); a.title = l.copy || l.label;
+  a.setAttribute("aria-label", l.label);
   if (l.mail){
     a.href = "#";
     a.addEventListener("click", e => { e.preventDefault(); location.href = "mai" + "lto:" + l.mail.join("@"); });
   } else if (l.copy){
-    a.href = "#"; a.title = l.copy;
+    a.href = "#";
     a.addEventListener("click", e => {
       e.preventDefault();
       navigator.clipboard?.writeText(l.copy);
