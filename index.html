@@ -85,10 +85,6 @@
   .bars span{display:block;background:var(--ink);height:6px}
   .vbar{position:fixed;z-index:2;left:10px;top:28%;width:4px;height:44%;
     background:linear-gradient(var(--ink) 0 18%,transparent 18% 24%,var(--ink) 24% 30%,transparent 30% 60%,var(--ink) 60% 100%)}
-  .log{position:fixed;z-index:2;font-family:var(--mono);font-size:.56rem;line-height:1.45;color:var(--ink);
-    opacity:.75;white-space:pre;pointer-events:none}
-  .log.a{top:max(16%,236px);right:3%}
-  .log.b{bottom:15%;left:9%}
   .cross{position:fixed;z-index:2;width:14px;height:14px;pointer-events:none}
   .cross::before,.cross::after{content:"";position:absolute;background:var(--ink)}
   .cross::before{left:6px;top:0;width:1px;height:14px}
@@ -199,12 +195,13 @@
   #enter p{font-family:var(--mono);font-size:.7rem;animation:pulse 1.6s infinite}
   @keyframes pulse{50%{opacity:.3}}
 
-  #musicCtl{position:fixed;z-index:5;top:72px;right:22px;display:none;flex-direction:column;align-items:flex-end;gap:8px;
-    font-family:var(--mono);font-size:.62rem;color:var(--ink)}
-  #musicCtl .mrow{display:flex;align-items:center;gap:12px;padding:8px 10px;background:var(--solid);border:1px solid var(--ink);box-shadow:4px 4px 0 var(--ink)}
-  /* now playing */
-  #np{display:none;align-items:stretch;gap:12px;width:min(320px,calc(100vw - 32px));padding:8px;text-align:left;line-height:1.5;
-    background:color-mix(in srgb,var(--paper) 92%,transparent);border:1px solid var(--ink);border-left:4px solid var(--blue);box-shadow:5px 5px 0 var(--blue)}
+  #musicCtl{position:fixed;z-index:30;top:72px;right:22px;display:none;flex-direction:column;width:min(340px,calc(100vw - 32px));
+    font-family:var(--mono);font-size:.62rem;color:var(--ink);background:var(--solid);border:1px solid var(--ink);box-shadow:5px 5px 0 var(--ink)}
+  #musicCtl .mrow{display:flex;align-items:center;gap:10px;padding:10px 12px}
+  #musicCtl .mrow #vol{flex:1;min-width:0;width:auto}
+  /* now playing (dins del mateix panell) */
+  #np{display:none;align-items:stretch;gap:12px;padding:10px 12px;text-align:left;line-height:1.5;
+    background:none;border-top:1px solid var(--ink)}
   #np.on{display:flex}
   #npArt{flex:none;width:72px;height:72px;object-fit:cover;background:var(--ink);border:1px solid var(--ink);display:block}
   #npArt[hidden]{display:none}
@@ -254,6 +251,8 @@
   body:not(.entered){overflow:hidden}
   html{scrollbar-width:thin;scrollbar-color:var(--blue) transparent}
   @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+  body.inlab #musicCtl{top:auto;bottom:16px;right:16px}
+  body.inlab #npArt{display:none}
   #lab{position:relative;z-index:10;background:#060a14;min-width:0}
   #floraBox{position:sticky;top:0;height:100vh;height:100dvh;margin-bottom:-100vh;margin-bottom:-100dvh;z-index:0;pointer-events:none}
   #labshadow{position:relative;z-index:1;display:block}
@@ -328,11 +327,11 @@
     .hud-bl{bottom:calc(16px + env(safe-area-inset-bottom));left:max(16px, env(safe-area-inset-left))}
     .hud-br{bottom:calc(16px + env(safe-area-inset-bottom));right:max(16px, env(safe-area-inset-right))}
     #musicCtl{top:calc(64px + env(safe-area-inset-top));right:max(16px, env(safe-area-inset-right))}
-    .sky.tall,.sky.strip,.frame.f2,.frame.f3,.ghost,.vtext,.halftone,.tagbox,.blocks,.log,.vbar{display:none}
+    .sky.tall,.sky.strip,.frame.f2,.frame.f3,.ghost,.vtext,.halftone,.tagbox,.blocks,.vbar{display:none}
     .cloud{filter:blur(18px)}
   }
-  @media (max-width:480px){ #musicCtl .mrow{gap:8px;padding:6px 8px} #musicBtn{font-size:.64rem;padding:11px 9px} #vol{width:84px} #volLbl{display:none} }
-  @media (max-width:640px){ #np{gap:10px;padding:6px;box-shadow:4px 4px 0 var(--blue)} #npArt{width:56px;height:56px} #npT{font-size:.85rem} }
+  @media (max-width:480px){ #musicCtl .mrow{gap:8px;padding:8px} #musicBtn{font-size:.64rem;padding:11px 9px} #volLbl{display:none} }
+  @media (max-width:640px){ #np{gap:10px;padding:8px} #npArt{width:56px;height:56px} #npT{font-size:.85rem} }
   @media (max-width:380px){
     .typed{font-size:.74rem}
     .title{font-size:2.2rem}
@@ -343,7 +342,7 @@
     body{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
     .sky.tall,.sky.strip,.frame.f2,.frame.f3,.ghost,.vtext,.halftone,.tagbox,.blocks{display:none}
     .sky{transform:translate(-50%,-50%);height:72vh;height:72dvh}
-    .sky.small,.log,.vbar,.cross{display:none}
+    .sky.small,.vbar,.cross{display:none}
     .title{font-size:2.4rem}
     .avatar{width:92px;height:92px}
   }
@@ -369,8 +368,6 @@
   </div>
   <div class="hud hud-br"><i></i><i></i></div>
   <div class="vbar"></div>
-  <div class="log a" id="logA"></div>
-  <div class="log b" id="logB"></div>
   <div class="cross" style="top:30%;left:22%"></div>
   <div class="cross" style="bottom:24%;right:20%"></div>
   <div class="cross" style="top:12%;left:58%"></div>
@@ -782,21 +779,6 @@ setInterval(() => $("rx").textContent = (40 + Math.random() * 900).toFixed(0) + 
 // --- rellotge ---
 setInterval(() => $("clock").textContent = new Date().toLocaleTimeString("ca-ES"), 1000);
 
-// --- logs decoratius ---
-const LOG = [
-  "> handshake ........ ok", "> tunnel ........... up", "> dhcp lease ... 192.168.1.42",
-  "> ping iuer0.com ... 12ms", "> tls 1.3 .......... ok", "> packets ...... 0 lost",
-  "> larp ........... 100%", "> firewall ......... armed", "> route add 0.0.0.0/0", "> sky.sync ........ 100%"
-];
-function runLog(el, offset){
-  let i = offset;
-  const lines = [];
-  setInterval(() => {
-    lines.push(LOG[i++ % LOG.length]); if (lines.length > 6) lines.shift();
-    el.textContent = lines.join("\n");
-  }, 1400 + offset * 150);
-}
-runLog($("logA"), 0); runLog($("logB"), 5);
 
 // --- terminal animat: escriu l'ordre, la "executa" i l'eixida es descodifica ---
 function terminal(t){
@@ -1382,6 +1364,7 @@ let frameN = 0, labCovers = false;
     const v = top < innerHeight;
     if (v !== visible || !sync.done){ visible = v; sync.done = true; if (window.floraBg) v ? floraBg.resume() : floraBg.pause(); }
     document.body.classList.toggle("scrolled", scrollY > 40);
+    document.body.classList.toggle("inlab", top < innerHeight * .6);
   };
   addEventListener("scroll", sync, { passive: true }); addEventListener("resize", sync); addEventListener("load", sync); sync();
   const goTo = y => { snapping = true; scrollTo({ top: y, behavior: REDUCED ? "auto" : "smooth" }); setTimeout(() => { snapping = false; }, 850); };
