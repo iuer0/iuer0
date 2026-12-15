@@ -181,15 +181,7 @@
   .links a:active{background:var(--blue);border-color:var(--blue);color:#fff}
   .links a{-webkit-tap-highlight-color:transparent}
 
-  .labrow{display:flex;align-items:center;gap:10px;margin-top:6px;padding:10px 12px;background:var(--blue);color:#fff;border:1px solid var(--ink);
     box-shadow:4px 4px 0 var(--ink);font-family:var(--mono);font-size:.78rem;text-decoration:none;transition:transform .15s,box-shadow .15s;-webkit-tap-highlight-color:transparent}
-  .labrow svg{width:17px;height:17px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:square;stroke-linejoin:miter;animation:labbub 2.4s ease-in-out infinite}
-  .labrow svg .bub{fill:#fff;stroke:none}
-  .labrow b{font-weight:700;letter-spacing:.18em;text-transform:uppercase}
-  .labrow span{flex:1;font-weight:600}
-  .labrow em{font-style:normal;animation:labarrow 1.3s ease-in-out infinite}
-  .labrow:hover,.labrow:focus-visible{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink)}
-  .labrow:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
   .foot{display:flex;justify-content:space-between;align-items:center;margin-top:16px;
     font-family:var(--mono);font-size:.58rem;color:var(--muted)}
   .barcode{flex:1;min-width:0;margin-left:14px;height:12px;
@@ -263,15 +255,13 @@
   #floraBox{position:sticky;top:0;height:100vh;height:100dvh;margin-bottom:-100vh;margin-bottom:-100dvh;z-index:0;pointer-events:none}
   #labshadow{position:relative;z-index:1;display:block}
   @media (max-width:700px){.flora-bg{opacity:.55!important}}
-  #scrollhint{display:none}
-  @media (hover:hover) and (pointer:fine){
-    #scrollhint{display:flex;position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:8;gap:8px;align-items:center;cursor:pointer;
-      font-family:var(--mono);font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ink);opacity:0;pointer-events:none;
-      transition:opacity .6s;background:var(--solid);border:1px solid var(--ink);padding:5px 10px}
-    body.entered:not(.scrolled) #scrollhint{opacity:.85;pointer-events:auto;transition-delay:1.4s}
-    #scrollhint i{font-style:normal;display:inline-block;animation:labarrow 1.3s ease-in-out infinite;transform:rotate(90deg)}
-  }
-  @media (prefers-reduced-motion:reduce){#scrollhint i{animation:none}}
+  #scrollhint{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:8;display:flex;flex-direction:column;align-items:center;gap:2px;
+    font-family:var(--mono);font-size:.58rem;letter-spacing:.28em;text-transform:uppercase;color:var(--ink);cursor:pointer;
+    opacity:0;pointer-events:none;transition:opacity .6s;padding:6px 14px}
+  body.entered:not(.scrolled) #scrollhint{opacity:.8;pointer-events:auto;transition-delay:1.2s}
+  #scrollhint svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:square;animation:hintdown 1.5s ease-in-out infinite}
+  @keyframes hintdown{0%,100%{transform:translateY(-3px);opacity:.35}50%{transform:translateY(3px);opacity:1}}
+  @media (prefers-reduced-motion:reduce){#scrollhint svg{animation:none}}
 
   /* ---------- capa maximalista ---------- */
   .sky.tall{width:min(150px,14vw);height:min(420px,52vh);transform:translate(-330%,-88%);
@@ -304,8 +294,6 @@
   .tagbox.t1{top:13%;left:31%}
   .tagbox.t2{bottom:11%;right:27%}
   .tagbox.t3{top:47%;left:4%}
-  @keyframes labbub{50%{transform:rotate(-8deg)}}
-  @keyframes labarrow{50%{transform:translateX(6px)}}
   .blocks{position:fixed;z-index:2;display:grid;grid-template-columns:repeat(6,8px);gap:3px;pointer-events:none}
   .blocks i{display:block;width:8px;height:8px;background:var(--ink)}
   .blocks i:nth-child(3n){background:var(--blue)} .blocks i:nth-child(4n+1){background:transparent;border:1px solid var(--ink)}
@@ -321,7 +309,7 @@
     #musicBtn{padding:10px 4px}
   }
   @media (prefers-reduced-motion:reduce){
-    .cloud,.live,.cursor,.wrap.show,#enter .bar,#enter p,#eq i,#np .txt,.labrow svg,.labrow em{animation:none}
+    .cloud,.live,.cursor,.wrap.show,#enter .bar,#enter p,#eq i,#np .txt{animation:none}
     .wrap{opacity:1;transform:none}
     #enter .bar{width:100%}
   }
@@ -429,13 +417,12 @@
       <div class="tags" id="tags"></div>
       <p class="typed"><span id="typed"></span><span class="cursor"></span></p>
       <div class="activity" id="activity"></div>
-      <a class="labrow" href="#lab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6l-5.5 9.5A1.5 1.5 0 0 0 5.8 21h12.4a1.5 1.5 0 0 0 1.3-2.5L14 9V3"/><path d="M7.5 15h9"/><circle class="bub" cx="11" cy="18" r="1.2"/><circle class="bub" cx="14" cy="17" r=".9"/></svg><b>lab</b><span>see my projects</span><em>→</em></a>
       <div class="foot"><span>© 2026 iuer0</span><div class="barcode"></div></div>
     </main>
   </div>
 
 <section id="lab" aria-label="lab"><div id="floraBox"></div><div id="labshadow"></div></section>
-<div id="scrollhint" aria-hidden="true">scroll <i>&rsaquo;</i> lab</div>
+<div id="scrollhint" aria-hidden="true">scroll<svg viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></div>
 <template id="labtpl"><style>
   :host{all:initial;display:block;position:relative;color:#f2e6e8;font-family:'Inter','Helvetica Neue',Helvetica,Arial,sans-serif;
     background:#060a14 radial-gradient(rgba(214,166,172,.14) 1px, transparent 1.3px) 0 0/22px 22px;-webkit-font-smoothing:antialiased;
