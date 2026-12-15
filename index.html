@@ -1399,7 +1399,7 @@ let frameN = 0, labCovers = false;
     const v = top < innerHeight;
     if (v !== visible || !sync.done){ visible = v; sync.done = true; if (window.floraBg) v ? floraBg.resume() : floraBg.pause(); }
     document.body.classList.toggle("scrolled", scrollY > 40);
-    setDuck(top < innerHeight * .5 ? .2 : 1);
+    setDuck(top < innerHeight * .5 ? .13 : 1);
   };
   addEventListener("scroll", sync, { passive: true }); addEventListener("resize", sync); addEventListener("load", sync); sync();
   const goTo = y => { snapping = true; scrollTo({ top: y, behavior: REDUCED ? "auto" : "smooth" }); setTimeout(() => { snapping = false; }, 850); };
