@@ -28,7 +28,7 @@
     --paper:#faedee;
     --muted:#817073;
     --oninv:#fff; --card:rgba(255,255,255,.84); --solid:#fff;
-    --dots:rgba(11,15,23,.16); --frame:rgba(11,15,23,.55); --ghost:rgba(11,15,23,.30); --ghostfill:rgba(11,15,23,.035);
+    --dots:rgba(28,19,21,.16); --frame:rgba(28,19,21,.55); --ghost:rgba(28,19,21,.30); --ghostfill:rgba(28,19,21,.035);
     --n:0; --d:0;
     --mono:'JetBrains Mono',ui-monospace,monospace;
     --sans:'Inter','Helvetica Neue',Helvetica,Arial,sans-serif;
@@ -45,9 +45,9 @@
   .sky{position:fixed;z-index:0;left:50%;top:50%;
     width:min(780px,92vw);height:min(500px,66vh);
     transform:translate(-44%,-54%);overflow:hidden;
-    background:radial-gradient(rgba(11,15,23,.55) .9px,transparent 1.4px) 0 0/37px 41px,radial-gradient(rgba(11,15,23,.35) .7px,transparent 1.2px) 13px 19px/53px 47px,linear-gradient(172deg,#a63a52 0%,#d1707d 40%,#f0b9b0 76%,#fdeee6 100%)}
+    background:radial-gradient(rgba(28,19,21,.55) .9px,transparent 1.4px) 0 0/37px 41px,radial-gradient(rgba(28,19,21,.35) .7px,transparent 1.2px) 13px 19px/53px 47px,linear-gradient(172deg,#a63a52 0%,#d1707d 40%,#f0b9b0 76%,#fdeee6 100%)}
   .sky.small{width:min(230px,30vw);height:min(150px,18vh);transform:translate(150%,95%);
-    background:radial-gradient(rgba(11,15,23,.55) .9px,transparent 1.4px) 0 0/37px 41px,radial-gradient(rgba(11,15,23,.35) .7px,transparent 1.2px) 13px 19px/53px 47px,linear-gradient(180deg,#c13c58,#f0b9b0)}
+    background:radial-gradient(rgba(28,19,21,.55) .9px,transparent 1.4px) 0 0/37px 41px,radial-gradient(rgba(28,19,21,.35) .7px,transparent 1.2px) 13px 19px/53px 47px,linear-gradient(180deg,#c13c58,#f0b9b0)}
   .cloud{position:absolute;border-radius:50%;background:#fff;filter:blur(26px);opacity:.7;
     animation:drift linear infinite}
   @keyframes drift{from{transform:translateX(-30px)}to{transform:translateX(60px)}}
@@ -244,7 +244,7 @@
   /* ---------- barra superior fixa: logo · ara sona · música ---------- */
   :root{--bh:46px}
   #bar{display:none;position:fixed;z-index:40;top:0;left:0;right:0;height:var(--bh);align-items:center;gap:18px;padding:0 clamp(14px,2.2vw,28px);
-    grid-template-columns:auto minmax(0,1fr) auto;background:var(--solid);border-bottom:1px solid var(--ink);box-shadow:0 4px 0 var(--ink);
+    grid-template-columns:auto minmax(0,1fr) auto;background:var(--solid);border-bottom:1px solid #ce5767;
     font-family:var(--mono);font-size:.62rem;color:var(--ink);
     /* sempre els colors del lab (nit), sigui quin sigui el tema */
     --ink:#f2e6e8;--solid:#150c0e;--blue:#ce5767;--muted:#a18c8f;--soft:rgba(222,183,188,.16)}
@@ -283,7 +283,7 @@
   body:not(.entered){overflow:hidden}
   html{scrollbar-width:thin;scrollbar-color:var(--blue) transparent}
   @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
-  #lab{position:relative;z-index:10;background:#060a14;min-width:0}
+  #lab{position:relative;z-index:10;background:#0b0507;min-width:0}
   #floraBox{position:sticky;top:0;height:100vh;height:100dvh;margin-bottom:-100vh;margin-bottom:-100dvh;z-index:0;pointer-events:none}
   #labshadow{position:relative;z-index:1;display:block}
   @media (max-width:700px){.flora-bg{opacity:.55!important}}
@@ -302,9 +302,9 @@
 
   /* ---------- capa maximalista ---------- */
   .sky.tall{width:min(150px,14vw);height:min(420px,52vh);transform:translate(-330%,-88%);
-    background:radial-gradient(rgba(11,15,23,.55) .9px,transparent 1.4px) 0 0/37px 41px,radial-gradient(rgba(11,15,23,.35) .7px,transparent 1.2px) 13px 19px/53px 47px,linear-gradient(180deg,#faedee,#d1707d 55%,#b54251)}
+    background:radial-gradient(rgba(28,19,21,.55) .9px,transparent 1.4px) 0 0/37px 41px,radial-gradient(rgba(28,19,21,.35) .7px,transparent 1.2px) 13px 19px/53px 47px,linear-gradient(180deg,#faedee,#d1707d 55%,#b54251)}
   .sky.strip{width:min(520px,46vw);height:26px;transform:translate(-20%,560%);
-    background:radial-gradient(rgba(11,15,23,.55) .9px,transparent 1.4px) 0 0/37px 41px,radial-gradient(rgba(11,15,23,.35) .7px,transparent 1.2px) 13px 19px/53px 47px,linear-gradient(90deg,#b54251,#e599a3 60%,transparent)}
+    background:radial-gradient(rgba(28,19,21,.55) .9px,transparent 1.4px) 0 0/37px 41px,radial-gradient(rgba(28,19,21,.35) .7px,transparent 1.2px) 13px 19px/53px 47px,linear-gradient(90deg,#b54251,#e599a3 60%,transparent)}
   .frame{position:fixed;z-index:1;border:1px solid var(--frame);pointer-events:none}
   .frame.f1{width:min(820px,94vw);height:min(540px,70vh);left:50%;top:50%;transform:translate(-47%,-51%)}
   .frame.f2{width:min(260px,32vw);height:min(170px,22vh);left:50%;top:50%;transform:translate(138%,84%);border-style:dashed}
@@ -459,8 +459,8 @@
 <div id="scrollhint" aria-hidden="true"><svg class="fl" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5.5 9.5A1.5 1.5 0 0 0 5.8 21h12.4a1.5 1.5 0 0 0 1.3-2.5L14 9V3"/><path d="M7.5 15h9"/><circle class="bub" cx="11" cy="18" r="1.2"/><circle class="bub" cx="14" cy="17" r=".9"/></svg><svg class="ar" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></div>
 <template id="labtpl"><style>
   :host{all:initial;display:block;position:relative;color:#f2e6e8;font-family:'Inter','Helvetica Neue',Helvetica,Arial,sans-serif;
-    background:#060a14 radial-gradient(rgba(214,166,172,.14) 1px, transparent 1.3px) 0 0/22px 22px;-webkit-font-smoothing:antialiased;
-    --paper:#060a14; --ink:#f2e6e8; --muted:#a18c8f; --blue:#ce5767;
+    background:#0b0507 radial-gradient(rgba(214,166,172,.14) 1px, transparent 1.3px) 0 0/22px 22px;-webkit-font-smoothing:antialiased;
+    --paper:#0b0507; --ink:#f2e6e8; --muted:#a18c8f; --blue:#ce5767;
     --card:rgba(30,17,18,.7); --line:rgba(222,183,188,.45); --soft:rgba(222,183,188,.16); --dots:rgba(214,166,172,.14);
     --mono:'JetBrains Mono',ui-monospace,monospace;
     --sans:'Inter','Helvetica Neue',Helvetica,Arial,sans-serif}
@@ -475,9 +475,9 @@
   .page{position:relative;z-index:1;max-width:none;margin:0;padding:calc(var(--bh) + 28px) clamp(20px,3.5vw,64px) 80px}
   /* de nit, un vel fosc darrere el text perque el fons animat (flora-bg.js) no molesti la lectura */
   .page::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
-    background:linear-gradient(90deg,rgba(6,10,20,.5),rgba(6,10,20,.14) 40%,rgba(6,10,20,.08))}
+    background:linear-gradient(90deg,rgba(11,5,7,.5),rgba(11,5,7,.14) 40%,rgba(11,5,7,.08))}
   @media (max-width:700px){
-    .page::before{background:rgba(6,10,20,.5)}
+    .page::before{background:rgba(11,5,7,.5)}
   }
 
   /* top bar */
@@ -532,7 +532,7 @@
   .media{border-right:1px solid var(--line);display:flex;flex-direction:column}
   .stage{position:relative;flex:1;display:flex;align-items:center;justify-content:center;padding:16px;min-height:340px;
     background-image:radial-gradient(var(--dots) 1px, transparent 1.3px);background-size:18px 18px}
-  .stage img,.stage video{position:absolute;inset:16px;width:calc(100% - 32px);height:calc(100% - 32px);object-fit:contain;background:#05080f}
+  .stage img,.stage video{position:absolute;inset:16px;width:calc(100% - 32px);height:calc(100% - 32px);object-fit:contain;background:#090406}
   @media (max-width:760px){.stage{min-height:0;aspect-ratio:16/10}}
   .stage.empty{font-family:var(--mono);font-size:.72rem;color:var(--muted);letter-spacing:.06em}
   .thumbs{display:flex;gap:8px;padding:10px 14px;border-top:1px solid var(--line);font-family:var(--mono);font-size:.62rem;align-items:center;color:var(--muted)}
@@ -726,11 +726,11 @@ renderTags("offline");   // per defecte afk, fins que Discord digui que ets conn
 
 // --- tema segons l'estat de Discord: dia (online/dnd), capvespre (idle), nit (offline) ---
 const PAL = {   // [dia, nit] en rgba
-  paper:[[245,247,250,1],[114,68,74,1],[6,10,20,1]],      ink:[[11,15,23,1],[226,233,244,1]],
-  muted:[[129,112,115,1],[161,140,143,1]],  oninv:[[255,255,255,1],[6,10,20,1]],
+  paper:[[245,247,250,1],[114,68,74,1],[11,5,7,1]],      ink:[[28,19,21,1],[226,233,244,1]],
+  muted:[[129,112,115,1],[161,140,143,1]],  oninv:[[255,255,255,1],[11,5,7,1]],
   card:[[255,255,255,.84],[98,58,63,.8],[18,10,13,.78]],  solid:[[255,255,255,1],[106,62,68,1],[30,17,18,1]],
-  dots:[[11,15,23,.16],[214,166,172,.16]],  frame:[[11,15,23,.55],[222,183,188,.35]],
-  ghost:[[11,15,23,.30],[238,187,194,.30]], ghostfill:[[11,15,23,.035],[238,187,194,.045]]
+  dots:[[28,19,21,.16],[214,166,172,.16]],  frame:[[28,19,21,.55],[222,183,188,.35]],
+  ghost:[[28,19,21,.30],[238,187,194,.30]], ghostfill:[[28,19,21,.035],[238,187,194,.045]]
 };
 const THEMES = { online:[0,0], dnd:[1,1], idle:[1,0], offline:[1,0] };
 const lerp = (a, b, t) => a + (b - a) * t;
@@ -1123,12 +1123,12 @@ const CP = {   // colors del canvas [dia, nit]
   wh:[[255,255,255,1],[238,187,194,.95]], m2L:[[203,98,112,1],[176,74,88,1]], m2D:[[146,57,69,1],[92,36,44,1]],
   ice:[[251,238,240,1],[166,94,104,.9]], e2:[[236,179,187,.7],[164,86,96,.5]],
   top:[[255,255,255,.95],[239,191,197,.6]], bot:[[58,22,27,.45],[0,0,0,.55]],
-  hB:[[206,87,103,.5],[220,115,129,.45]], hI:[[11,15,23,.28],[230,200,204,.14]],
-  rI:[[11,15,23,.18],[230,200,204,.12]], rB:[[206,87,103,.3],[220,115,129,.3]],
+  hB:[[206,87,103,.5],[220,115,129,.45]], hI:[[28,19,21,.28],[230,200,204,.14]],
+  rI:[[28,19,21,.18],[230,200,204,.12]], rB:[[206,87,103,.3],[220,115,129,.3]],
   sL:[[255,255,255,.85],[230,155,165,.55]], sD:[[189,83,97,.8],[108,40,49,.8]], sK:[[42,16,20,.7],[22,8,10,.85]],
-  sE:[[92,38,45,.75],[244,211,215,.65]], hud:[[11,15,23,.5],[242,203,208,.5]],
+  sE:[[92,38,45,.75],[244,211,215,.65]], hud:[[28,19,21,.5],[242,203,208,.5]],
   gl:[[189,83,97,.55],[234,171,179,.55]], hz:[[206,87,103,.95],[230,155,165,.95]],
-  fg:[[244,247,251,1],[6,10,20,1]], gw:[[255,255,255,.35],[208,142,151,.14]], gx:[[189,83,97,.7],[242,203,208,.7]],
+  fg:[[244,247,251,1],[11,5,7,1]], gw:[[255,255,255,.35],[208,142,151,.14]], gx:[[189,83,97,.7],[242,203,208,.7]],
   sp0:[[255,255,255,1],[250,235,237,1]], sp1:[[204,141,149,1],[158,92,101,1]], sp2:[[118,52,61,1],[50,20,24,1]]
 };
 const DK = {   // capvespre (dnd): colors que substitueixen els de nit quan D → 1

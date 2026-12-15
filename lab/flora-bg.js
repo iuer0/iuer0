@@ -89,7 +89,7 @@
 
   // ------------------------------------------------------------------ paleta (iuer0.com, tema fosc)
 
-  const BG = hx('#060a14'), WHITE = [255, 255, 255];
+  const BG = hx('#0b0507'), WHITE = [255, 255, 255];
   const VARIANTS = {
     navy: [hx('#351519'), hx('#933c48'), hx('#de7c89')],
     royal: [hx('#5c1f27'), hx('#ce5767'), hx('#ebb0b8')],
@@ -103,7 +103,7 @@
   const GRASS = [hx('#33191c'), hx('#52282e'), hx('#773a42'), hx('#a55560')];
   const STAMEN = hx('#ebb0b8');
   const SPARK = [hx('#e2e9f4'), hx('#de7c89'), hx('#5e2c33')];
-  const SKY = [hx('#281215'), hx('#060a14')];
+  const SKY = [hx('#281215'), hx('#0b0507')];
   const MOON = [hx('#2d1316'), hx('#662b33'), hx('#b95e6a'), hx('#e1a3ac'), hx('#f7dee1'), hx('#ffffff')];
   const MOON_RAMP = ' .·:;-=+*x#%@';
   const HALO = hx('#4c2026');
@@ -740,7 +740,7 @@
   Object.assign(canvas.style, target
     ? { position: 'absolute', inset: '0', width: '100%', height: '100%' }
     : { position: 'fixed', inset: '0', width: '100vw', height: '100vh' });
-  Object.assign(canvas.style, { zIndex: opt('z', '0'), pointerEvents: 'none', opacity: opt('opacity', '1'), background: '#060a14' });
+  Object.assign(canvas.style, { zIndex: opt('z', '0'), pointerEvents: 'none', opacity: opt('opacity', '1'), background: '#0b0507' });
   const ONLY = opt('onlyTheme', null);
   const themeOk = () => !ONLY || document.documentElement.dataset.theme === ONLY;
   const ctx = canvas.getContext('2d', { alpha: false });
