@@ -386,7 +386,7 @@
   </div></div>
   <div id="musicCtl">
     <div class="mrow">
-      <span id="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><button id="musicBtn">[ sound: on ]</button>
+      <span id="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><button id="musicBtn">[ play music ]</button>
       <span id="volLbl">vol</span><input type="range" id="vol" min="0" max="100" step="1" aria-label="Volume"><span id="volVal"></span>
     </div>
     <div id="np" aria-live="polite">
@@ -845,7 +845,7 @@ function setTrackUI(){
   art.src = t.cover || `https://i.ytimg.com/vi/${t.id}/hqdefault.jpg`;   // portada: la miniatura de YouTube (o "cover" a la llista)
   $("npN").textContent = TRACKS.length > 1 ? `${order[pos] + 1}/${TRACKS.length}` : "";
   $("npNext").style.display = TRACKS.length > 1 ? "" : "none";
-  $("np").classList.toggle("on", !!t.title);
+  $("np").classList.toggle("on", !!t.title && (wantPlay || useFile));
   const el = $("np").querySelector(".txt"); el.style.animation = "none"; void el.offsetWidth; el.style.animation = "";
   loadEq(t.id);
 }
@@ -890,7 +890,7 @@ window.onYouTubeIframeAPIReady = () => {
 $("npNext").addEventListener("click", nextTrack);
 // el clic d'entrada espera que el reproductor estigui llest: així el navegador deixa activar el so amb el mateix clic
 const enterP = document.querySelector("#enter p"), enterTxt = enterP.textContent;
-let enterOk = useFile || !HAS_YT;
+let enterOk = true;   // el so ja no arrenca sol: no cal esperar el reproductor
 if (!enterOk){
   enterP.textContent = "[ loading... ]";
   const ok = () => { if (enterOk) return; enterOk = true; enterP.textContent = enterTxt; };
@@ -914,26 +914,15 @@ $("enter").addEventListener("click", () => {
   $("wrap").classList.add("show");
   document.body.classList.add("entered");
   terminal(CONFIG.terminal);
-  if (useFile){
-    audio.play().catch(() => {});
-    $("musicCtl").style.display = "flex";
-  } else if (HAS_YT){
-    wantPlay = true;
-    if (ytReady) startSong();
-    $("musicCtl").style.display = "flex";
-    // si el navegador (sobretot al mòbil) bloqueja l'àudio, ho diu i es pot activar amb un toc
-    setTimeout(() => {
-      if (player && ytReady && player.getPlayerState && player.getPlayerState() !== 1 && $("musicBtn").textContent.indexOf("error") < 0)
-        $("musicBtn").textContent = "[ tap to enable sound ]";
-    }, 2500);
-  }
+  // el so no arrenca sol: queda desactivat i es pot activar amb el botó
+  if (useFile || HAS_YT) $("musicCtl").style.display = "flex";
 });
 // xarxa de seguretat: si el so no ha arrencat, el primer toc/clic a la pàgina l'activa
 const kick = () => {
   if (useFile || !player || !ytReady || !wantPlay) return;
   if (player.getPlayerState && player.getPlayerState() !== 1){
     startSong();
-    $("musicBtn").textContent = "[ sound: on ]";
+    $("musicBtn").textContent = "[ stop music ]";
   }
 };
 document.addEventListener("pointerdown", kick);
@@ -952,22 +941,26 @@ vol.addEventListener("input", e => {
   setVol(e.target.value);
   // si estava silenciat i puges el volum, es torna a activar
   if (+e.target.value > 0){
-    if (useFile && audio.muted){ audio.muted = false; $("musicBtn").textContent = "[ sound: on ]"; }
-    if (!useFile && player && ytReady && muted){ player.unMute(); muted = false; $("musicBtn").textContent = "[ sound: on ]"; }
+    if (useFile && audio.muted){ audio.muted = false; $("musicBtn").textContent = "[ stop music ]"; }
+    if (!useFile && player && ytReady && muted){ player.unMute(); muted = false; $("musicBtn").textContent = "[ stop music ]"; }
   }
 });
 $("musicBtn").addEventListener("click", () => {
+  const set = on => { $("musicBtn").textContent = on ? "[ stop music ]" : "[ play music ]"; };
   if (useFile){
-    if (audio.paused){ audio.play(); audio.muted = false; }
-    else audio.muted = !audio.muted;
-    $("musicBtn").textContent = audio.muted ? "[ sound: off ]" : "[ sound: on ]";
+    if (audio.paused){ audio.muted = false; audio.play().catch(() => {}); set(true); }
+    else { audio.pause(); set(false); }
+    return;
+  }
+  if (!wantPlay){   // primera activació: comença amb una entrada suau
+    wantPlay = true; muted = false; set(true);
+    setTrackUI();
+    if (player && ytReady) startSong();
     return;
   }
   if (!player || !ytReady) return;
-  if (player.getPlayerState && player.getPlayerState() !== 1){ player.unMute(); player.playVideo(); muted = false; $("musicBtn").textContent = "[ sound: on ]"; return; }
-  muted = !muted;
-  muted ? player.mute() : player.unMute();
-  $("musicBtn").textContent = muted ? "[ sound: off ]" : "[ sound: on ]";
+  if (player.getPlayerState && player.getPlayerState() === 1){ player.pauseVideo(); set(false); }
+  else { player.unMute(); muted = false; player.playVideo(); set(true); }
 });
 
 $("cstatus").textContent = CONFIG.lang;
