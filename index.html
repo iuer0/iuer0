@@ -1405,14 +1405,27 @@ let frameN = 0, labCovers = false;
   const goTo = y => { snapping = true; scrollTo({ top: y, behavior: REDUCED ? "auto" : "smooth" }); setTimeout(() => { snapping = false; }, 850); };
   $("barLogo").addEventListener("click", e => { e.preventDefault(); goTo(0); });
   $("scrollhint").addEventListener("click", () => goTo(labSec.offsetTop));
-  // amb la rodeta: un sol gest porta del principi al lab, i un altre cap amunt (des del cim del lab) torna
+  // entre la principal i el lab no es pot quedar a mitges: sempre salta de l'una a l'altre
+  // (rodeta/trackpad: un sol gest; tàctil, teclat i barra de scroll: en deixar anar, s'acaba el tram segons la direcció)
+  const body = document.body;
   addEventListener("wheel", e => {
-    if (!fine.matches || !document.body.classList.contains("entered") || e.ctrlKey) return;
-    if (snapping){ e.preventDefault(); return; }
+    if (!body.classList.contains("entered") || e.ctrlKey) return;
     if (e.target.closest && e.target.closest("#bar")) return;
-    if (e.deltaY > 0 && scrollY < 4){ e.preventDefault(); goTo(labSec.offsetTop); }
-    else if (e.deltaY < 0 && Math.abs(labSec.getBoundingClientRect().top) < 4){ e.preventDefault(); goTo(0); }
+    if (snapping){ e.preventDefault(); return; }
+    const lt = labSec.offsetTop, y = scrollY;
+    if (e.deltaY > 0 && y < lt - 4){ e.preventDefault(); goTo(lt); }
+    else if (e.deltaY < 0 && y > 0 && y <= lt + 4){ e.preventDefault(); goTo(0); }
   }, { passive: false });
+  let lastY = scrollY, dir = 1, settleT = 0;
+  addEventListener("scroll", () => {
+    const d = scrollY - lastY; if (d) dir = d > 0 ? 1 : -1; lastY = scrollY;
+    clearTimeout(settleT);
+    settleT = setTimeout(() => {
+      if (snapping || !body.classList.contains("entered")) return;
+      const lt = labSec.offsetTop;
+      if (scrollY > 6 && scrollY < lt - 6) goTo(dir > 0 ? lt : 0);
+    }, 120);
+  }, { passive: true });
   // enllaç directe al lab (iuer0.com/#lab o iuer0.com/lab): sense pantalla d'entrada
   if (location.hash.length > 1){
     $("enter").classList.add("hidden"); $("wrap").classList.add("show");
