@@ -254,7 +254,7 @@
   #floraBox{position:sticky;top:0;height:100vh;height:100dvh;margin-bottom:-100vh;margin-bottom:-100dvh;z-index:0;pointer-events:none}
   #labshadow{position:relative;z-index:1;display:block}
   @media (max-width:700px){.flora-bg{opacity:.55!important}}
-  #scrollhint{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:8;display:flex;align-items:center;gap:8px;
+  #scrollhint{position:fixed;left:50%;bottom:clamp(60px,10vh,110px);transform:translateX(-50%);z-index:8;display:flex;align-items:center;gap:8px;
     font-family:var(--mono);font-size:.64rem;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--ink);cursor:pointer;
     background:var(--solid);border:1px solid var(--ink);box-shadow:3px 3px 0 var(--ink);
     opacity:0;pointer-events:none;transition:opacity .6s;padding:8px 12px}
