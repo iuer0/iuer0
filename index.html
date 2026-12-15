@@ -1408,17 +1408,30 @@ let frameN = 0, labCovers = false;
   // entre la principal i el lab no es pot quedar a mitges: sempre salta de l'una a l'altre
   // (rodeta/trackpad: un sol gest; tàctil, teclat i barra de scroll: en deixar anar, s'acaba el tram segons la direcció)
   const body = document.body;
+  // en pujar des de dins del lab, primer s'atura al cim del lab; només un gest nou (després d'una pausa) torna a la principal
+  let fromLab = false, lastWheel = 0;
+  const jumpTo = y => scrollTo({ top: y, behavior: "instant" });
+  addEventListener("touchstart", () => { fromLab = scrollY > labSec.offsetTop + 4; }, { passive: true });
+  addEventListener("keydown", () => { fromLab = scrollY > labSec.offsetTop + 4; });
   addEventListener("wheel", e => {
     if (!body.classList.contains("entered") || e.ctrlKey) return;
     if (e.target.closest && e.target.closest("#bar")) return;
     if (snapping){ e.preventDefault(); return; }
-    const lt = labSec.offsetTop, y = scrollY;
-    if (e.deltaY > 0 && y < lt - 4){ e.preventDefault(); goTo(lt); }
-    else if (e.deltaY < 0 && y > 0 && y <= lt + 4){ e.preventDefault(); goTo(0); }
+    const lt = labSec.offsetTop, y = scrollY, now = performance.now();
+    const dy = e.deltaY * (e.deltaMode === 1 ? 16 : 1);
+    if (now - lastWheel > 220) fromLab = y > lt + 4;   // gest nou
+    lastWheel = now;
+    if (dy > 0 && y < lt - 4){ e.preventDefault(); goTo(lt); }
+    else if (dy < 0 && y > lt + 4 && y + dy < lt){ e.preventDefault(); jumpTo(lt); }   // arriba al cim del lab: s'hi queda
+    else if (dy < 0 && y > 0 && y <= lt + 4){
+      e.preventDefault();
+      if (!fromLab) goTo(0);   // gest nou des del cim del lab: torna a la principal
+    }
   }, { passive: false });
   let lastY = scrollY, dir = 1, settleT = 0;
   addEventListener("scroll", () => {
     const d = scrollY - lastY; if (d) dir = d > 0 ? 1 : -1; lastY = scrollY;
+    if (fromLab && !snapping && scrollY < labSec.offsetTop - 1){ jumpTo(labSec.offsetTop); return; }   // tàctil/teclat: també s'atura al cim del lab
     clearTimeout(settleT);
     settleT = setTimeout(() => {
       if (snapping || !body.classList.contains("entered")) return;
