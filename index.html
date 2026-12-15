@@ -1402,24 +1402,27 @@ let frameN = 0, labCovers = false;
     setDuck(top < innerHeight * .5 ? .13 : 1);
   };
   addEventListener("scroll", sync, { passive: true }); addEventListener("resize", sync); addEventListener("load", sync); sync();
-  // desplaçament propi amb suavitat (durada segons la distància): cap salt sec, ni en frenar al cim del lab
-  const goTo = y => {
-    const y0 = scrollY, d = y - y0; if (!d) return;
-    snapping = true;
-    const dur = REDUCED ? 0 : Math.min(650, Math.max(240, Math.abs(d) * .55)), t0 = performance.now();
-    (function step(t){
-      const k = dur ? Math.min(1, (t - t0) / dur) : 1, e = 1 - Math.pow(1 - k, 3);
-      scrollTo({ top: y0 + d * e, behavior: "instant" });
-      if (k < 1) requestAnimationFrame(step); else setTimeout(() => { snapping = false; }, 60);
-    })(t0);
-  };
+  const goTo = y => { snapping = true; scrollTo({ top: y, behavior: REDUCED ? "auto" : "smooth" }); setTimeout(() => { snapping = false; }, 850); };
+  const jumpTo = y => scrollTo({ top: y, behavior: "instant" });
   $("barLogo").addEventListener("click", e => { e.preventDefault(); goTo(0); });
   $("scrollhint").addEventListener("click", () => goTo(labSec.offsetTop));
   // entre la principal i el lab no es pot quedar a mitges: sempre salta de l'una a l'altre
   // (rodeta/trackpad: un sol gest; tàctil, teclat i barra de scroll: en deixar anar, s'acaba el tram segons la direcció)
   const body = document.body;
   // en pujar des de dins del lab, primer s'atura al cim del lab; només un gest nou (després d'una pausa) torna a la principal
-  let fromLab = false, lastWheel = 0;
+  let fromLab = false, lastWheel = 0, vt = 0, vAct = false;
+  function drive(target){
+    vt = Math.max(labSec.offsetTop, target);
+    if (vAct) return;
+    vAct = true;
+    (function f(){
+      const d = vt - scrollY;
+      if (Math.abs(d) < .6){ scrollTo({ top: vt, behavior: "instant" }); vAct = false; return; }
+      const st = Math.sign(d) * Math.min(Math.abs(d), Math.max(1, Math.abs(d) * .25));
+      scrollTo({ top: scrollY + st, behavior: "instant" });
+      requestAnimationFrame(f);
+    })();
+  }
   addEventListener("touchstart", () => { fromLab = scrollY > labSec.offsetTop + 4; }, { passive: true });
   addEventListener("keydown", () => { fromLab = scrollY > labSec.offsetTop + 4; });
   addEventListener("wheel", e => {
@@ -1431,7 +1434,10 @@ let frameN = 0, labCovers = false;
     if (now - lastWheel > 220) fromLab = y > lt + 4;   // gest nou
     lastWheel = now;
     if (dy > 0 && y < lt - 4){ e.preventDefault(); goTo(lt); }
-    else if (dy < 0 && y > lt + 4 && y + dy < lt){ e.preventDefault(); goTo(lt); }   // arriba al cim del lab: s'hi atura suaument
+    else if (fromLab && (vAct || (dy < 0 && y > lt + 4 && y <= lt + innerHeight * 1.5))){
+      // a prop del cim del lab el desplaçament el porto jo (suavitzat i amb topall al cim): així el navegador mai es passa de llarg
+      e.preventDefault(); drive((vAct ? vt : y) + dy);
+    }
     else if (dy < 0 && y > 0 && y <= lt + 4){
       e.preventDefault();
       if (!fromLab) goTo(0);   // gest nou des del cim del lab: torna a la principal
@@ -1440,7 +1446,7 @@ let frameN = 0, labCovers = false;
   let lastY = scrollY, dir = 1, settleT = 0;
   addEventListener("scroll", () => {
     const d = scrollY - lastY; if (d) dir = d > 0 ? 1 : -1; lastY = scrollY;
-    if (fromLab && !snapping && scrollY < labSec.offsetTop - 1){ goTo(labSec.offsetTop); return; }   // tàctil/teclat: també s'atura al cim del lab
+    if (fromLab && !snapping && scrollY < labSec.offsetTop - 1){ jumpTo(labSec.offsetTop); return; }   // tàctil/teclat: també s'atura al cim del lab
     clearTimeout(settleT);
     settleT = setTimeout(() => {
       if (snapping || !body.classList.contains("entered")) return;
