@@ -195,11 +195,6 @@
   #enter p{font-family:var(--mono);font-size:.7rem;animation:pulse 1.6s infinite}
   @keyframes pulse{50%{opacity:.3}}
 
-  #musicCtl{position:fixed;z-index:30;top:72px;right:22px;display:none;flex-direction:column;width:min(340px,calc(100vw - 32px));
-    font-family:var(--mono);font-size:.62rem;color:var(--ink);background:var(--solid);border:1px solid var(--ink);box-shadow:5px 5px 0 var(--ink)}
-  #musicCtl .mrow{display:flex;align-items:center;gap:10px;padding:10px 12px}
-  #musicCtl .mrow #vol{flex:1;min-width:0;width:auto}
-  /* now playing (dins del mateix panell) */
   #np{display:none;align-items:stretch;gap:12px;padding:10px 12px;text-align:left;line-height:1.5;
     background:none;border-top:1px solid var(--ink)}
   #np.on{display:flex}
@@ -246,13 +241,46 @@
     a,button,#enter,#vol,#musicBtn,[role=button]{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cpath d='M1.5 7.5v-6h6M16.5 1.5h6v6M22.5 16.5v6h-6M7.5 22.5h-6v-6' fill='none' stroke='%23fff' stroke-width='4'/%3E%3Cpath d='M1.5 7.5v-6h6M16.5 1.5h6v6M22.5 16.5v6h-6M7.5 22.5h-6v-6' fill='none' stroke='%231c1315' stroke-width='2'/%3E%3Crect x='8.5' y='8.5' width='7' height='7' fill='%23fff' stroke='%231c1315' stroke-width='1.5'/%3E%3C/svg%3E") 12 12, pointer !important}
   }
 
+  /* ---------- barra superior fixa: logo · ara sona · música ---------- */
+  :root{--bh:46px}
+  #bar{display:none;position:fixed;z-index:40;top:0;left:0;right:0;height:var(--bh);align-items:center;gap:18px;padding:0 clamp(14px,2.2vw,28px);
+    grid-template-columns:auto minmax(0,1fr) auto;background:var(--solid);border-bottom:1px solid var(--ink);box-shadow:0 4px 0 var(--ink);
+    font-family:var(--mono);font-size:.62rem;color:var(--ink)}
+  body.entered #bar{display:grid}
+  .barlogo{font-family:var(--sans);font-weight:900;font-size:1.05rem;letter-spacing:-.04em;color:var(--ink);text-decoration:none}
+  .barlogo i{font-style:normal;color:var(--blue)}
+  #np{display:none;align-items:center;justify-content:center;gap:10px;min-width:0;padding:0;border:0;background:none;width:auto}
+  #np.on{display:flex}
+  #npArt{width:30px;height:30px;border:1px solid var(--ink)}
+  #np .info{flex:0 1 auto;flex-direction:row;align-items:center;justify-content:flex-start;gap:14px;min-width:0}
+  #np .txt{display:flex;align-items:baseline;gap:10px;min-width:0}
+  #npT{font-size:.84rem}
+  #npA{font-size:.68rem}
+  #np .npl{order:2;font-size:0;margin:0;gap:8px;flex:none}
+  #np .npl #npN,#np .npl #npNext{font-size:.62rem}
+  #npNext{margin-left:0}
+  .barctl{display:flex;align-items:center;gap:12px;justify-self:end}
+  .barctl #vol{width:120px}
+  .barclock{display:flex;flex-direction:column;align-items:flex-end;line-height:1.25;padding-left:14px;border-left:1px solid var(--ink);margin-left:2px}
+  .barclock em{font-style:normal;color:var(--muted)}
+  @media (max-width:1100px){.barclock{display:none}}
+  @media (max-width:760px){
+    #bar{gap:10px;padding:0 12px}
+    #np{position:absolute;left:0;right:0;top:100%;padding:6px 12px;background:var(--solid);border-bottom:1px solid var(--ink);justify-content:flex-start}
+    #npArt{display:none}
+    #np .info{width:100%;justify-content:space-between}
+    .barctl{gap:8px}.barctl #vol{width:84px}#volLbl{display:none}
+    #bar #musicBtn{font-size:.6rem;padding:0 9px;height:32px;min-height:0;box-shadow:2px 2px 0 var(--ink)}
+    #bar #vol{height:30px;width:80px}
+    #bar #vol::-webkit-slider-thumb{width:16px;height:16px;margin-top:-7px}
+    #bar #vol::-moz-range-thumb{width:12px;height:12px}
+    #volVal{min-width:3ch}
+  }
   /* ---------- el lab, dins de la mateixa pagina: es descobreix fent scroll ---------- */
   body{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(100dvh,auto) auto}
   body:not(.entered){overflow:hidden}
   html{scrollbar-width:thin;scrollbar-color:var(--blue) transparent}
   @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
-  body.inlab #musicCtl{top:auto;bottom:16px;right:16px}
-  body.inlab #npArt{display:none}
   #lab{position:relative;z-index:10;background:#060a14;min-width:0}
   #floraBox{position:sticky;top:0;height:100vh;height:100dvh;margin-bottom:-100vh;margin-bottom:-100dvh;z-index:0;pointer-events:none}
   #labshadow{position:relative;z-index:1;display:block}
@@ -326,12 +354,11 @@
     .hud-tr{top:calc(16px + env(safe-area-inset-top));right:max(16px, env(safe-area-inset-right))}
     .hud-bl{bottom:calc(16px + env(safe-area-inset-bottom));left:max(16px, env(safe-area-inset-left))}
     .hud-br{bottom:calc(16px + env(safe-area-inset-bottom));right:max(16px, env(safe-area-inset-right))}
-    #musicCtl{top:calc(64px + env(safe-area-inset-top));right:max(16px, env(safe-area-inset-right))}
     .sky.tall,.sky.strip,.frame.f2,.frame.f3,.ghost,.vtext,.halftone,.tagbox,.blocks,.vbar{display:none}
     .cloud{filter:blur(18px)}
   }
-  @media (max-width:480px){ #musicCtl .mrow{gap:8px;padding:8px} #musicBtn{font-size:.64rem;padding:11px 9px} #volLbl{display:none} }
-  @media (max-width:640px){ #np{gap:10px;padding:8px} #npArt{width:56px;height:56px} #npT{font-size:.85rem} }
+  
+  
   @media (max-width:380px){
     .typed{font-size:.74rem}
     .title{font-size:2.2rem}
@@ -360,8 +387,6 @@
   <canvas id="fx"></canvas>
 
   <!-- HUD -->
-  <div class="hud hud-tl"><b>iuer0.</b><div class="line" style="width:120px"></div>node_00 / online</div>
-  <div class="hud hud-tr"><span id="clock">--:--:--</span><div class="line"></div>status: <span id="hudStatus">connecting</span></div>
   <div class="hud hud-bl">
     <div class="bars"><span style="width:28px"></span><span style="width:6px"></span><span style="width:14px"></span><span style="width:3px"></span><span style="width:40px"></span></div>
     v1.0 // music &amp; networking
@@ -386,19 +411,21 @@
     <div class="bar"></div>
     <p>[ click to enter ]</p>
   </div></div>
-  <div id="musicCtl">
-    <div class="mrow">
-      <span id="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><button id="musicBtn">[ play music ]</button>
-      <span id="volLbl">vol</span><input type="range" id="vol" min="0" max="100" step="1" aria-label="Volume"><span id="volVal"></span>
-    </div>
+  <header id="bar">
+    <a class="barlogo" href="#top" id="barLogo">iuer0<i>.</i></a>
     <div id="np" aria-live="polite">
       <img id="npArt" alt="" hidden>
       <div class="info">
+        <div class="txt"><span id="npT"></span><span id="npA"></span></div>
         <div class="npl">now playing <span id="npN"></span><button id="npNext" type="button" aria-label="Next song">[ next › ]</button></div>
-        <div class="txt"><div id="npT"></div><div id="npA"></div></div>
       </div>
     </div>
-  </div>
+    <div class="barctl">
+      <span id="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><button id="musicBtn">[ play music ]</button>
+      <span id="volLbl">vol</span><input type="range" id="vol" min="0" max="100" step="1" aria-label="Volume"><span id="volVal"></span>
+      <span class="barclock"><span id="clock">--:--:--</span><em>status: <span id="hudStatus">connecting</span></em></span>
+    </div>
+  </header>
   <div id="yt"></div>
   <audio id="audio" loop preload="auto"></audio>
 
@@ -443,7 +470,7 @@
   
   
   a{color:inherit}
-  .page{position:relative;z-index:1;max-width:none;margin:0;padding:28px clamp(20px,3.5vw,64px) 80px}
+  .page{position:relative;z-index:1;max-width:none;margin:0;padding:calc(var(--bh) + 28px) clamp(20px,3.5vw,64px) 80px}
   /* de nit, un vel fosc darrere el text perque el fons animat (flora-bg.js) no molesti la lectura */
   .page::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
     background:linear-gradient(90deg,rgba(6,10,20,.5),rgba(6,10,20,.14) 40%,rgba(6,10,20,.08))}
@@ -463,7 +490,7 @@
   /* layout: títol a l'esquerra, projectes a la dreta */
   .lab{display:grid;grid-template-columns:300px minmax(0,1fr);gap:56px;padding-top:56px;align-items:start}
   .side{display:flex;flex-direction:column;gap:22px}
-  @media (min-width:1000px) and (min-height:780px){.side{position:sticky;top:28px}}
+  @media (min-width:1000px) and (min-height:780px){.side{position:sticky;top:calc(var(--bh) + 24px)}}
   h1{font-weight:900;font-size:clamp(3.4rem,7vw,5.2rem);letter-spacing:-.06em;line-height:.95}
   h1 i{font-style:normal;color:var(--blue)}
   .side>p.lead{font-family:var(--mono);font-size:.78rem;color:var(--muted);margin-top:-4px;line-height:1.7}
@@ -492,7 +519,7 @@
   .idx a{font-family:var(--mono);font-size:.74rem;padding:8px 0 8px 14px;margin-left:-1px;color:var(--muted);text-decoration:none;border-left:2px solid transparent}
   .idx a:hover{color:var(--ink)}
   .idx a.on{color:var(--ink);border-left-color:var(--blue)}
-  .proj{margin-top:0;padding-bottom:56px;scroll-margin-top:28px}
+  .proj{margin-top:0;padding-bottom:56px;scroll-margin-top:calc(var(--bh) + 24px)}
   .proj-h{font-family:var(--mono);font-size:.68rem;letter-spacing:.08em;color:var(--muted);margin-bottom:12px}
   .proj-h b{color:var(--blue);font-weight:600;margin-right:8px}
   .proj .tabs{margin-bottom:0;border-bottom:0}
@@ -545,7 +572,7 @@
   .devnote b{display:block;font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:.66rem;color:var(--warn);margin-bottom:1px}
   .info .devnote{margin-top:16px}
   /* extras: configuracions personals, no son projectes: bloc petit, de vora discontinua i sense carrusel */
-  .extras{margin-top:-24px;padding-bottom:48px;scroll-margin-top:28px}
+  .extras{margin-top:-24px;padding-bottom:48px;scroll-margin-top:calc(var(--bh) + 24px)}
   .extras .proj-h b{color:var(--muted)}
   .xlist{border:1px dashed var(--line);background:var(--card);padding:6px 16px}
   .xlist .xint{margin:0;padding:8px 0 6px;font-family:var(--mono);font-size:.74rem;color:var(--muted)}
@@ -591,16 +618,10 @@
     .slide{grid-template-columns:1fr}.media{border-right:0;border-bottom:1px solid var(--line)}.info{padding:22px 18px}
   }
   @media (max-width:560px){
-    .page{padding:20px 16px 60px}
+    .page{padding:calc(var(--bh) + 20px) 16px 60px}
   }
 </style>
 <div class="page">
-  <header class="top">
-    <a class="logo" href="#top">iuer0<i>.</i></a>
-    <nav>
-      <a href="#top" data-top>← home</a>
-    </nav>
-  </header>
 
   <div class="lab">
     <aside class="side">
@@ -868,7 +889,6 @@ window.onYouTubeIframeAPIReady = () => {
         const why = { 2:"id", 5:"html5", 100:"not found", 101:"not embeddable", 150:"not embeddable", 153:"open via http" }[e.data] || e.data;
         console.warn("YouTube error", e.data, why, track().id);
         if (TRACKS.length > 1 && ++fails < TRACKS.length){ nextTrack(); return; }   // salta les que no es poden reproduir
-        $("musicCtl").style.display = "flex";
         $("musicBtn").textContent = `[ sound: error ${e.data} · ${why} ]`;
       }
     }
@@ -902,7 +922,6 @@ $("enter").addEventListener("click", () => {
   document.body.classList.add("entered");
   terminal(CONFIG.terminal);
   // el so no arrenca sol: queda desactivat i es pot activar amb el botó
-  if (useFile || HAS_YT) $("musicCtl").style.display = "flex";
 });
 // xarxa de seguretat: si el so no ha arrencat, el primer toc/clic a la pàgina l'activa
 const kick = () => {
@@ -1364,16 +1383,16 @@ let frameN = 0, labCovers = false;
     const v = top < innerHeight;
     if (v !== visible || !sync.done){ visible = v; sync.done = true; if (window.floraBg) v ? floraBg.resume() : floraBg.pause(); }
     document.body.classList.toggle("scrolled", scrollY > 40);
-    document.body.classList.toggle("inlab", top < innerHeight * .6);
   };
   addEventListener("scroll", sync, { passive: true }); addEventListener("resize", sync); addEventListener("load", sync); sync();
   const goTo = y => { snapping = true; scrollTo({ top: y, behavior: REDUCED ? "auto" : "smooth" }); setTimeout(() => { snapping = false; }, 850); };
+  $("barLogo").addEventListener("click", e => { e.preventDefault(); goTo(0); });
   $("scrollhint").addEventListener("click", () => goTo(labSec.offsetTop));
   // amb la rodeta: un sol gest porta del principi al lab, i un altre cap amunt (des del cim del lab) torna
   addEventListener("wheel", e => {
     if (!fine.matches || !document.body.classList.contains("entered") || e.ctrlKey) return;
     if (snapping){ e.preventDefault(); return; }
-    if (e.target.closest && e.target.closest("#vol,#musicCtl,#np")) return;
+    if (e.target.closest && e.target.closest("#bar")) return;
     if (e.deltaY > 0 && scrollY < 4){ e.preventDefault(); goTo(labSec.offsetTop); }
     else if (e.deltaY < 0 && Math.abs(labSec.getBoundingClientRect().top) < 4){ e.preventDefault(); goTo(0); }
   }, { passive: false });
@@ -1578,8 +1597,8 @@ R.getElementById("sections").addEventListener("click", e => {
   mark(SECTIONS[0].key);
   const upd = () => {
     let cur = SECTIONS[0].key;
-    R.querySelectorAll(".proj").forEach(sec => { if (sec.getBoundingClientRect().top <= 120) cur = sec.dataset.key; });
-    if (R.getElementById("sec-extras").getBoundingClientRect().top <= 120) cur = "extras";
+    R.querySelectorAll(".proj").forEach(sec => { if (sec.getBoundingClientRect().top <= 170) cur = sec.dataset.key; });
+    if (R.getElementById("sec-extras").getBoundingClientRect().top <= 170) cur = "extras";
     mark(cur);
   };
   addEventListener("scroll", upd, { passive: true }); upd(); }
