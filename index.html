@@ -245,7 +245,9 @@
   :root{--bh:46px}
   #bar{display:none;position:fixed;z-index:40;top:0;left:0;right:0;height:var(--bh);align-items:center;gap:18px;padding:0 clamp(14px,2.2vw,28px);
     grid-template-columns:auto minmax(0,1fr) auto;background:var(--solid);border-bottom:1px solid var(--ink);box-shadow:0 4px 0 var(--ink);
-    font-family:var(--mono);font-size:.62rem;color:var(--ink)}
+    font-family:var(--mono);font-size:.62rem;color:var(--ink);
+    /* sempre els colors del lab (nit), sigui quin sigui el tema */
+    --ink:#f2e6e8;--solid:#150c0e;--blue:#ce5767;--muted:#a18c8f;--soft:rgba(222,183,188,.16)}
   body.entered #bar{display:grid}
   .barlogo{font-family:var(--sans);font-weight:900;font-size:1.05rem;letter-spacing:-.04em;color:var(--ink);text-decoration:none}
   .barlogo i{font-style:normal;color:var(--blue)}
@@ -911,7 +913,7 @@ function startSong(){
   let t = 0;
   const iv = setInterval(() => {
     t += 1;
-    player.setVolume(Math.round(realVol(CONFIG.volume) * Math.min(1, t / 15)));
+    player.setVolume(Math.round(outVol() * Math.min(1, t / 15)));
     if (t >= 15) clearInterval(iv);
   }, 100);
 }
@@ -935,12 +937,26 @@ document.addEventListener("pointerdown", kick);
 // barra de volum
 const vol = $("vol");
 if (IOS){ vol.style.display = "none"; $("volVal").style.display = "none"; $("volLbl").style.display = "none"; }   // iOS ignora el volum de la pàgina
+// al lab la música baixa a un volum baix (sense tocar la barra de volum) i torna en pujar
+let duck = 1, duckTo = 1, duckIv = null;
+const outVol = () => Math.round(realVol(CONFIG.volume) * duck);
+function applyOut(){
+  if (useFile) audio.volume = outVol() / 100;
+  else if (player && ytReady) player.setVolume(outVol());
+}
+function setDuck(x){
+  duckTo = x; if (duckIv) return;
+  duckIv = setInterval(() => {
+    duck += (duckTo - duck) * .25;
+    if (Math.abs(duckTo - duck) < .01){ duck = duckTo; clearInterval(duckIv); duckIv = null; }
+    applyOut();
+  }, 80);
+}
 function setVol(v){
   v = Math.max(0, Math.min(100, +v));
   vol.value = v; $("volVal").textContent = v;
-  if (useFile) audio.volume = realVol(v) / 100;
-  else if (player && ytReady) player.setVolume(realVol(v));
   CONFIG.volume = v;
+  applyOut();
 }
 setVol(CONFIG.volume);
 vol.addEventListener("input", e => {
@@ -1383,6 +1399,7 @@ let frameN = 0, labCovers = false;
     const v = top < innerHeight;
     if (v !== visible || !sync.done){ visible = v; sync.done = true; if (window.floraBg) v ? floraBg.resume() : floraBg.pause(); }
     document.body.classList.toggle("scrolled", scrollY > 40);
+    setDuck(top < innerHeight * .5 ? .2 : 1);
   };
   addEventListener("scroll", sync, { passive: true }); addEventListener("resize", sync); addEventListener("load", sync); sync();
   const goTo = y => { snapping = true; scrollTo({ top: y, behavior: REDUCED ? "auto" : "smooth" }); setTimeout(() => { snapping = false; }, 850); };
