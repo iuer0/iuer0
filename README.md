@@ -20,7 +20,7 @@ My personal page, basically a digital introduction: it gathers my social network
 |---|---|---|
 | ![Night scheme](lab/img/site-night-v9.jpg) | ![Day scheme](lab/img/site-day-v9.jpg) | ![Busy scheme](lab/img/site-dusk-v9.jpg) |
 
-The lab (`/lab`), with its animated ASCII background:
+The lab, which sits below the home page in the same document (scroll down, or open `iuer0.com/#lab`), with its animated ASCII background:
 
 ![The lab](lab/img/lab-v3.jpg)
 
@@ -40,7 +40,7 @@ The page is a single HTML file (`index.html`): no frameworks, no packages and no
 | `index.html` | The page itself, with the settings at the top of its script |
 | `eq/` | One spectrum file per song for the sound bars (`<video id>.bin`) |
 | `tools/` | `make-eq.py`, which generates those spectrum files |
-| `lab/` | The portfolio page (`lab/index.html`, night scheme only), its screenshots in `lab/img/`, `lab/flora-bg.js`, the animated ASCII lily-field background (no dependencies, options as `data-*` attributes on the script tag) |
+| `lab/` | The portfolio screenshots in `lab/img/`, `lab/flora-bg.js`, the animated ASCII lily-field background (no dependencies, options as `data-*` attributes on the script tag) |
 | `avatar*.jpg`, `favicon*`, `og.png` | Avatars (day and night), icons and the link-preview image (1200×300, used by Discord and other apps) |
 | `CNAME` | Custom domain for GitHub Pages |
 
