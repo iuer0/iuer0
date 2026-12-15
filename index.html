@@ -181,7 +181,6 @@
   .links a:active{background:var(--blue);border-color:var(--blue);color:#fff}
   .links a{-webkit-tap-highlight-color:transparent}
 
-    box-shadow:4px 4px 0 var(--ink);font-family:var(--mono);font-size:.78rem;text-decoration:none;transition:transform .15s,box-shadow .15s;-webkit-tap-highlight-color:transparent}
   .foot{display:flex;justify-content:space-between;align-items:center;margin-top:16px;
     font-family:var(--mono);font-size:.58rem;color:var(--muted)}
   .barcode{flex:1;min-width:0;margin-left:14px;height:12px;
@@ -255,11 +254,12 @@
   #floraBox{position:sticky;top:0;height:100vh;height:100dvh;margin-bottom:-100vh;margin-bottom:-100dvh;z-index:0;pointer-events:none}
   #labshadow{position:relative;z-index:1;display:block}
   @media (max-width:700px){.flora-bg{opacity:.55!important}}
-  #scrollhint{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:8;display:flex;flex-direction:column;align-items:center;gap:2px;
-    font-family:var(--mono);font-size:.58rem;letter-spacing:.28em;text-transform:uppercase;color:var(--ink);cursor:pointer;
-    opacity:0;pointer-events:none;transition:opacity .6s;padding:6px 14px}
-  body.entered:not(.scrolled) #scrollhint{opacity:.8;pointer-events:auto;transition-delay:1.2s}
-  #scrollhint svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:square;animation:hintdown 1.5s ease-in-out infinite}
+  #scrollhint{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:8;display:flex;align-items:center;gap:10px;
+    font-family:var(--mono);font-size:.64rem;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--ink);cursor:pointer;
+    background:var(--solid);border:1px solid var(--ink);box-shadow:3px 3px 0 var(--ink);
+    opacity:0;pointer-events:none;transition:opacity .6s;padding:8px 14px 8px 16px}
+  body.entered:not(.scrolled) #scrollhint{opacity:1;pointer-events:auto;transition-delay:1.2s}
+  #scrollhint svg{width:16px;height:16px;flex:none;fill:none;stroke:var(--blue);stroke-width:2.4;stroke-linecap:square;animation:hintdown 1.5s ease-in-out infinite}
   @keyframes hintdown{0%,100%{transform:translateY(-3px);opacity:.35}50%{transform:translateY(3px);opacity:1}}
   @media (prefers-reduced-motion:reduce){#scrollhint svg{animation:none}}
 
@@ -408,7 +408,6 @@
           <div class="role">IT Student</div>
           <div class="meta">
             <div class="cstatus" id="cstatus"></div>
-            <div>iuer0.com</div>
           </div>
           <nav class="links" id="links"></nav>
         </div>
