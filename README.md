@@ -18,11 +18,11 @@ My personal page, basically a digital introduction: it gathers my social network
 
 | Night | Day | Busy |
 |---|---|---|
-| ![Night scheme](lab/img/site-night-v9.jpg) | ![Day scheme](lab/img/site-day-v9.jpg) | ![Busy scheme](lab/img/site-dusk-v9.jpg) |
+| ![Night scheme](lab/img/site-night-v10.jpg) | ![Day scheme](lab/img/site-day-v10.jpg) | ![Busy scheme](lab/img/site-dusk-v10.jpg) |
 
 The lab, which sits below the home page in the same document (scroll down, or open `iuer0.com/#lab`), with its animated ASCII background:
 
-![The lab](lab/img/lab-v3.jpg)
+![The lab](lab/img/lab-v4.jpg)
 
 ## How it works
 
