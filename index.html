@@ -133,7 +133,13 @@
 
   .kv{margin:12px 0 0;font-family:var(--mono);font-size:.68rem}
   .kv div{display:flex;justify-content:space-between;gap:14px;padding:7px 0;border-top:1px dashed var(--ink)}
-  .kv dt{color:var(--muted)} .kv dd{text-align:right;color:var(--ink)}
+  .kv dt{color:var(--muted);flex:none} .kv dd{text-align:right;color:var(--ink);min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #kvCommit{display:flex;justify-content:flex-end;gap:6px}
+  #kvCommit a,#kvCommit span{min-width:0;overflow:hidden;text-overflow:ellipsis}
+  #kvCommit span{flex:none;color:var(--muted)}
+  .kv dd a{color:inherit;text-decoration:underline;text-decoration-color:var(--blue);text-underline-offset:3px}
+  .kv dd a:hover{color:var(--blue)}
+  .quote{margin:12px 0 0;padding-top:10px;border-top:1px dashed var(--ink);font-family:var(--mono);font-size:.64rem;color:var(--muted)}
   .typed{font-family:var(--mono);font-size:.8rem;margin-top:12px;min-height:2.9em;line-height:1.45}
   .typed .pr{color:var(--blue)}
   .typed .out{color:var(--ink)}
@@ -263,6 +269,7 @@
       <div class="rule"></div>
       <div class="tags" id="tags"></div>
       <dl class="kv" id="kv"></dl>
+      <p class="quote" id="quote"></p>
       <p class="typed"><span id="typed"></span><span class="cursor"></span></p>
       <div class="activity" id="activity"></div>
     </main>
@@ -484,7 +491,9 @@ const CONFIG = {
   avatarNight: "avatar-night.jpg",      // la pfp va dins del fitxer (base64), no cal cap altre arxiu     // la teva pfp (mateixa carpeta que l'index.html)
   lang: "cat / es / en",      // línia sota "IT Student"
   terminal: { prompt: "root@iuer0:~#", cmd: "whoami", out: "iuer0" },   // la línia animada sota "IT Student"
-  info: [["studying", "CFGM · SMX"], ["focus", "networking · security"], ["system", "Arch Linux"]],   // files del bloc de la targeta
+  info: [["studying", "CFGM · SMX"], ["now", "learning programming"], ["terminal", "kitty"], ["desktop", "Arch · KDE Plasma"]],   // files fixes del bloc de la targeta (després hi van time i latest commit, en directe)
+  quote: "# there's no place like 127.0.0.1",
+  tz: "Europe/Madrid",
   tags: ["ensopit"],          // la resta (available / afk) s'afegeix sola segons Discord
   discordId: "620169027612049409",            // la teva ID de Discord (via Lanyard) per l'estat en directe
   // url = obre un enllaç · copy = copia el text al porta-retalls (per a IDs sense pàgina pública)
@@ -637,7 +646,20 @@ let spot = null;   // marques de temps de Spotify (Lanyard)
 $("wrap").classList.add("show"); terminal(CONFIG.terminal);
 
 $("cstatus").textContent = CONFIG.lang;
-$("kv").innerHTML = CONFIG.info.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("");
+$("kv").innerHTML = CONFIG.info.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")
+  + '<div><dt>time</dt><dd id="kvTime">…</dd></div><div id="kvCommitRow" hidden><dt>latest commit</dt><dd id="kvCommit"></dd></div>';
+$("quote").textContent = CONFIG.quote;
+{ const tick = () => { try { $("kvTime").textContent = new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: CONFIG.tz, timeZoneName: "short" }); } catch (e) {} };
+  tick(); setInterval(tick, 20000); }
+// últim commit públic (API de GitHub, sense clau); si falla, la fila s'amaga
+fetch("https://api.github.com/users/" + CONFIG.name + "/events/public?per_page=30").then(r => r.ok ? r.json() : Promise.reject()).then(ev => {
+  const e = ev.find(x => x.type === "PushEvent" && x.payload && x.payload.commits && x.payload.commits.length); if (!e) return;
+  const c = e.payload.commits[e.payload.commits.length - 1], mins = Math.max(1, Math.round((Date.now() - new Date(e.created_at)) / 60000));
+  const ago = mins < 60 ? mins + "m" : mins < 1440 ? Math.round(mins / 60) + "h" : Math.round(mins / 1440) + "d";
+  const msg = c.message.split("\n")[0], repo = e.repo.name;
+  $("kvCommit").innerHTML = `<a href="https://github.com/${esc(repo)}/commit/${esc(c.sha)}" target="_blank" rel="noopener" title="${esc(repo)}">${esc(msg)}</a><span>· ${ago}</span>`;
+  $("kvCommitRow").hidden = false;
+}).catch(() => {});
 
 // --- estat de Discord (Lanyard) ---
 async function lanyard(){
