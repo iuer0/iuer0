@@ -95,7 +95,7 @@
   .wrap.show{animation:rise .9s cubic-bezier(.2,.8,.2,1) forwards}
   @keyframes rise{to{opacity:1;transform:none}}
 
-  .card{width:min(410px,90vw);padding:0 22px 16px;position:relative;
+  .card{width:min(410px,90vw);padding:22px 22px 18px;position:relative;
     background:var(--card);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
     border:1px solid var(--ink)}
   .top{display:flex;gap:16px;align-items:flex-end}
@@ -131,16 +131,17 @@
   #yt{position:fixed;width:200px;height:200px;left:0;bottom:0;opacity:0;pointer-events:none;z-index:-1}
   .links a.copied{background:var(--ink);border-color:var(--ink);color:var(--oninv)}
 
-  .kv{margin:12px 0 0;font-family:var(--mono);font-size:.68rem}
-  .kv div{display:flex;justify-content:space-between;gap:14px;padding:7px 0;border-top:1px dashed var(--ink)}
-  .kv dt{color:var(--muted);flex:none} .kv dd{text-align:right;color:var(--ink);min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  #kvCommit{display:flex;justify-content:flex-end;gap:6px}
+  /* bloc d'informació tipus fastfetch: sense línies, clau en rosa i valor alineat */
+  .kv{margin:14px 0 0;font-family:var(--mono);font-size:.7rem;line-height:1.55;display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:16px;row-gap:3px}
+  .kv div{display:contents}
+  .kv dt{color:var(--blue);font-weight:600} .kv dd{color:var(--ink);min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #kvCommit{display:flex;gap:6px}
   #kvCommit a,#kvCommit span{min-width:0;overflow:hidden;text-overflow:ellipsis}
   #kvCommit span{flex:none;color:var(--muted)}
   .kv dd a{color:inherit;text-decoration:underline;text-decoration-color:var(--blue);text-underline-offset:3px}
   .kv dd a:hover{color:var(--blue)}
-  .quote{margin:12px 0 0;padding-top:10px;border-top:1px dashed var(--ink);font-family:var(--mono);font-size:.64rem;color:var(--muted)}
-  .typed{font-family:var(--mono);font-size:.8rem;margin-top:12px;min-height:2.9em;line-height:1.45}
+  .quote{margin:16px 0 0;font-family:var(--mono);font-size:.64rem;color:var(--muted)}
+  .typed{font-family:var(--mono);font-size:.8rem;margin-top:4px;min-height:2.9em;line-height:1.45}
   .typed .pr{color:var(--blue)}
   .typed .out{color:var(--ink)}
   .cursor{display:inline-block;width:.5em;height:1em;background:var(--blue);vertical-align:-2px;margin-left:2px;
@@ -491,7 +492,7 @@ const CONFIG = {
   avatarNight: "avatar-night.jpg",      // la pfp va dins del fitxer (base64), no cal cap altre arxiu     // la teva pfp (mateixa carpeta que l'index.html)
   lang: "cat / es / en",      // línia sota "IT Student"
   terminal: { prompt: "root@iuer0:~#", cmd: "whoami", out: "iuer0" },   // la línia animada sota "IT Student"
-  info: [["studying", "CFGM · SMX"], ["now", "learning programming"], ["terminal", "kitty"], ["desktop", "Arch · KDE Plasma"]],   // files fixes del bloc de la targeta (després hi van time i latest commit, en directe)
+  info: [["studying", "CFGM · SMX"], ["now", "learning programming"], ["terminal", "kitty"], ["desktop", "Arch · Hyprland"]],   // files fixes del bloc de la targeta (després hi van time i latest commit, en directe)
   quote: "# there's no place like 127.0.0.1",
   tz: "Europe/Madrid",
   tags: ["ensopit"],          // la resta (available / afk) s'afegeix sola segons Discord
@@ -647,7 +648,7 @@ $("wrap").classList.add("show"); terminal(CONFIG.terminal);
 
 $("cstatus").textContent = CONFIG.lang;
 $("kv").innerHTML = CONFIG.info.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")
-  + '<div><dt>time</dt><dd id="kvTime">…</dd></div><div id="kvCommitRow" hidden><dt>latest commit</dt><dd id="kvCommit"></dd></div>';
+  + '<div><dt>time</dt><dd id="kvTime">…</dd></div><div id="kvCommitRow" hidden><dt>commit</dt><dd id="kvCommit"></dd></div>';
 $("quote").textContent = CONFIG.quote;
 { const tick = () => { try { $("kvTime").textContent = new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: CONFIG.tz, timeZoneName: "short" }); } catch (e) {} };
   tick(); setInterval(tick, 20000); }
