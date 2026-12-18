@@ -95,7 +95,7 @@
   .wrap.show{animation:rise .9s cubic-bezier(.2,.8,.2,1) forwards}
   @keyframes rise{to{opacity:1;transform:none}}
 
-  .card{width:min(410px,90vw);padding:22px 22px 18px;position:relative;
+  .card{--px:22px;width:min(410px,90vw);padding:0 var(--px) 18px;position:relative;
     background:var(--card);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
     border:1px solid var(--ink)}
   .top{display:flex;gap:16px;align-items:flex-end}
@@ -116,6 +116,8 @@
 
   .rule{height:0;border-top:1px dashed var(--ink);margin:16px 0 12px;opacity:.6}
 
+  .chead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 calc(var(--px) * -1) 20px;padding:10px var(--px);border-bottom:1px dashed var(--ink);
+    font-family:var(--mono);font-size:.64rem;letter-spacing:.04em;color:var(--muted)}
   .tags{font-family:var(--mono);font-size:.68rem;color:var(--ink);line-height:1.5}
   .tags .sep{color:var(--blue);margin:0 6px}
   .tags .st{color:var(--ink);display:inline-flex;align-items:center;gap:6px}
@@ -132,7 +134,7 @@
   .links a.copied{background:var(--ink);border-color:var(--ink);color:var(--oninv)}
 
   /* bloc d'informació tipus fastfetch: sense línies, clau en rosa i valor alineat */
-  .kv{margin:14px 0 0;font-family:var(--mono);font-size:.7rem;line-height:1.55;display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:16px;row-gap:3px}
+  .kv{margin:20px 0 0;font-family:var(--mono);font-size:.7rem;line-height:1.55;display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:16px;row-gap:3px}
   .kv div{display:contents}
   .kv div[hidden]{display:none}
   .kv dt{color:var(--blue);font-weight:600} .kv dd{color:var(--ink);min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -239,7 +241,7 @@
     .typed{font-size:.74rem}
     .title{font-size:2.2rem}
     .avatar{width:84px;height:84px}
-    .card{padding:18px 16px 14px}
+    .card{--px:16px;padding:0 var(--px) 14px}
   }
   @media (max-width:640px){ .title{font-size:2.4rem} .avatar{width:92px;height:92px} }
 </style>
@@ -257,6 +259,7 @@
       <nav class="links hbtns" id="links"></nav>
     </section>
     <main class="card">
+      <div class="chead"><span id="chost"></span><div class="tags" id="tags"></div></div>
       <div class="top">
         <div class="avatar" id="avatar"></div>
         <div class="ident">
@@ -267,8 +270,6 @@
           </div>
         </div>
       </div>
-      <div class="rule"></div>
-      <div class="tags" id="tags"></div>
       <dl class="kv" id="kv"></dl>
       <p class="typed"><span id="typed"></span><span class="cursor"></span></p>
       <div class="activity" id="activity"></div>
@@ -493,7 +494,7 @@ const CONFIG = {
   terminal: { prompt: "root@iuer0:~#", cmd: "# there's no place like 127.0.0.1", out: "" },   // la línia animada sota "IT Student"
   info: [["studying", "CFGM · SMX"], ["now", "learning programming"], ["terminal", "kitty"], ["desktop", "Arch · Hyprland"]],   // files fixes del bloc de la targeta (després hi van time i latest commit, en directe)
   tz: "Europe/Madrid",
-  tags: ["ensopit"],          // la resta (available / afk) s'afegeix sola segons Discord
+  host: "iuer0@arch:~",       // text de la capçalera de la targeta (l'estat de Discord va a la dreta)
   discordId: "620169027612049409",            // la teva ID de Discord (via Lanyard) per l'estat en directe
   // url = obre un enllaç · copy = copia el text al porta-retalls (per a IDs sense pàgina pública)
   links: [
@@ -518,12 +519,11 @@ const img = new Image(); img.alt = CONFIG.name; img.src = CONFIG.avatar; $("avat
 { const n = new Image(); n.alt = ""; n.className = "night"; n.src = CONFIG.avatarNight || CONFIG.avatar; $("avatar").appendChild(n);
   const d = document.createElement("i"); d.className = "dusk"; $("avatar").appendChild(d); }
 function renderTags(status){
-  const base = CONFIG.tags.map(esc).join('<span class="sep">/</span>');
   const st = status === "online" ? '<span class="st on"><i class="live"></i>available</span>'
     : status === "dnd" ? '<span class="st on"><i class="dnd"></i>busy</span>'
     : status === "idle" ? `<span class="st">${ico("moon","moon idle")}afk</span>`
     : `<span class="st">${ico("moon","moon")}afk</span>`;
-  $("tags").innerHTML = base + '<span class="sep">/</span>' + st;
+  $("tags").innerHTML = st;
 }
 renderTags("offline");   // per defecte afk, fins que Discord digui que ets connectat
 
@@ -645,6 +645,7 @@ let spot = null;   // marques de temps de Spotify (Lanyard)
 $("wrap").classList.add("show"); terminal(CONFIG.terminal);
 
 $("cstatus").textContent = CONFIG.lang;
+$("chost").textContent = CONFIG.host;
 $("kv").innerHTML = CONFIG.info.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")
   + '<div><dt>time</dt><dd id="kvTime">…</dd></div><div id="kvCommitRow" hidden><dt>commit</dt><dd id="kvCommit"></dd></div>';
 { const tick = () => { try { $("kvTime").textContent = new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: CONFIG.tz, timeZoneName: "short" }); } catch (e) {} };
