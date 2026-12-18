@@ -733,12 +733,15 @@ const vn = (x, y) => { const xi = Math.floor(x), yi = Math.floor(y), fx = sm(x -
   return (hsh(xi, yi) * (1 - fx) + hsh(xi + 1, yi) * fx) * (1 - fy) + (hsh(xi, yi + 1) * (1 - fx) + hsh(xi + 1, yi + 1) * fx) * fy; };
 const fbm = (x, y, o = 4) => { let v = 0, a = .5, f = 1; for (let i = 0; i < o; i++){ v += a * vn(x * f, y * f); a *= .5; f *= 2.03; } return v; };
 let aInk2 = [242, 230, 232];
-let aStat = null, aKey = "", aStars = [], aTops = [], aDim = null;
+let aStat = null, aKey = "", aStars = [], aSky = null, aLights = [];
+// perfil de Montserrat (silueta traçada de punta a punta, 0 = dalt del quadre, 1 = baix)
+const MSR = [0.75,0.751,0.753,0.754,0.755,0.756,0.758,0.759,0.761,0.764,0.766,0.769,0.772,0.775,0.777,0.779,0.781,0.783,0.785,0.787,0.789,0.79,0.791,0.791,0.792,0.793,0.793,0.794,0.795,0.796,0.798,0.8,0.802,0.804,0.806,0.808,0.809,0.811,0.813,0.814,0.815,0.817,0.818,0.82,0.821,0.823,0.824,0.825,0.826,0.826,0.827,0.827,0.828,0.828,0.829,0.829,0.83,0.83,0.826,0.822,0.818,0.814,0.811,0.807,0.803,0.798,0.792,0.785,0.778,0.771,0.765,0.761,0.755,0.748,0.743,0.738,0.732,0.726,0.721,0.721,0.719,0.713,0.687,0.685,0.687,0.685,0.687,0.687,0.684,0.68,0.659,0.642,0.639,0.627,0.592,0.594,0.596,0.592,0.577,0.579,0.579,0.571,0.562,0.556,0.558,0.564,0.564,0.569,0.586,0.599,0.596,0.594,0.599,0.599,0.601,0.614,0.614,0.612,0.612,0.609,0.605,0.596,0.599,0.609,0.62,0.622,0.624,0.624,0.625,0.629,0.633,0.646,0.65,0.644,0.644,0.644,0.644,0.644,0.639,0.654,0.659,0.659,0.657,0.659,0.659,0.669,0.678,0.678,0.68,0.68,0.706,0.71,0.71,0.71,0.712,0.704,0.703,0.706,0.714,0.72,0.73,0.734,0.731,0.728,0.725,0.722,0.719,0.715,0.711,0.707,0.704,0.7,0.697,0.695,0.692,0.691,0.699,0.707,0.715,0.722,0.727,0.733,0.739,0.745,0.75,0.749,0.748,0.747,0.746,0.745,0.744,0.743,0.741,0.74,0.745,0.751,0.756,0.761,0.769,0.777,0.784,0.794,0.81,0.825,0.841,0.852,0.858,0.864,0.87,0.875,0.88,0.882,0.884,0.886,0.888,0.89,0.892,0.894,0.896,0.898,0.9,0.902,0.904,0.906,0.907,0.909,0.911,0.913,0.915,0.915,0.916,0.916,0.917,0.917,0.917,0.918,0.918,0.919,0.919,0.919,0.92,0.92,0.921,0.922,0.923,0.923,0.924,0.925,0.926,0.927,0.928,0.928,0.929,0.93,0.931,0.932,0.933,0.933,0.934,0.935];
+const prof = x => { x = Math.max(0, Math.min(1, x)) * (MSR.length - 1); const i = Math.floor(x), f = x - i; return MSR[i] * (1 - f) + MSR[Math.min(MSR.length - 1, i + 1)] * f; };
 const A_RAMP = " .'`,:;-~=+*xX#%@";
 // paisatge ASCII d'alt detall: la part fixa (muntanyes, pins, via làctia) es pinta una vegada en un canvas a part;
 // cada fotograma només s'animen estrelles, núvols, lluna, ocells, estrella fugaç i herba
 function asciiDraw(t){
-  const CW = MOBILE ? 7 : 6, CH = MOBILE ? 12 : 11, FS = MOBILE ? 11 : 10;
+  const CW = MOBILE ? 6 : 5, CH = MOBILE ? 10 : 9, FS = MOBILE ? 9.5 : 8.4;
   const cols = Math.ceil(W / CW), rows = Math.ceil(H / CH);
   if (t - aCol > .5){
     const cs = getComputedStyle(document.documentElement);
@@ -746,7 +749,7 @@ function asciiDraw(t){
   }
   const font = `${FS}px "JetBrains Mono",ui-monospace,monospace`;
   const left = x => W > 900 ? .4 + .6 * Math.max(0, Math.min(1, (x / cols - .2) / .35)) : .3;   // darrere del text, més suau (al mòbil el text ocupa tota la pantalla)
-  const cl = [aInk, aInk2];
+  const cl = [aInk, aInk2, [236, 160, 92]];
   const flush = (c2, B) => {
     for (const [k, arr] of B){
       const c = cl[k >> 6], a = ((k & 63) / 40);
@@ -767,61 +770,78 @@ function asciiDraw(t){
     aStat.width = cv.width; aStat.height = cv.height;
     const c2 = aStat.getContext("2d"); c2.setTransform(dpr, 0, 0, dpr, 0, 0); c2.font = font; c2.textBaseline = "top";
     const S = mk(), put = S.put;
-    // via làctia: una banda diagonal de pols d'estrelles
-    for (let y = 0; y < rows * .62; y++) for (let x = 0; x < cols; x++){
-      const u = (x / cols) * 1.6 - (y / rows) * .9, d = Math.abs(u - .55);
-      if (d > .17) continue;
-      const n = fbm(x * .06, y * .09 + 3, 4), dens = (1 - d / .17) * n;
-      if (dens > .22 && hsh(x, y + 9) < dens * 1.1) put(dens > .5 ? ":" : ".", x, y, 1, Math.min(.5, dens * .55) * left(x));
+    const row = p => rows * (.26 + p * .74);
+    aSky = new Float32Array(cols);
+    for (let x = 0; x < cols; x++) aSky[x] = row(prof(x / cols)) + (fbm(x * .7, .5, 3) - .5) * 1.8;
+    // agulles arrodonides de conglomerat (cúpules de parets verticals) sobre la silueta del massís
+    const doms = [];
+    for (let k = 0; k < 46; k++){ const f0 = .29 + .5 * hsh(k, 1); doms.push([cols * f0, cols * (.004 + .009 * hsh(k, 2)), rows * (.012 + .05 * hsh(k, 3)) * (f0 < .63 ? 1 : .7) * (f0 > .78 ? .3 : 1)]); }
+    for (let x = 0; x < cols; x++){ let bmp = 0; for (const [cx, w, h] of doms){ const u = (x - cx) / w; if (Math.abs(u) < 1) bmp = Math.max(bmp, Math.pow(1 - u * u, .35) * h); } aSky[x] -= bmp; }
+    const smo = (a, b, v) => sm(Math.max(0, Math.min(1, (v - a) / (b - a))));
+    // via làctia: banda diagonal de pols d'estrelles amb vetes fosques de pols còsmica
+    for (let y = 0; y < rows * .8; y++) for (let x = 0; x < cols; x++){
+      if (y >= aSky[x] - 1) continue;
+      const fx = x / cols, d = Math.abs(y / rows - (.03 + fx * .62));
+      if (d > .16) continue;
+      const core = 1 - d / .16, n = fbm(x * .04, y * .06 + 3, 5), lane = fbm(x * .07 + 9, y * .1, 3);
+      const dens = core * core * n * 1.7 * (lane < .38 ? .25 : 1);
+      if (hsh(x, y + 9) < dens * .95) put(dens > .8 ? ";" : dens > .55 ? ":" : dens > .3 ? "," : ".", x, y, 1, Math.min(.6, dens * .55) * left(x));
     }
     // estrelles (posicions fixes, titil·len a part)
     aStars = [];
-    for (let y = 0; y < rows * .7; y++) for (let x = 0; x < cols; x++){ const h = hsh(x * 3 + 1, y * 5 + 2); if (h > .9935) aStars.push([x, y, h]); }
-    // muntanyes: 4 capes amb soroll fractal, llum de la lluna per la dreta, neu als cims, i pins a les dues més properes
-    const LAY = [
-      { b: .6, amp: 9, sc: .03, sd: 1, dens: .62, al: .62 },
-      { b: .68, amp: 8, sc: .045, sd: 7, dens: .7, al: .74 },
-      { b: .77, amp: 6, sc: .06, sd: 13, dens: .78, al: .86 },
-      { b: .88, amp: 4, sc: .08, sd: 21, dens: .88, al: 1 }
-    ];
-    aTops = LAY.map(L => { const a = new Float32Array(cols + 2); for (let x = 0; x < cols + 2; x++) a[x] = rows * L.b + (fbm(x * L.sc + L.sd, L.sd, 5) - .5) * 2 * L.amp * 1.6; return a; });
-    for (let li = 0; li < LAY.length; li++){
-      const L = LAY[li], top = aTops[li];
-      for (let x = 0; x < cols; x++){
-        const sl = (top[x + 1] - top[Math.max(0, x - 1)]) / 2, lit = Math.max(0, Math.min(1, .5 + sl * .6));
-        const y0 = Math.floor(top[x]), yEnd = li < 3 ? Math.min(rows, Math.ceil(aTops[li + 1][x]) + 2) : rows;
-        const peak = top[x] < top[Math.max(0, x - 1)] && top[x] <= top[x + 1];
-        for (let y = y0; y < yEnd; y++){
-          const dep = y - y0, fine = fbm(x * .35, y * .5 + L.sd, 3);
-          if (dep === 0){
-            put(peak ? "^" : sl < -.6 ? "/" : sl > .6 ? "\\" : sl < -.2 ? "." : sl > .2 ? "," : "_", x, y, 1, (.45 + .55 * lit) * L.al * left(x) * 1.15);
-            continue;
-          }
-          const snow = li < 2 && top[x] < rows * (.5 + li * .08) && dep < 3 + fine * 3;
-          let d = L.dens * (.35 + .65 * lit) * Math.max(.25, 1 - dep * .05) + (fine - .5) * .5;
-          if (snow){ put(dep < 2 ? "*" : "+", x, y, 1, (.35 + .4 * lit) * L.al * left(x)); continue; }
-          const i = Math.max(0, Math.min(A_RAMP.length - 1, Math.floor(d * A_RAMP.length)));
-          if (i > 0) put(A_RAMP[i], x, y, 0, L.al * (.5 + .5 * Math.min(1, d + .3)) * left(x));
+    for (let y = 0; y < rows * .8; y++) for (let x = 0; x < cols; x++){ const h = hsh(x * 3 + 1, y * 5 + 2); if (h > .987 - (Math.abs(y / rows - (.03 + x / cols * .62)) < .14 ? .004 : 0)) aStars.push([x, y, h]); }
+    // resplendor de la ciutat (llum de contaminació sota els núvols, a la dreta) i xarxa d'ones a l'horitzó de l'esquerra
+    for (let y = Math.floor(rows * .5); y < rows; y++) for (let x = 0; x < cols; x++){
+      if (y >= aSky[x]) continue;
+      const fx = x / cols, yy = y / rows;
+      const g = Math.pow(Math.max(0, (fx - .55) / .45), 1.1) * Math.exp(-Math.pow((yy - .86) / .12, 2)) * (.55 + .9 * fbm(x * .03, y * .07 + 9, 4));
+      const g2 = Math.exp(-Math.pow((fx - .1) / .16, 2)) * Math.exp(-Math.pow((yy - .79) / .04, 2)) * .5;
+      const v = g + g2;
+      if (hsh(x, y + 4) < v * 1.8) put(v > .5 ? ";" : v > .25 ? ":" : ".", x, y, 2, Math.min(.7, v * .95) * (g2 > g ? .6 : 1));
+    }
+    // massís de Montserrat: agulles de conglomerat (cares il·luminades, esquerdes verticals, vora lluminosa), vessant boscós i afloraments
+    for (let x = 0; x < cols; x++){
+      const fx = x / cols, top = Math.floor(aSky[x]);
+      const mw = fx < .27 ? 0 : fx < .62 ? 1 : Math.max(0, .8 * (1 - (fx - .62) / .2));
+      const rockD = rows * .15 * mw * (.55 + .9 * fbm(x * .07, 2, 3));
+      const sl = (aSky[Math.min(cols - 1, x + 1)] - aSky[Math.max(0, x - 1)]) / 2;
+      const fiss = vn(x * .55, 3.3);
+      for (let y = Math.max(0, top); y < rows; y++){
+        const dep = y - top;
+        if (dep === 0){   // vora superior: lluminosa a les cares de cara a la lluna (dreta)
+          put(sl > 1.1 ? "/" : sl < -1.1 ? "\\" : sl > .4 ? "," : sl < -.4 ? "'" : "_", x, y, 1, (.4 + .5 * (sl < 0 ? 1 : .5)) * left(x));
+          continue;
         }
-        // pins
-        if (li >= 2 && hsh(x, li + 31) < (li === 3 ? .16 : .07)){
-          const hh = 2 + Math.floor(hsh(x, 77) * (li === 3 ? 4 : 2));
-          for (let k = 0; k < hh; k++){
-            const w = Math.floor(k * .45), yy = y0 - hh + k;
-            if (yy < 0) continue;
-            for (let q = -w; q <= w; q++){
-              const ch = q === -w ? "/" : q === w ? "\\" : (k % 2 ? "#" : "%");
-              put(k === 0 ? "A" : ch, x + q, yy, 0, L.al * (.7 + .3 * (q > 0 ? 1 : 0)) * left(x + q));
-            }
-          }
+        if (dep < rockD){
+          const gx = fbm((x + 1) * .1, y * .15 + 2, 4) - fbm((x - 1) * .1, y * .15 + 2, 4);
+          let sh = .5 + gx * 3.4 + (hsh(x, y) - .5) * .22 - (fiss < .3 ? .26 : 0) - dep / rockD * .12;
+          const strata = Math.sin(y * 1.3 + fbm(x * .1, y * .3, 2) * 7) > .86;
+          if (sh > .62) put(".:;=+*"[Math.min(5, Math.floor((sh - .62) * 16))], x, y, 1, Math.min(.95, .4 + (sh - .5) * 1.1) * left(x));
+          else if (fiss < .3) put("|!l1"[(x + y) % 4], x, y, 0, .7 * left(x));
+          else if (strata) put("-", x, y, 0, .55 * left(x));
+          else put("%#xX&"[(x + y * 3) % 5], x, y, 1, (.14 + .14 * (1 - sh)) * left(x));
+          continue;
+        }
+        // vessant: bosc dens + afloraments de roca clara (baix a la dreta del massís)
+        const cn = fbm(x * .2, y * .34, 3);
+        const outcrop = fx > .42 && fx < .8 && y > rows * .84 && y < rows * .96 && fbm(x * .06 + 4, y * .1 + 4, 4) > .6;
+        if (outcrop){ const o = fbm(x * .3, y * .4, 2); put(".:;+="[Math.min(4, Math.floor(o * 5))], x, y, 1, (.3 + .4 * o) * left(x)); continue; }
+        const dk = Math.min(1, dep / (rows * .25));
+        put(cn > .62 ? "@" : cn > .53 ? "&" : cn > .45 ? "%" : cn > .38 ? "8" : "o", x, y, 0, (.3 + .3 * cn + dk * .14) * left(x));
+        if (hsh(x, y + 71) < .035) put("'", x, y, 1, .3 * left(x));
+      }
+      // pins als marges (primer pla)
+      if ((fx < .14 || fx > .86) && hsh(x, 501) < .1){
+        const hh = 4 + Math.floor(hsh(x, 77) * 7), y0 = top;
+        for (let k = 0; k < hh; k++){
+          const w = Math.floor(k * .5), yy = y0 - hh + k; if (yy < 0) continue;
+          for (let q = -w; q <= w; q++) put(k === 0 ? "A" : q === -w ? "/" : q === w ? "\\" : (k % 2 ? "#" : "%"), x + q, yy, 0, .85 * left(x + q));
         }
       }
     }
-    // boira entre capes
-    for (let li = 0; li < 3; li++) for (let x = 0; x < cols; x++){
-      const y = Math.floor(aTops[li + 1][x]) - 1; if (y < 0) continue;
-      if (hsh(x, li + 55) < .6) put(".", x, y, 1, .14 * left(x));
-    }
+    // llums de la ciutat a la plana (dreta)
+    aLights = [];
+    for (let y = Math.floor(rows * .88); y < rows * .97; y++) for (let x = Math.floor(cols * .78); x < cols; x++) if (y > aSky[x] + 1 && hsh(x * 7, y * 3) < .07) aLights.push([x, y, hsh(x, y)]);
     c2.clearRect(0, 0, W, H); flush(c2, S.B);
   }
   ctx.clearRect(0, 0, W, H);
@@ -832,12 +852,12 @@ function asciiDraw(t){
   const D = mk(), put = D.put;
   const px = (tmx + .5) * cols;
   for (const [x, y, h] of aStars){
-    if (y >= aTops[0][Math.min(cols, x)] - 1) continue;
+    if (y >= aSky[Math.min(cols - 1, x)] - 1) continue;
     const tw = .5 + .5 * Math.sin(t * (.8 + h * 3) + h * 99), big = h > .9975;
     put(big ? "*" : h > .996 ? "+" : ".", x, y, 1, left(x) * (.28 + .62 * tw) * (big ? 1.1 : 1) * (1 + Math.max(0, 1 - Math.abs(x - px) / 25) * .5));
   }
   // lluna
-  const mxs = cols * .8 - tmx * 4, mys = rows * .2, R = Math.min(cols * .07, rows * .17), asp = CH / CW;
+  const mxs = cols * .83 - tmx * 4, mys = rows * .19, R = Math.min(cols * .075, rows * .19), asp = CH / CW;
   {
     const RM = " .,:;-=+*%#@", breathe = .85 + .15 * Math.sin(t * .5), LX = -.5, LY = -.45, LZ = .74;
     const CR = [[-.35,-.25,.2],[.3,.15,.26],[.05,.55,.14],[-.55,.3,.12],[.5,-.45,.13],[-.1,-.05,.09],[.62,.5,.1],[-.25,.7,.08],[.15,-.6,.07],[-.7,-.05,.07],[.7,.1,.06],[.35,.72,.07],[-.05,.3,.05],[.45,.4,.05]];
@@ -865,40 +885,38 @@ function asciiDraw(t){
   }
   // núvols: cúmuls de molts bombolles amb textura i base plana
   const CLOUDS = [
-    { y: .13, sp: .5, w: 70, h: 8, sd: 2.1, al: .5 },
-    { y: .25, sp: .3, w: 90, h: 10, sd: 7.7, al: .42 },
-    { y: .36, sp: .17, w: 56, h: 7, sd: 4.4, al: .28 },
-    { y: .08, sp: .2, w: 46, h: 5, sd: 9.3, al: .26 }
+    { y: .12, sp: .5, w: .3, h: .045, sd: 2.1, al: .5 },
+    { y: .24, sp: .3, w: .4, h: .06, sd: 7.7, al: .42 },
+    { y: .34, sp: .17, w: .25, h: .04, sd: 4.4, al: .28 },
+    { y: .08, sp: .2, w: .2, h: .03, sd: 9.3, al: .26 },
+    { y: .64, sp: .05, w: .48, h: .09, sd: 5.5, al: .3 }
   ];
   const RC = " .:-=+*#%";
   for (const C of CLOUDS){
-    const span = cols + C.w * 1.6, off = ((C.x0 !== undefined ? C.x0 : (C.x0 = (C.sd * 31) % span)) + t * C.sp * 3.2) % span - C.w * .8;
-    const base = rows * C.y, bl = [], nb = 10;
+    const cw = Math.floor(cols * C.w), ch = rows * C.h;
+    const span = cols + cw * 1.6, off = ((C.x0 !== undefined ? C.x0 : (C.x0 = (C.sd * 31) % span)) + t * C.sp * 4) % span - cw * .8;
+    const base = rows * C.y, bl = [], nb = 12;
     for (let k = 0; k < nb; k++){
       const f = k / (nb - 1), hs = hsh(k, Math.floor(C.sd * 10));
-      bl.push({ cx: C.w * (.06 + .88 * f), cy: base - C.h * (Math.sin(f * Math.PI) * .45 + hs * .3), rx: C.w * (.1 + hs * .09), ry: C.h * (.4 + hs * .3) });
+      bl.push({ cx: cw * (.06 + .88 * f), cy: base - ch * (Math.sin(f * Math.PI) * .45 + hs * .3), rx: cw * (.09 + hs * .08), ry: ch * (.4 + hs * .3) });
     }
-    for (let y = Math.floor(base - C.h * 1.6); y <= Math.ceil(base); y++){
+    for (let y = Math.floor(base - ch * 1.6); y <= Math.ceil(base); y++){
       if (y < 0 || y >= rows) continue;
-      for (let xx = 0; xx <= C.w; xx++){
-        const x = Math.floor(off + xx); if (x < 0 || x >= cols) continue;
+      for (let xx = 0; xx <= cw; xx++){
+        const x = Math.floor(off + xx); if (x < 0 || x >= cols || y >= aSky[x]) continue;
         let dn = 0;
         for (const b of bl){ const dx = (xx - b.cx) / b.rx, dy = (y - b.cy) / b.ry, q = dx * dx + dy * dy; if (q < 1) dn += (1 - q) * (1 - q); }
         dn += (fbm(xx * .25 + C.sd, y * .35 + t * .03, 3) - .5) * .35 * (dn > 0 ? 1 : 0);
         if (y > base - 1) dn *= .5;
         if (dn < .1) continue;
-        const top = Math.max(0, Math.min(1, 1 - (y - (base - C.h * 1.4)) / (C.h * 1.4)));
+        const top = Math.max(0, Math.min(1, 1 - (y - (base - ch * 1.4)) / (ch * 1.4)));
         const lum = Math.min(1, dn * .65 + top * .5);
-        put(RC[Math.max(1, Math.min(RC.length - 1, Math.round(lum * (RC.length - 1))))], x, y, 1, C.al * (.35 + .65 * lum) * left(x));
+        const warm = x / cols > .6 && C.y > .5;   // el banc baix de núvols de la dreta s'il·lumina per sota amb la ciutat
+        put(RC[Math.max(1, Math.min(RC.length - 1, Math.round(lum * (RC.length - 1))))], x, y, warm ? 2 : 1, C.al * (.35 + .65 * lum) * left(x));
       }
     }
   }
-  // ocells (3) i una estrella fugaç de tant en tant
-  for (let k = 0; k < 3; k++){
-    const bx = ((t * (1.6 + k * .5) + k * 47) % (cols + 20)) - 10, by = rows * (.3 + k * .045) + Math.sin(t * .5 + k * 2) * 3;
-    const f = Math.sin(t * (5 + k) + k) > 0;
-    put(f ? "v" : "^", bx, by, 1, .6 * left(bx)); put(f ? "~" : "-", bx - 1, by - (f ? 0 : 0), 1, .35 * left(bx)); put(f ? "~" : "-", bx + 1, by, 1, .35 * left(bx));
-  }
+  for (const [x, y, h] of aLights){ const tw = .5 + .5 * Math.sin(t * (1 + h * 4) + h * 50); put(h > .5 ? ":" : ".", x, y, 2, .25 + .55 * tw); }
   { const ph = (t % 14) / 14;
     if (ph < .08){ const k = ph / .08, sx = cols * .55 + k * cols * .3, sy = rows * .04 + k * rows * .2;
       for (let q = 0; q < 12; q++) put(q === 0 ? "*" : q < 4 ? "=" : q < 8 ? "-" : ".", sx - q * 1.5, sy - q * .6, 1, (1 - q / 12) * (1 - k * .6) * .9); } }
