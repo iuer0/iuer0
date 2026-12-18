@@ -1320,11 +1320,12 @@ PROJECTS.forEach(p => {
   if (!s) SECTIONS.push(s = { key, title: p.group || p.title, part: p.part || "projects", items: [] });
   s.items.push(p);
 });
+SECTIONS.forEach((s, i) => { s.n = SECTIONS.slice(0, i).filter(x => x.part === s.part).length + 1; });   // cada apartat numera des d'1
 const partHead = (s, i, fn) => (i === 0 || SECTIONS[i - 1].part !== s.part) ? fn(SECTIONS.filter(x => x.part === s.part).length) : "";
-R.getElementById("idx").innerHTML = SECTIONS.map((s, i) => partHead(s, i, () => `<span class="idx-g">${esc(s.part)}</span>`) + `<a href="#sec-${s.key}" data-key="${s.key}">${pad(i + 1)} ${esc(s.title)}</a>`).join("");
+R.getElementById("idx").innerHTML = SECTIONS.map((s, i) => partHead(s, i, () => `<span class="idx-g">${esc(s.part)}</span>`) + `<a href="#sec-${s.key}" data-key="${s.key}">${pad(s.n)} ${esc(s.title)}</a>`).join("");
 R.getElementById("sections").innerHTML = SECTIONS.map((s, i) => partHead(s, i, n => `<div class="group-h"><span>${esc(s.part)}</span><i></i><b>${pad(n)}</b></div>`) + `
   <section class="proj" id="sec-${s.key}" data-key="${s.key}">
-    <div class="proj-h"><b>${pad(i + 1)}</b>// ${esc(s.title)}</div>
+    <div class="proj-h"><b>${pad(s.n)}</b>// ${esc(s.title)}</div>
     ${s.items.length > 1 ? `<div class="tabs" role="tablist">${s.items.map(p => `<button class="tab" role="tab" type="button" data-id="${p.id}">${esc(p.title)}</button>`).join("")}</div>` : ""}
     ${s.items.map(p => `<div class="item" data-id="${p.id}"><div class="deck">${card(p)}</div>${p.deep ? deepHtml(p.deep) : ""}</div>`).join("")}
   </section>`).join("");
