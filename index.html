@@ -245,6 +245,7 @@
   .gh-log a:hover{text-decoration:underline;text-decoration-color:var(--blue);text-underline-offset:3px}
   .gh-log b{color:var(--blue);font-weight:600;margin-right:8px}
   .gh-log span{flex:none;color:var(--muted)}
+  .gh-log .off{flex:1}
   /* finestres baixes: la franja quedaria tallada per sota de la portada */
   @media (min-width:901px) and (max-height:700px){.gh{display:none!important}}
   @media (max-width:900px){
@@ -297,11 +298,11 @@
       <p class="typed"><span id="typed"></span><span class="cursor"></span></p>
       <div class="activity" id="activity"></div>
     </main>
-    <section class="gh" id="gh" hidden>
+    <section class="gh" id="gh">
       <div class="chead"><span>// github</span><div class="tags" id="ghTotal"></div></div>
       <div class="gh-b">
-        <div class="gh-c" id="ghC" hidden><div class="gh-cal" id="ghCal"></div><div class="gh-leg"><span>less</span><i class="l0"></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i><span>more</span></div></div>
-        <ol class="gh-log" id="ghLog" hidden></ol>
+        <div class="gh-c" id="ghC"><div class="gh-cal" id="ghCal"></div><div class="gh-leg"><span>less</span><i class="l0"></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i><span>more</span></div></div>
+        <ol class="gh-log" id="ghLog"></ol>
       </div>
     </section>
   </div>
@@ -689,22 +690,23 @@ fetch("https://api.github.com/users/" + CONFIG.name + "/events/public?per_page=3
 // franja de GitHub: contribucions de l'últim any (API pública de tercers) i últims commits (API de GitHub); cada part s'amaga si falla
 {
   const gh = $("gh"), ago = t => { const m = Math.max(1, Math.round((Date.now() - new Date(t)) / 60000)); return m < 60 ? m + "m" : m < 1440 ? Math.round(m / 60) + "h" : m < 43200 ? Math.round(m / 1440) + "d" : Math.round(m / 43200) + "mo"; };
-  const show = () => { gh.hidden = false; };
+  // esquelet mentre carrega (o si no es pot carregar): la franja sempre hi és
+  $("ghCal").innerHTML = "<i></i>".repeat(7 * (innerWidth < 700 ? 26 : 53));
+  $("ghTotal").textContent = "loading…";
+  $("ghLog").innerHTML = '<li><span class="off">loading…</span></li>';
   fetch("https://github-contributions-api.jogruber.de/v4/" + CONFIG.name + "?y=last").then(r => r.ok ? r.json() : Promise.reject()).then(j => {
-    let days = (j.contributions || []).filter(d => d && d.date); if (!days.length) return;
+    let days = (j.contributions || []).filter(d => d && d.date); if (!days.length) throw 0;
     const total = days.reduce((a, d) => a + (d.count || 0), 0);
     if (innerWidth < 700) days = days.slice(-26 * 7);   // mòbil: mig any, perquè les caselles no quedin minúscules
     const dow = new Date(days[0].date + "T00:00:00Z").getUTCDay();
     $("ghCal").innerHTML = '<i class="e"></i>'.repeat(dow) + days.map(d => `<i class="l${Math.min(4, d.level | 0)}" title="${d.count} contributions · ${esc(d.date)}"></i>`).join("");
     $("ghTotal").textContent = total.toLocaleString("en-GB") + " contributions · last year";
-    $("ghC").hidden = false; show();
-  }).catch(() => {});
+  }).catch(() => { $("ghTotal").textContent = "contributions unavailable"; });
   fetch("https://api.github.com/search/commits?q=author:" + encodeURIComponent(CONFIG.name) + "&sort=author-date&order=desc&per_page=5").then(r => r.ok ? r.json() : Promise.reject()).then(j => {
-    const it = (j.items || []).slice(0, 5); if (!it.length) return;
+    const it = (j.items || []).slice(0, 5); if (!it.length) throw 0;
     $("ghLog").innerHTML = it.map(c => { const repo = c.repository ? c.repository.name : "", msg = (c.commit.message || "").split("\n")[0];
       return `<li><a href="${esc(c.html_url)}" target="_blank" rel="noopener" title="${esc(c.repository ? c.repository.full_name : "")}"><b>${esc(repo)}</b>${esc(msg)}</a><span>${ago(c.commit.author.date)}</span></li>`; }).join("");
-    $("ghLog").hidden = false; show();
-  }).catch(() => {});
+  }).catch(() => { $("ghLog").innerHTML = '<li><span class="off">commits unavailable right now</span></li>'; });
 }
 
 // --- estat de Discord (Lanyard) ---
