@@ -192,6 +192,12 @@
   #lab{position:relative;z-index:10;background:#0b0507;min-width:0}
   #floraBox{position:sticky;top:0;height:100vh;height:100dvh;margin-bottom:-100vh;margin-bottom:-100dvh;z-index:0;pointer-events:none}
   #labshadow{position:relative;z-index:1;display:block}
+  /* baixada de càmera: en passar de la muntanya al camp de flors l'escena puja i s'acosta, el text s'esvaeix i el lab entra entre boira */
+  #lab::before{content:"";position:absolute;left:0;right:0;top:-26vh;height:26vh;pointer-events:none;background:linear-gradient(to bottom,transparent,rgba(11,5,7,.55) 55%,#0b0507)}
+  @media (prefers-reduced-motion:no-preference){
+    #fx{transform-origin:50% 0;will-change:transform;transform:translate3d(0,calc(var(--p,0) * -36vh),0) scale(calc(1 + var(--p,0) * .24))}
+    .intro,.card{will-change:translate,opacity;translate:0 calc(var(--p,0) * -14vh);opacity:calc(1 - var(--p,0) * 1.5)}
+  }
   @media (max-width:700px){.flora-bg{opacity:.55!important}}
   #scrollhint{position:fixed;left:50%;bottom:clamp(22px,5vh,46px);transform:translateX(-50%);z-index:8;display:flex;align-items:center;gap:8px;
     font-family:var(--mono);font-size:.64rem;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--ink);cursor:pointer;
@@ -966,9 +972,22 @@ function asciiDraw(t){
     const v = top < innerHeight;
     if (v !== visible || !sync.done){ visible = v; sync.done = true; if (window.floraBg) v ? floraBg.resume() : floraBg.pause(); }
     document.body.classList.toggle("scrolled", scrollY > 40);
+    document.documentElement.style.setProperty("--p", Math.min(1, Math.max(0, scrollY / Math.max(1, labSec.offsetTop))).toFixed(4));
   };
   addEventListener("scroll", sync, { passive: true }); addEventListener("resize", sync); addEventListener("load", sync); sync();
-  const goTo = y => { snapping = true; scrollTo({ top: y, behavior: REDUCED ? "auto" : "smooth" }); setTimeout(() => { snapping = false; }, 850); };
+  // desplaçament propi (no el "smooth" del navegador): 1,2 s amb entrada i sortida suaus, perquè la baixada de càmera es noti
+  let glideId = 0;
+  const goTo = y => {
+    if (REDUCED){ scrollTo({ top: y, behavior: "instant" }); return; }
+    const y0 = scrollY, dist = y - y0, id = ++glideId; if (Math.abs(dist) < 2) return;
+    const dur = Math.min(1300, 750 + Math.abs(dist) * .4), t0 = performance.now(); snapping = true;
+    (function step(now){
+      if (id !== glideId) return;
+      const k = Math.min(1, (now - t0) / dur), e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+      scrollTo({ top: y0 + dist * e, behavior: "instant" });
+      if (k < 1) requestAnimationFrame(step); else snapping = false;
+    })(t0);
+  };
   const jumpTo = y => scrollTo({ top: y, behavior: "instant" });
   $("scrollhint").addEventListener("click", () => goTo(labSec.offsetTop));
   // entre la principal i el lab no es pot quedar a mitges: sempre salta de l'una a l'altre
@@ -1035,7 +1054,7 @@ const PROJECTS = [
     id: "vectorheart", group: "themes", title: "Vectorheart", badge: "theme · open source · free", kind: "spicetify theme", year: "2026", ver: "v1.0",
     tags: ["css", "javascript", "canvas", "spicetify"],
     wip: "The theme is still being worked on. It features animated backgrounds, so it might lag on some PCs: I haven't run the performance tests yet.",
-    desc: "A custom theme for the Spotify desktop client, built with Spicetify. It restyles the interface with a similar aesthetic as my personal page, in a night and a day scheme.",
+    desc: "A custom theme for the Spotify desktop client, built with Spicetify, with a Y2K / HUD sci-fi look: chrome glass ribbons drifting over a warped blue wireframe mesh, thin technical frames and monospace labels. It comes in a deep-blue night scheme and a paper-white day scheme.",
     points: [
       "Spicetify loads it into Spotify: colours live in a scheme file, the layout in a stylesheet, and a small script adds the background.",
       "Nothing in Spotify is modified, so it can be removed or updated at any time.",
