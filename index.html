@@ -36,7 +36,7 @@
   *{margin:0;padding:0;box-sizing:border-box}
   html{height:100%;-webkit-text-size-adjust:100%}
   body{min-height:100vh;min-height:100dvh;
-    background:var(--paper) radial-gradient(var(--dots) 1px,transparent 1.3px) 0 0/22px 22px;
+    background:var(--paper);
     color:var(--ink);font-family:var(--sans);
     overflow-x:hidden;display:grid;
   }
@@ -91,7 +91,7 @@
   .cross::after{top:6px;left:0;height:1px;width:14px}
 
   /* ---------- targeta ---------- */
-  .wrap{position:relative;z-index:3;opacity:0;transform:translateY(16px);margin:auto;padding:0 0}
+  .wrap{position:relative;z-index:3;opacity:0;transform:translateY(16px)}
   .wrap.show{animation:rise .9s cubic-bezier(.2,.8,.2,1) forwards}
   @keyframes rise{to{opacity:1;transform:none}}
 
@@ -163,9 +163,6 @@
 
   .ident{position:relative;flex:1;min-width:0}
   /* botons de xarxes: nomes la icona, en fila, a la cantonada inferior dreta del bloc del titol */
-  .links{position:absolute;right:0;bottom:-2px;display:flex;gap:6px;margin:0}
-  .top .links a{width:32px;height:32px;min-height:0;padding:0;justify-content:center}
-  .top .links a span{display:none}
   .links a{display:flex;align-items:center;gap:7px;padding:8px 9px;border:1px solid var(--ink);background:var(--solid);
     font-family:var(--mono);font-size:.66rem;color:var(--ink);text-decoration:none;
     transition:background .15s,color .15s,border-color .15s,transform .15s}
@@ -287,12 +284,11 @@
   #floraBox{position:sticky;top:0;height:100vh;height:100dvh;margin-bottom:-100vh;margin-bottom:-100dvh;z-index:0;pointer-events:none}
   #labshadow{position:relative;z-index:1;display:block}
   @media (max-width:700px){.flora-bg{opacity:.55!important}}
-  #scrollhint{position:fixed;left:50%;top:calc(50% + 190px);transform:translateX(-50%);z-index:8;display:flex;align-items:center;gap:8px;
+  #scrollhint{position:fixed;left:50%;bottom:clamp(22px,5vh,46px);transform:translateX(-50%);z-index:8;display:flex;align-items:center;gap:8px;
     font-family:var(--mono);font-size:.64rem;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--ink);cursor:pointer;
     background:var(--solid);border:1px solid var(--ink);box-shadow:3px 3px 0 var(--ink);
     opacity:0;pointer-events:none;transition:opacity .6s;padding:8px 12px}
   body.entered:not(.scrolled) #scrollhint{opacity:1;pointer-events:auto;transition-delay:1.2s}
-  @media (max-width:700px),(max-height:640px){#scrollhint{top:auto;bottom:40px}}
   #scrollhint svg{flex:none;fill:none;stroke-linecap:square;stroke-linejoin:miter}
   #scrollhint .fl{width:24px;height:24px;stroke:var(--ink);stroke-width:1.8}
   #scrollhint .fl .bub{fill:var(--blue);stroke:none}
@@ -300,45 +296,36 @@
   @keyframes hintdown{0%,100%{transform:translateY(-3px);opacity:.35}50%{transform:translateY(3px);opacity:1}}
   @media (prefers-reduced-motion:reduce){#scrollhint .ar{animation:none}}
 
-  /* ---------- capa maximalista ---------- */
-  .sky.tall{width:min(150px,14vw);height:min(420px,52vh);transform:translate(-330%,-88%);
-    background:radial-gradient(rgba(28,19,21,.55) .9px,transparent 1.4px) 0 0/37px 41px,radial-gradient(rgba(28,19,21,.35) .7px,transparent 1.2px) 13px 19px/53px 47px,linear-gradient(180deg,#faedee,#d1707d 55%,#b54251)}
-  .sky.strip{width:min(520px,46vw);height:26px;transform:translate(-20%,560%);
-    background:radial-gradient(rgba(28,19,21,.55) .9px,transparent 1.4px) 0 0/37px 41px,radial-gradient(rgba(28,19,21,.35) .7px,transparent 1.2px) 13px 19px/53px 47px,linear-gradient(90deg,#b54251,#e599a3 60%,transparent)}
-  .frame{position:fixed;z-index:1;border:1px solid var(--frame);pointer-events:none}
-  .frame.f1{width:min(820px,94vw);height:min(540px,70vh);left:50%;top:50%;transform:translate(-47%,-51%)}
-  .frame.f2{width:min(260px,32vw);height:min(170px,22vh);left:50%;top:50%;transform:translate(138%,84%);border-style:dashed}
-  .frame.f3{width:120px;height:120px;left:6%;top:58%;border-color:rgba(206,87,103,.7)}
-  .ghost{position:fixed;z-index:0;left:-2vw;bottom:-6vw;font-family:var(--sans);font-weight:900;
-    font-size:24vw;letter-spacing:.01em;line-height:.8;color:var(--ghostfill);
-    -webkit-text-stroke:1.5px var(--ghost);pointer-events:none;user-select:none}
-  .ruler{position:fixed;z-index:2;left:0;right:0;top:0;height:9px;pointer-events:none;opacity:.6;
-    background:repeating-linear-gradient(90deg,var(--ink) 0 1px,transparent 1px 10px),
-               repeating-linear-gradient(90deg,var(--ink) 0 1px,transparent 1px 50px);
-    background-size:100% 4px,100% 9px;background-repeat:no-repeat}
-  .ruler.bottom{top:auto;bottom:0;transform:scaleY(-1)}
-  .vtext{position:fixed;z-index:2;right:12px;top:50%;transform:translateY(-50%) rotate(180deg);
-    writing-mode:vertical-rl;font-family:var(--mono);font-size:.58rem;letter-spacing:.3em;color:var(--ink);opacity:.7}
-  .halftone{position:fixed;z-index:1;width:220px;height:220px;pointer-events:none;
-    background:radial-gradient(var(--blue) 1.4px,transparent 1.6px) 0 0/8px 8px;
-    -webkit-mask:radial-gradient(circle,#000 0,transparent 70%);mask:radial-gradient(circle,#000 0,transparent 70%)}
-  .halftone.h1{right:6%;top:8%}
-  .halftone.h2{left:14%;bottom:4%;width:160px;height:160px;
-    background-image:radial-gradient(var(--ink) 1.2px,transparent 1.4px)}
-  .tagbox{position:fixed;z-index:2;font-family:var(--mono);font-size:.55rem;pointer-events:none}
-  .tagbox b{display:inline-block;background:var(--ink);color:var(--oninv);padding:2px 6px;font-weight:600;letter-spacing:.1em}
-  .tagbox span{display:inline-block;background:var(--blue);color:#fff;padding:2px 6px}
-  .tagbox.t1{top:13%;left:31%}
-  .tagbox.t2{bottom:11%;right:27%}
-  .tagbox.t3{top:47%;left:4%}
-  .blocks{position:fixed;z-index:2;display:grid;grid-template-columns:repeat(6,8px);gap:3px;pointer-events:none}
-  .blocks i{display:block;width:8px;height:8px;background:var(--ink)}
-  .blocks i:nth-child(3n){background:var(--blue)} .blocks i:nth-child(4n+1){background:transparent;border:1px solid var(--ink)}
-  .blocks.b1{right:4%;bottom:30%}
-  .blocks.b2{left:24%;top:6%}
-
+  /* ---------- portada: dues columnes ---------- */
+  .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) auto;gap:clamp(36px,6vw,88px);align-items:center;
+    width:min(1140px,92vw);margin:0 auto;padding:calc(var(--bh) + 28px) 0 70px}
+  .intro{min-width:0}
+  .kicker{display:inline-flex;align-items:center;gap:9px;padding:6px 12px;border:1px solid var(--ink);background:var(--card);
+    font-family:var(--mono);font-size:.64rem;letter-spacing:.2em;text-transform:uppercase}
+  .kicker i{width:7px;height:7px;background:var(--blue);animation:pulse 1.6s infinite}
+  .headline{margin:20px 0 22px;font-weight:900;font-size:clamp(2.3rem,4.6vw,4rem);letter-spacing:-.055em;line-height:.98}
+  .headline em{font-style:normal;color:var(--blue)}
+  .headline b{color:var(--ink);font-weight:900}
+  .lead{max-width:34em;font-size:1.02rem;line-height:1.65;opacity:.82}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 26px}
+  .chips span{font-family:var(--mono);font-size:.7rem;padding:6px 11px;border:1px solid var(--ink);background:var(--card)}
+  .hbtns{display:flex;flex-wrap:wrap;gap:10px;margin:0}
+  .hbtns a{display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:0 18px;border:1px solid var(--ink);background:var(--card);
+    font-family:var(--sans);font-size:.92rem;font-weight:700;color:var(--ink);text-decoration:none;
+    transition:background .15s,color .15s,border-color .15s,transform .15s,box-shadow .15s}
+  .hbtns a:first-child{background:var(--ink);color:var(--oninv)}
+  .hbtns .ic{width:16px;height:16px}
+  .hbtns a[target]::after{content:"↗";font-size:.8em;opacity:.7}
+  @media (hover:hover){
+    .hbtns a:hover{background:var(--blue);border-color:var(--blue);color:#fff;transform:translate(-2px,-2px);box-shadow:3px 3px 0 var(--ink)}
+  }
+  .hbtns a.copied{background:var(--ink);border-color:var(--ink);color:var(--oninv)}
+  @media (max-width:900px){
+    #scrollhint{display:none}
+    .wrap{grid-template-columns:minmax(0,1fr);justify-items:start;gap:34px;width:min(560px,100% - 32px);padding:calc(var(--bh) + 26px) 0 110px}
+    .headline{font-size:clamp(2.3rem,10vw,3.4rem)}
+  }
   @media (pointer:coarse){
-    .links a{min-height:46px;padding:10px 12px;font-size:.72rem}
     .ic{width:16px;height:16px}
     #vol{height:34px;width:110px}
     #vol::-webkit-slider-thumb{width:22px;height:22px;margin-top:-10px}
@@ -350,63 +337,18 @@
     .wrap{opacity:1;transform:none}
     #enter .bar{width:100%}
   }
-  @media (max-width:640px), (max-height:520px){
-    body{padding:calc(168px + env(safe-area-inset-top)) max(14px, env(safe-area-inset-right)) calc(52px + env(safe-area-inset-bottom)) max(14px, env(safe-area-inset-left))}
-    .hud-tl{top:calc(16px + env(safe-area-inset-top));left:max(16px, env(safe-area-inset-left))}
-    .hud-tr{top:calc(16px + env(safe-area-inset-top));right:max(16px, env(safe-area-inset-right))}
-    .hud-bl{bottom:calc(16px + env(safe-area-inset-bottom));left:max(16px, env(safe-area-inset-left))}
-    .hud-br{bottom:calc(16px + env(safe-area-inset-bottom));right:max(16px, env(safe-area-inset-right))}
-    .sky.tall,.sky.strip,.frame.f2,.frame.f3,.ghost,.vtext,.halftone,.tagbox,.blocks,.vbar{display:none}
-    .cloud{filter:blur(18px)}
-  }
-  
-  
   @media (max-width:380px){
     .typed{font-size:.74rem}
     .title{font-size:2.2rem}
     .avatar{width:84px;height:84px}
     .card{padding:18px 16px 14px}
   }
-  @media (max-width:640px){
-    body{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
-    .sky.tall,.sky.strip,.frame.f2,.frame.f3,.ghost,.vtext,.halftone,.tagbox,.blocks{display:none}
-    .sky{transform:translate(-50%,-50%);height:72vh;height:72dvh}
-    .sky.small,.vbar,.cross{display:none}
-    .title{font-size:2.4rem}
-    .avatar{width:92px;height:92px}
-  }
+  @media (max-width:640px){ .title{font-size:2.4rem} .avatar{width:92px;height:92px} }
 </style>
 </head>
 <body>
-  <!-- fons -->
-  <div class="sky" id="sky"><div class="sky-label">// sky.layer_01 — iuer0.net</div></div>
-  <div class="sky small" id="sky2"></div>
-  <div class="sky tall" id="sky3"></div>
-  <div class="sky strip"></div>
-  <div class="ghost">iuer0</div>
-  <div class="frame f1"></div><div class="frame f2"></div><div class="frame f3"></div>
-  <div class="halftone h1"></div><div class="halftone h2"></div>
+  <!-- fons: ASCII animat (canvas) -->
   <canvas id="fx"></canvas>
-
-  <!-- HUD -->
-  <div class="hud hud-bl">
-    <div class="bars"><span style="width:28px"></span><span style="width:6px"></span><span style="width:14px"></span><span style="width:3px"></span><span style="width:40px"></span></div>
-    v1.0 // music &amp; networking
-  </div>
-  <div class="hud hud-br"><i></i><i></i></div>
-  <div class="vbar"></div>
-  <div class="cross" style="top:30%;left:22%"></div>
-  <div class="cross" style="bottom:24%;right:20%"></div>
-  <div class="cross" style="top:12%;left:58%"></div>
-  <div class="cross" style="bottom:9%;left:40%"></div>
-  <div class="cross" style="top:64%;right:9%"></div>
-  <div class="ruler"></div><div class="ruler bottom"></div>
-  <div class="vtext">iuer0.com — music &amp; networking — node_00 — 2026</div>
-  <div class="tagbox t1"><b>LAYER</b><span>01/07</span></div>
-  <div class="tagbox t2"><b>SIGNAL</b><span>stable</span></div>
-  <div class="tagbox t3"><b>RX</b><span id="rx">0 kb/s</span></div>
-  <div class="blocks b1"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-  <div class="blocks b2"><i></i><i></i><i></i><i></i><i></i><i></i></div>
 
   <div id="enter"><div class="box">
     <h2>iuer0<span>.</span></h2>
@@ -431,8 +373,15 @@
   <div id="yt"></div>
   <audio id="audio" loop preload="auto"></audio>
 
-  <!-- targeta -->
+  <!-- portada: text a l'esquerra, targeta a la dreta -->
   <div class="wrap" id="wrap">
+    <section class="intro">
+      <div class="kicker"><i></i>networking · security</div>
+      <h2 class="headline">Understanding networks<br>from the cable up,<br><em>iuer0</em><b>.</b></h2>
+      <p class="lead">IT student finishing the CFGM in microcomputer systems and networks. I like networking and, above all, cybersecurity: figuring out how things really work underneath. Along the way I build small personal projects, like themes, a game and this page.</p>
+      <div class="chips"><span>Linux</span><span>DNS &amp; DHCP</span><span>Networking</span><span>Cybersecurity</span><span>HTML / CSS / JS</span></div>
+      <nav class="links hbtns" id="links"></nav>
+    </section>
     <main class="card">
       <i class="tick tl"></i><i class="tick tr"></i><i class="tick bl"></i><i class="tick br"></i>
       <div class="stamp">07 // FEB</div>
@@ -444,7 +393,6 @@
           <div class="meta">
             <div class="cstatus" id="cstatus"></div>
           </div>
-          <nav class="links" id="links"></nav>
         </div>
       </div>
       <div class="rule"></div>
@@ -694,9 +642,9 @@ const CONFIG = {
   master: 0.3,              // volum general: la barra al 100 sona al 30% real
   // url = obre un enllaç · copy = copia el text al porta-retalls (per a IDs sense pàgina pública)
   links: [
-    { icon: "discord",   label: "discord", url: "https://discord.com/users/620169027612049409" },
-    { icon: "envelope",   label: "mail",    mail: ["me", "iuer0.com"] },  // [usuari, domini]: així els bots no el llegeixen
-    { icon: "github",    label: "github",  url: "https://github.com/iuer0" }
+    { icon: "github",    label: "GitHub",  url: "https://github.com/iuer0" },
+    { icon: "discord",   label: "Discord", url: "https://discord.com/users/620169027612049409" },
+    { icon: "envelope",  label: "Copy email", mail: ["me", "iuer0.com"] }  // [usuari, domini]: així els bots no el llegeixen; es copia, no s'obre
   ]
 };
 /* ===================================================================== */
@@ -771,7 +719,13 @@ CONFIG.links.forEach(l => {
   a.setAttribute("aria-label", l.label);
   if (l.mail){
     a.href = "#";
-    a.addEventListener("click", e => { e.preventDefault(); location.href = "mai" + "lto:" + l.mail.join("@"); });
+    a.addEventListener("click", e => {
+      e.preventDefault();
+      const addr = l.mail.join("@");
+      (navigator.clipboard ? navigator.clipboard.writeText(addr) : Promise.reject()).catch(() => { location.href = "mai" + "lto:" + addr; });
+      a.classList.add("copied"); a.querySelector("span").textContent = "Copied!";
+      setTimeout(() => { a.classList.remove("copied"); a.querySelector("span").textContent = l.label; }, 1400);
+    });
   } else if (l.copy){
     a.href = "#";
     a.addEventListener("click", e => {
@@ -796,8 +750,6 @@ function clouds(el, n){
     el.appendChild(c);
   }
 }
-clouds($("sky"), MOBILE ? 7 : 14); clouds($("sky2"), MOBILE ? 0 : 4); clouds($("sky3"), MOBILE ? 0 : 5);
-setInterval(() => $("rx").textContent = (40 + Math.random() * 900).toFixed(0) + " kb/s", 700);
 
 // --- rellotge ---
 setInterval(() => $("clock").textContent = new Date().toLocaleTimeString("ca-ES"), 1000);
@@ -1353,39 +1305,43 @@ function sphereCage(t){
 }
 
 let frameN = 0, labCovers = false;
+// --- fons ASCII: ones de xarxa que es mouen soles i reaccionen al ratolí ---
+const RAMP = " .:-=+*#%@";
+let aLast = 0, aInk = [193, 60, 88], aCol = 0;
+const rgb = v => { v = String(v).trim(); let m = v.match(/^#([\da-f]{6})$/i); if (m) return [0, 2, 4].map(i => parseInt(m[1].substr(i, 2), 16)); m = v.match(/[\d.]+/g); return m && m.length >= 3 ? m.slice(0, 3).map(Number) : [193, 60, 88]; };
+function asciiDraw(t){
+  const CW = MOBILE ? 11 : 10, CH = MOBILE ? 17 : 16;
+  const cols = Math.ceil(W / CW), rows = Math.ceil(H / CH);
+  if (t - aCol > .4){ aInk = rgb(getComputedStyle(document.documentElement).getPropertyValue("--blue")); aCol = t; }
+  const amax = .5 + .3 * N;                         // més viu de nit
+  const lv = RAMP.length - 1, fills = [];
+  for (let i = 0; i <= lv; i++) fills.push(`rgba(${aInk[0]|0},${aInk[1]|0},${aInk[2]|0},${(amax * Math.pow(i / lv, .8)).toFixed(3)})`);
+  ctx.clearRect(0, 0, W, H);
+  ctx.font = `${CH - 3}px "JetBrains Mono",ui-monospace,monospace`; ctx.textBaseline = "top";
+  const px = (tmx + .5) * cols, py = (tmy + .5) * rows, wide = W > 900;
+  let last = -1;
+  for (let y = 0; y < rows; y++){
+    for (let x = 0; x < cols; x++){
+      let v = Math.sin(x * .085 + t * .55 + Math.sin(y * .07 + t * .3) * 1.7)
+            + Math.sin(y * .11 - t * .42 + Math.sin(x * .05 - t * .22) * 2.1)
+            + Math.sin((x + y) * .045 + t * .26);
+      v = v / 3 * .5 + .5;
+      const dx = x - px, dy = (y - py) * 1.7, d2 = dx * dx + dy * dy;
+      v += .55 * Math.exp(-d2 / 90) * (.5 + .5 * Math.cos(Math.sqrt(d2) * .8 - t * 3));
+      v = Math.pow(Math.max(0, Math.min(1, v)), 2.2);
+      // a la zona del text (esquerra) es redueix perquè es llegeixi bé
+      const fx = x / cols, m = wide ? .28 + .72 * Math.max(0, Math.min(1, (fx - .22) / .4)) : .45;
+      const i = Math.floor(v * m * lv + .5);
+      if (i < 1) continue;
+      if (i !== last){ ctx.fillStyle = fills[i]; last = i; }
+      ctx.fillText(RAMP[i], x * CW, y * CH);
+    }
+  }
+}
 (function loop(ms){
   if (labCovers && !REDUCED){ requestAnimationFrame(loop); return; }
-  if (MOBILE && !REDUCED && (frameN++ & 1)){ requestAnimationFrame(loop); return; }   // 30 fps al mòbil: menys bateria
-  const t = ms / 1000;
-  canvasColors();
+  if (ms - aLast >= (MOBILE ? 66 : 45) || REDUCED){ aLast = ms; asciiDraw(ms / 1000); }
   mx += (tmx - mx) * .05; my += (tmy - my) * .05;
-  ctx.clearRect(0, 0, W, H);
-  const cx = W * .07 + mx * 40, cy = H * .16 + my * 30;
-  const L = Math.max(W, H) * 1.15;
-
-  scene3d(t);
-  for (const h of HAIR){
-    const pts = path(h, t, cx, cy, L, 50);
-    ctx.strokeStyle = h.blue ? C.hB : C.hI;
-    ctx.lineWidth = .7;
-    ctx.beginPath(); pts.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.stroke();
-  }
-  // anells concèntrics (fixos)
-  ctx.lineWidth = .6; const rcx = W * .07, rcy = H * .16;
-  for (let k = 1; k <= 4; k++){
-    ctx.strokeStyle = k % 2 ? C.rI : C.rB;
-    ctx.beginPath(); ctx.ellipse(rcx, rcy, 90 * k + Math.sin(t * .4 + k) * 6, 40 * k, -.35, 0, Math.PI * 2); ctx.stroke();
-  }
-  hudArt(t);
-  sphereCage(t);
-  const R = Math.min(W, H) * (MOBILE ? .7 : .85), bx0 = W * .14 + mx * 20, by0 = H * .86 + my * 15;
-  const cx2 = W * .93 - mx * 25, cy2 = H * .9 - my * 20;
-  for (const r of RIB2) drawRibbon(r, t, cx2, cy2, Math.max(W, H) * .4);
-  for (const r of RIB) drawRibbon(r, t, cx, cy, L * .8);
-  for (const g of GLINT){
-    const a = Math.max(0, Math.sin(t * g.v + g.p));
-    if (a > .05) glint(g.x * W, g.y * H, g.s * (.6 + .4 * a), a * .95);
-  }
   if (!REDUCED) requestAnimationFrame(loop);
 })(0);
 
@@ -1430,6 +1386,7 @@ let frameN = 0, labCovers = false;
     if (e.target.closest && e.target.closest("#bar")) return;
     if (snapping){ e.preventDefault(); return; }
     const lt = labSec.offsetTop, y = scrollY, now = performance.now();
+    if (lt > innerHeight * 1.2 && y < lt) return;   // portada més alta que la finestra (mòbil): scroll lliure
     const dy = e.deltaY * (e.deltaMode === 1 ? 16 : 1);
     if (now - lastWheel > 220) fromLab = y > lt + 4;   // gest nou
     lastWheel = now;
@@ -1451,7 +1408,7 @@ let frameN = 0, labCovers = false;
     settleT = setTimeout(() => {
       if (snapping || !body.classList.contains("entered")) return;
       const lt = labSec.offsetTop;
-      if (scrollY > 6 && scrollY < lt - 6) goTo(dir > 0 ? lt : 0);
+      if (lt <= innerHeight * 1.2 && scrollY > 6 && scrollY < lt - 6) goTo(dir > 0 ? lt : 0);
     }, 120);
   }, { passive: true });
   // enllaç directe al lab (iuer0.com/#lab o iuer0.com/lab): sense pantalla d'entrada
