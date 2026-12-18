@@ -119,6 +119,7 @@
   .chead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 calc(var(--px) * -1) 20px;padding:10px var(--px);border-bottom:1px dashed var(--ink);
     font-family:var(--mono);font-size:.64rem;letter-spacing:.04em;color:var(--muted)}
   .tags{font-family:var(--mono);font-size:.68rem;color:var(--ink);line-height:1.5}
+  .hline{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px}
   .tags .sep{color:var(--blue);margin:0 6px}
   .tags .st{color:var(--ink);display:inline-flex;align-items:center;gap:6px}
   .tags .st.on{font-weight:800}
@@ -147,19 +148,6 @@
     animation:blink 1s steps(1) infinite}
   @keyframes blink{50%{opacity:0}}
 
-  .activity{display:none;margin-top:12px;padding:7px 10px;border-left:3px solid var(--blue);
-    background:rgba(206,87,103,.07);font-family:var(--mono);font-size:.66rem;gap:8px;flex-direction:column}
-  .activity .row{display:flex;gap:8px;align-items:center}
-  .activity .ic{color:var(--blue);width:16px;height:16px}
-  .activity small{display:block;color:var(--muted)}
-  .activity .art{width:34px;height:34px;flex:none;object-fit:cover;border:1px solid var(--ink)}
-  .activity .sp{flex:1;min-width:0}
-  .activity .sp b{display:block;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .activity .sp small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .activity .prog{display:flex;align-items:center;gap:6px;margin-top:4px;font-size:.56rem;color:var(--muted)}
-  .activity .prog em{font-style:normal}
-  .activity .prog span{flex:1;height:2px;background:var(--frame);position:relative}
-  .activity .prog span i{position:absolute;left:0;top:0;bottom:0;background:var(--blue)}
 
   .ident{position:relative;flex:1;min-width:0}
   /* botons de xarxes: nomes la icona, en fila, a la cantonada inferior dreta del bloc del titol */
@@ -289,7 +277,7 @@
     <section class="intro">
       <h2 class="headline">Open source<br>&amp; Linux <em>enthusiast</em><b>.</b></h2>
       <p class="lead">IT student finishing the CFGM in microcomputer systems and networks. I like networking and, above all, cybersecurity: figuring out how things really work underneath. I'm also very into Linux, and lately I've been getting interested in programming.</p>
-      <nav class="links hbtns" id="links"></nav>
+      <div class="hline"><nav class="links hbtns" id="links"></nav><div class="tags" id="tags" title="Discord status"></div></div>
       <div class="feat">
         <div class="feat-h">// featured</div>
         <div class="feat-g">
@@ -303,7 +291,7 @@
     </section>
     <div class="col2">
     <main class="card">
-      <div class="chead"><span id="kvTime">…</span><div class="tags" id="tags"></div></div>
+      <div class="chead"><span>// about</span></div>
       <div class="top">
         <div class="avatar" id="avatar"></div>
         <div class="ident">
@@ -315,7 +303,6 @@
         </div>
       </div>
       <dl class="kv" id="kv"></dl>
-      <div class="activity" id="activity"></div>
     </main>
     <section class="gp ghl">
       <div class="chead"><span>// latest commits</span></div>
@@ -668,14 +655,11 @@ function clouds(el, n){
 
 
 // --- portada: entra directament ---
-let spot = null;   // marques de temps de Spotify (Lanyard)
 $("wrap").classList.add("show");
 
 $("cstatus").textContent = CONFIG.lang;
 $("kv").innerHTML = CONFIG.info.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")
   + '<div id="kvCommitRow" hidden><dt>commit</dt><dd id="kvCommit"></dd></div>';
-{ const tick = () => { try { $("kvTime").textContent = new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: CONFIG.tz, timeZoneName: "short" }); } catch (e) {} };
-  tick(); setInterval(tick, 20000); }
 // últim commit públic (API de GitHub, sense clau); si falla, la fila s'amaga
 fetch("https://api.github.com/users/" + CONFIG.name + "/events/public?per_page=30").then(r => r.ok ? r.json() : Promise.reject()).then(ev => {
   const e = ev.find(x => x.type === "PushEvent" && x.payload && x.payload.commits && x.payload.commits.length); if (!e) return;
@@ -742,21 +726,6 @@ function presence(d){
     setTheme(d.discord_status);
     const col = { online:"#23a55a", idle:"#f0b232", dnd:"#f23f43", offline:"#ab9ea0" };
     renderTags(d.discord_status);
-    const act = $("activity");
-    const game = (d.activities || []).find(a => a.type === 0);
-    const rows = [];
-    if (game) rows.push(`<div class="row">${ico("gamepad")}<div>playing ${esc(game.name)}${game.details ? `<small>${esc(game.details)}</small>` : ""}</div></div>`);
-    spot = null;
-    if (d.listening_to_spotify && d.spotify){
-      const sp = d.spotify, ts = sp.timestamps || {};
-      spot = ts.start && ts.end ? { start: ts.start, end: ts.end } : null;
-      const art = sp.album_art_url ? `<img class="art" src="${esc(sp.album_art_url)}" alt="">` : ico("music");
-      rows.push(`<div class="row">${art}<div class="sp"><b>${esc(sp.song)}</b><small>${esc(sp.artist)}</small>` +
-        (spot ? `<div class="prog"><em id="spCur">0:00</em><span><i id="spBar"></i></span><em>${fmt(spot.end - spot.start)}</em></div>` : "") +
-        `</div></div>`);
-    }
-    act.innerHTML = rows.join("");
-    act.style.display = rows.length ? "flex" : "none";
   }catch(e){}
 }
 // temps real: WebSocket de Lanyard (op 2 = subscriure's, op 3 = heartbeat, op 0 = esdeveniments)
@@ -780,15 +749,6 @@ function lanyardSocket(){
 }
 lanyard(); lanyardSocket();
 setInterval(() => { if (!wsLive) lanyard(); }, 30000);   // reserva si el socket no va
-// barra de progrés de Spotify: es mou cada segon amb les marques de temps que dona Discord
-function fmt(ms){ const t = Math.max(0, Math.floor(ms / 1000)); return Math.floor(t / 60) + ":" + String(t % 60).padStart(2, "0"); }
-setInterval(() => {
-  if (!spot) return;
-  const len = spot.end - spot.start, pos = Math.min(len, Date.now() - spot.start);
-  const bar = $("spBar"), cur = $("spCur");
-  if (bar) bar.style.width = (pos / len * 100).toFixed(1) + "%";
-  if (cur) cur.textContent = fmt(pos);
-}, 1000);
 // --- fons: cintes de cristall/crom ---
 const cv = $("fx"), ctx = cv.getContext("2d");
 let W, H;
