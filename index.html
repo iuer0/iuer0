@@ -179,105 +179,15 @@
   .barcode{flex:1;min-width:0;margin-left:14px;height:12px;
     background:repeating-linear-gradient(90deg,var(--ink) 0 1px,transparent 1px 3px,var(--ink) 3px 5px,transparent 5px 6px,var(--ink) 6px 7px,transparent 7px 10px)}
 
-  /* ---------- entrada ---------- */
-  #enter{position:fixed;inset:0;z-index:20;cursor:pointer;display:grid;place-items:center;
-    background:var(--paper) radial-gradient(var(--dots) 1px,transparent 1.3px) 0 0/22px 22px;
-    transition:opacity .7s}
-  #enter.hidden{opacity:0;pointer-events:none}
-  #enter .box{text-align:left}
-  #enter h2{font-weight:900;font-size:clamp(3rem,10vw,6rem);letter-spacing:-.07em;line-height:.85}
-  #enter h2 span{color:var(--blue)}
-  #enter .bar{height:8px;background:var(--blue);margin:14px 0 8px;width:0;animation:load 1.4s .2s ease-out forwards}
-  @keyframes load{to{width:100%}}
-  #enter p{font-family:var(--mono);font-size:.7rem;animation:pulse 1.6s infinite}
-  @keyframes pulse{50%{opacity:.3}}
-
-  #np{display:none;align-items:stretch;gap:12px;padding:10px 12px;text-align:left;line-height:1.5;
-    background:none;border-top:1px solid var(--ink)}
-  #np.on{display:flex}
-  #npArt{flex:none;width:72px;height:72px;object-fit:cover;background:var(--ink);border:1px solid var(--ink);display:block}
-  #npArt[hidden]{display:none}
-  #np .info{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:space-between;gap:4px}
-  #np .npl{display:flex;align-items:center;gap:6px;color:var(--blue);font-weight:600;letter-spacing:.1em;text-transform:uppercase;font-size:.58rem}
-  #np .npl::before{content:"";width:7px;height:7px;background:var(--blue);animation:pulse 1.2s infinite}
-  #npN{color:var(--muted);font-weight:400;letter-spacing:.06em}
-  #npNext{font:inherit;margin-left:auto;color:var(--ink);background:var(--solid);border:1px solid var(--ink);cursor:pointer;padding:4px 8px;text-transform:none;letter-spacing:0;font-weight:600}
-  #npNext:hover,#npNext:focus-visible{background:var(--ink);color:var(--solid);outline:none}
-  #np .txt{min-width:0;animation:npin .5s ease both}
-  #npT{font-family:var(--sans);font-weight:800;font-size:.95rem;line-height:1.2;letter-spacing:-.01em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  #npA{color:var(--muted);font-size:.68rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  @keyframes npin{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
-  #vol{-webkit-appearance:none;appearance:none;width:150px;height:28px;background:transparent;cursor:pointer;margin:0}
-  #vol::-webkit-slider-runnable-track{height:4px;background:var(--soft2,rgba(128,128,128,.35));border:1px solid var(--ink)}
-  #vol::-moz-range-track{height:4px;background:var(--soft2,rgba(128,128,128,.35));border:1px solid var(--ink)}
-  #vol::-moz-range-progress{height:4px;background:var(--blue)}
-  #vol::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;margin-top:-7px;background:var(--blue);
-    border:2px solid var(--ink);border-radius:0}
-  #vol::-moz-range-thumb{width:12px;height:12px;background:var(--blue);border:2px solid var(--ink);border-radius:0}
-  #vol:hover::-webkit-slider-thumb{transform:scale(1.15)}
-  #vol:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
-  #volVal{min-width:3ch;text-align:right;font-weight:600;font-size:.7rem}
-  #volLbl{font-weight:600;font-size:.66rem;letter-spacing:.1em;text-transform:uppercase}
-  #musicBtn{cursor:pointer;font-family:var(--mono);font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;
-    background:var(--blue);color:#fff;border:1px solid var(--ink);padding:9px 14px;box-shadow:3px 3px 0 var(--ink);transition:transform .12s,box-shadow .12s}
-  #musicBtn:hover,#musicBtn:focus-visible{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink);outline:none}
-  #musicBtn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
-  /* equalitzador: es mou quan sona la música, queda pla quan no */
-  #eq{display:inline-flex;align-items:flex-end;gap:2px;height:11px;margin-right:2px}
-  #eq i{width:2px;height:2px;background:var(--blue);transition:height .3s}
-  #eq.on i{animation:eq .9s ease-in-out infinite alternate}
-  #eq.on i:nth-child(2n){animation-delay:-.4s}
-  #eq.on i:nth-child(2){animation-duration:.6s}
-  #eq.on i:nth-child(3){animation-duration:1.1s}
-  #eq.on i:nth-child(4){animation-duration:.75s}
-  #eq.on i:nth-child(5){animation-duration:.95s}
-  @keyframes eq{0%{height:2px}100%{height:11px}}
   /* cursor de HUD (només amb ratolí); amb vora blanca perquè es vegi sobre qualsevol fons */
   @media (hover:hover) and (pointer:fine){
     html,body{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cpath d='M12 1v7M12 16v7M1 12h7M16 12h7' stroke='%23fff' stroke-width='3.5'/%3E%3Cpath d='M12 1v7M12 16v7M1 12h7M16 12h7' stroke='%231c1315' stroke-width='1.5'/%3E%3Crect x='9.5' y='9.5' width='5' height='5' fill='%23fff'/%3E%3Crect x='10.5' y='10.5' width='3' height='3' fill='%23c13c58'/%3E%3C/svg%3E") 12 12, crosshair}
-    a,button,#enter,#vol,#musicBtn,[role=button]{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cpath d='M1.5 7.5v-6h6M16.5 1.5h6v6M22.5 16.5v6h-6M7.5 22.5h-6v-6' fill='none' stroke='%23fff' stroke-width='4'/%3E%3Cpath d='M1.5 7.5v-6h6M16.5 1.5h6v6M22.5 16.5v6h-6M7.5 22.5h-6v-6' fill='none' stroke='%231c1315' stroke-width='2'/%3E%3Crect x='8.5' y='8.5' width='7' height='7' fill='%23fff' stroke='%231c1315' stroke-width='1.5'/%3E%3C/svg%3E") 12 12, pointer !important}
+    a,button,[role=button]{cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cpath d='M1.5 7.5v-6h6M16.5 1.5h6v6M22.5 16.5v6h-6M7.5 22.5h-6v-6' fill='none' stroke='%23fff' stroke-width='4'/%3E%3Cpath d='M1.5 7.5v-6h6M16.5 1.5h6v6M22.5 16.5v6h-6M7.5 22.5h-6v-6' fill='none' stroke='%231c1315' stroke-width='2'/%3E%3Crect x='8.5' y='8.5' width='7' height='7' fill='%23fff' stroke='%231c1315' stroke-width='1.5'/%3E%3C/svg%3E") 12 12, pointer !important}
   }
 
-  /* ---------- barra superior fixa: logo · ara sona · música ---------- */
-  :root{--bh:46px}
-  #bar{display:none;position:fixed;z-index:40;top:0;left:0;right:0;height:var(--bh);align-items:center;gap:18px;padding:0 clamp(14px,2.2vw,28px);
-    grid-template-columns:auto minmax(0,1fr) auto;background:var(--solid);border-bottom:1px solid #ce5767;
-    font-family:var(--mono);font-size:.62rem;color:var(--ink);
-    /* sempre els colors del lab (nit), sigui quin sigui el tema */
-    --ink:#f2e6e8;--solid:#150c0e;--blue:#ce5767;--muted:#a18c8f;--soft:rgba(222,183,188,.16)}
-  body.entered #bar{display:grid}
-  .barlogo{font-family:var(--sans);font-weight:900;font-size:1.05rem;letter-spacing:-.04em;color:var(--ink);text-decoration:none}
-  .barlogo i{font-style:normal;color:var(--blue)}
-  #np{display:none;align-items:center;justify-content:center;gap:10px;min-width:0;padding:0;border:0;background:none;width:auto}
-  #np.on{display:flex}
-  #npArt{width:30px;height:30px;border:1px solid var(--ink)}
-  #np .info{flex:0 1 auto;flex-direction:row;align-items:center;justify-content:flex-start;gap:14px;min-width:0}
-  #np .txt{display:flex;align-items:baseline;gap:10px;min-width:0}
-  #npT{font-size:.84rem}
-  #npA{font-size:.68rem}
-  #np .npl{order:2;font-size:0;margin:0;gap:8px;flex:none}
-  #np .npl #npN,#np .npl #npNext{font-size:.62rem}
-  #npNext{margin-left:0}
-  .barctl{display:flex;align-items:center;gap:12px;justify-self:end}
-  .barctl #vol{width:120px}
-  .barclock{display:flex;flex-direction:column;align-items:flex-end;line-height:1.25;padding-left:14px;border-left:1px solid var(--ink);margin-left:2px}
-  .barclock em{font-style:normal;color:var(--muted)}
-  @media (max-width:1100px){.barclock{display:none}}
-  @media (max-width:760px){
-    #bar{gap:10px;padding:0 12px}
-    #np{position:absolute;left:0;right:0;top:100%;padding:6px 12px;background:var(--solid);border-bottom:1px solid var(--ink);justify-content:flex-start}
-    #npArt{display:none}
-    #np .info{width:100%;justify-content:space-between}
-    .barctl{gap:8px}.barctl #vol{width:84px}#volLbl{display:none}
-    #bar #musicBtn{font-size:.6rem;padding:0 9px;height:32px;min-height:0;box-shadow:2px 2px 0 var(--ink)}
-    #bar #vol{height:30px;width:80px}
-    #bar #vol::-webkit-slider-thumb{width:16px;height:16px;margin-top:-7px}
-    #bar #vol::-moz-range-thumb{width:12px;height:12px}
-    #volVal{min-width:3ch}
-  }
+:root{--bh:0px}
   /* ---------- el lab, dins de la mateixa pagina: es descobreix fent scroll ---------- */
   body{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(100dvh,auto) auto}
-  body:not(.entered){overflow:hidden}
   html{scrollbar-width:thin;scrollbar-color:var(--blue) transparent}
   @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
   #lab{position:relative;z-index:10;background:#0b0507;min-width:0}
@@ -288,7 +198,7 @@
     font-family:var(--mono);font-size:.64rem;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--ink);cursor:pointer;
     background:var(--solid);border:1px solid var(--ink);box-shadow:3px 3px 0 var(--ink);
     opacity:0;pointer-events:none;transition:opacity .6s;padding:8px 12px}
-  body.entered:not(.scrolled) #scrollhint{opacity:1;pointer-events:auto;transition-delay:1.2s}
+  body:not(.scrolled) #scrollhint{opacity:1;pointer-events:auto;transition-delay:1.2s}
   #scrollhint svg{flex:none;fill:none;stroke-linecap:square;stroke-linejoin:miter}
   #scrollhint .fl{width:24px;height:24px;stroke:var(--ink);stroke-width:1.8}
   #scrollhint .fl .bub{fill:var(--blue);stroke:none}
@@ -300,9 +210,6 @@
   .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) auto;gap:clamp(36px,6vw,88px);align-items:center;
     width:min(1140px,92vw);margin:0 auto;padding:calc(var(--bh) + 28px) 0 70px}
   .intro{min-width:0}
-  .kicker{display:inline-flex;align-items:center;gap:9px;padding:6px 12px;border:1px solid var(--ink);background:var(--card);
-    font-family:var(--mono);font-size:.64rem;letter-spacing:.2em;text-transform:uppercase}
-  .kicker i{width:7px;height:7px;background:var(--blue);animation:pulse 1.6s infinite}
   .headline{margin:0 0 22px;font-weight:900;font-size:clamp(2.3rem,4.6vw,4rem);letter-spacing:-.055em;line-height:.98}
   .headline em{font-style:normal;color:var(--blue)}
   .headline b{color:var(--ink);font-weight:900}
@@ -327,15 +234,10 @@
   }
   @media (pointer:coarse){
     .ic{width:16px;height:16px}
-    #vol{height:34px;width:110px}
-    #vol::-webkit-slider-thumb{width:22px;height:22px;margin-top:-10px}
-    #vol::-moz-range-thumb{width:18px;height:18px}
-    #musicBtn{padding:12px 12px}
   }
   @media (prefers-reduced-motion:reduce){
-    .cloud,.live,.cursor,.wrap.show,#enter .bar,#enter p,#eq i,#np .txt{animation:none}
+    .cloud,.live,.cursor,.wrap.show{animation:none}
     .wrap{opacity:1;transform:none}
-    #enter .bar{width:100%}
   }
   @media (max-width:380px){
     .typed{font-size:.74rem}
@@ -349,29 +251,6 @@
 <body>
   <!-- fons: ASCII animat (canvas) -->
   <canvas id="fx"></canvas>
-
-  <div id="enter"><div class="box">
-    <h2>iuer0<span>.</span></h2>
-    <div class="bar"></div>
-    <p>[ click to enter ]</p>
-  </div></div>
-  <header id="bar">
-    <a class="barlogo" href="#top" id="barLogo">iuer0<i>.</i></a>
-    <div id="np" aria-live="polite">
-      <img id="npArt" alt="" hidden>
-      <div class="info">
-        <div class="txt"><span id="npT"></span><span id="npA"></span></div>
-        <div class="npl">now playing <span id="npN"></span><button id="npNext" type="button" aria-label="Next song">[ next › ]</button></div>
-      </div>
-    </div>
-    <div class="barctl">
-      <span id="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><button id="musicBtn">[ play music ]</button>
-      <span id="volLbl">vol</span><input type="range" id="vol" min="0" max="100" step="1" aria-label="Volume"><span id="volVal"></span>
-      <span class="barclock"><span id="clock">--:--:--</span><em>status: <span id="hudStatus">connecting</span></em></span>
-    </div>
-  </header>
-  <div id="yt"></div>
-  <audio id="audio" loop preload="auto"></audio>
 
   <!-- portada: text a l'esquerra, targeta a la dreta -->
   <div class="wrap" id="wrap">
@@ -627,18 +506,6 @@ const CONFIG = {
   terminal: { prompt: "root@iuer0:~#", cmd: "whoami", out: "iuer0" },   // la línia animada sota "IT Student"
   tags: ["ensopit"],          // la resta (available / afk) s'afegeix sola segons Discord
   discordId: "620169027612049409",            // la teva ID de Discord (via Lanyard) per l'estat en directe
-  music: "",                // un mp3 teu a la mateixa carpeta, ex: "music.mp3" (té prioritat sobre YouTube)
-  // Llista de cançons de YouTube: sonen en ordre aleatori i passen soles. "id" = ID del vídeo.
-  // Per a les barres de so, cada cançó té el seu anàlisi a eq/<id>.bin (si no n'hi ha, les barres fan una simulació).
-  playlist: [
-    { id: "coT-TN5U1V8", title: "still love you (slowed)", artist: "GLM-RST" },
-    { id: "M0XovxlTUE8", title: "Stab The Voice",          artist: "Release" },
-    { id: "xC2VBEGJYDE", title: "Fe en Rebelión",          artist: "yaego" },
-    { id: "YZMwZJjagjA", title: "ice (slowed)",            artist: "ZERTAL" }
-  ],
-  youtube: "",              // alternativa: un sol ID de YouTube (només s'usa si "playlist" és buida)
-  volume: 100,              // volum inicial de la barra, 0-100
-  master: 0.3,              // volum general: la barra al 100 sona al 30% real
   // url = obre un enllaç · copy = copia el text al porta-retalls (per a IDs sense pàgina pública)
   links: [
     { icon: "github",    label: "GitHub",  url: "https://github.com/iuer0" },
@@ -751,8 +618,6 @@ function clouds(el, n){
   }
 }
 
-// --- rellotge ---
-setInterval(() => $("clock").textContent = new Date().toLocaleTimeString("ca-ES"), 1000);
 
 
 // --- terminal animat: escriu l'ordre, la "executa" i l'eixida es descodifica ---
@@ -786,156 +651,9 @@ function terminal(t){
   })();
 }
 
-// --- entrada + música ---
-// La música es reprodueix amb el reproductor oficial de YouTube, amagat
-let player = null, ytReady = false, wantPlay = false, muted = false, spot = null;
-const audio = $("audio");
-const useFile = !!CONFIG.music;
-const realVol = v => Math.round(v * CONFIG.master);
-if (useFile){ audio.src = CONFIG.music; audio.volume = realVol(CONFIG.volume) / 100; }
-
-// llista: ordre aleatori; quan s'acaba, es barreja de nou sense repetir la darrera
-const TRACKS = (CONFIG.playlist && CONFIG.playlist.length) ? CONFIG.playlist : (CONFIG.youtube ? [{ id: CONFIG.youtube, title: "", artist: "" }] : []);
-const HAS_YT = TRACKS.length > 0 && !useFile;
-const shuffle = a => { for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-const order = shuffle(TRACKS.map((_, i) => i)); let pos = 0, fails = 0;
-const track = () => TRACKS[order[pos]];
-function setTrackUI(){
-  const t = track(); if (!t) return;
-  $("npT").textContent = t.title; $("npA").textContent = t.artist || "";
-  const art = $("npArt"); art.hidden = true; art.onload = () => { art.hidden = false; }; art.onerror = () => { art.hidden = true; };
-  art.src = t.cover || `https://i.ytimg.com/vi/${t.id}/hqdefault.jpg`;   // portada: la miniatura de YouTube (o "cover" a la llista)
-  $("npN").textContent = TRACKS.length > 1 ? `${order[pos] + 1}/${TRACKS.length}` : "";
-  $("npNext").style.display = TRACKS.length > 1 ? "" : "none";
-  $("np").classList.toggle("on", !!t.title && (wantPlay || useFile));
-  const el = $("np").querySelector(".txt"); el.style.animation = "none"; void el.offsetWidth; el.style.animation = "";
-  loadEq(t.id);
-}
-function nextTrack(){
-  if (!player || !ytReady || TRACKS.length < 2) return;
-  pos++;
-  if (pos >= order.length){
-    const last = order[order.length - 1]; shuffle(order);
-    if (order[0] === last){ [order[0], order[1]] = [order[1], order[0]]; }
-    pos = 0;
-  }
-  setTrackUI();
-  player.loadVideoById(track().id);
-}
-if (HAS_YT){
-  const tag = document.createElement("script");
-  tag.src = "https://www.youtube.com/iframe_api";
-  document.head.appendChild(tag);
-}
-window.onYouTubeIframeAPIReady = () => {
-  player = new YT.Player("yt", {
-    width: 200, height: 200, videoId: track().id,
-    playerVars: { autoplay: 0, controls: 0, playsinline: 1,
-                  origin: location.protocol.startsWith("http") ? location.origin : undefined },
-    events: {
-      onReady: () => { ytReady = true; player.setVolume(0); setTrackUI(); if (wantPlay) startSong(); },
-      onStateChange: e => {
-        if (e.data === 1) fails = 0;                                        // sona
-        if (e.data === 0){ if (TRACKS.length > 1) nextTrack(); else { player.seekTo(0); player.playVideo(); } }   // s'ha acabat: la següent
-      },
-      onError: e => {
-        // 2 = ID incorrecte · 100 = vídeo no existeix · 101/150 = el propietari no deixa incrustar-lo · 153 = pàgina oberta com a arxiu
-        const why = { 2:"id", 5:"html5", 100:"not found", 101:"not embeddable", 150:"not embeddable", 153:"open via http" }[e.data] || e.data;
-        console.warn("YouTube error", e.data, why, track().id);
-        if (TRACKS.length > 1 && ++fails < TRACKS.length){ nextTrack(); return; }   // salta les que no es poden reproduir
-        $("musicBtn").textContent = `[ sound: error ${e.data} · ${why} ]`;
-      }
-    }
-  });
-};
-$("npNext").addEventListener("click", nextTrack);
-// el clic d'entrada espera que el reproductor estigui llest: així el navegador deixa activar el so amb el mateix clic
-const enterP = document.querySelector("#enter p"), enterTxt = enterP.textContent;
-let enterOk = true;   // el so ja no arrenca sol: no cal esperar el reproductor
-if (!enterOk){
-  enterP.textContent = "[ loading... ]";
-  const ok = () => { if (enterOk) return; enterOk = true; enterP.textContent = enterTxt; };
-  const iv = setInterval(() => { if (ytReady){ clearInterval(iv); ok(); } }, 100);
-  setTimeout(ok, 5000);   // si YouTube no respon, deixa entrar igualment
-}
-// la cançó comença des del principi en clicar, amb una entrada suau (fade-in d'~1,5 s)
-function startSong(){
-  const target = realVol(CONFIG.volume);
-  player.unMute(); player.setVolume(0); player.seekTo(0, true); player.playVideo();
-  let t = 0;
-  const iv = setInterval(() => {
-    t += 1;
-    player.setVolume(Math.round(outVol() * Math.min(1, t / 15)));
-    if (t >= 15) clearInterval(iv);
-  }, 100);
-}
-$("enter").addEventListener("click", () => {
-  if (!enterOk) return;
-  $("enter").classList.add("hidden");
-  $("wrap").classList.add("show");
-  document.body.classList.add("entered");
-  terminal(CONFIG.terminal);
-  // el so no arrenca sol: queda desactivat i es pot activar amb el botó
-});
-// xarxa de seguretat: si el so no ha arrencat, el primer toc/clic a la pàgina l'activa
-const kick = () => {
-  if (useFile || !player || !ytReady || !wantPlay) return;
-  if (player.getPlayerState && player.getPlayerState() !== 1){
-    startSong();
-    $("musicBtn").textContent = "[ stop music ]";
-  }
-};
-document.addEventListener("pointerdown", kick);
-// barra de volum
-const vol = $("vol");
-if (IOS){ vol.style.display = "none"; $("volVal").style.display = "none"; $("volLbl").style.display = "none"; }   // iOS ignora el volum de la pàgina
-// al lab la música baixa a un volum baix (sense tocar la barra de volum) i torna en pujar
-let duck = 1, duckTo = 1, duckIv = null;
-const outVol = () => Math.round(realVol(CONFIG.volume) * duck);
-function applyOut(){
-  if (useFile) audio.volume = outVol() / 100;
-  else if (player && ytReady) player.setVolume(outVol());
-}
-function setDuck(x){
-  duckTo = x; if (duckIv) return;
-  duckIv = setInterval(() => {
-    duck += (duckTo - duck) * .25;
-    if (Math.abs(duckTo - duck) < .01){ duck = duckTo; clearInterval(duckIv); duckIv = null; }
-    applyOut();
-  }, 80);
-}
-function setVol(v){
-  v = Math.max(0, Math.min(100, +v));
-  vol.value = v; $("volVal").textContent = v;
-  CONFIG.volume = v;
-  applyOut();
-}
-setVol(CONFIG.volume);
-vol.addEventListener("input", e => {
-  setVol(e.target.value);
-  // si estava silenciat i puges el volum, es torna a activar
-  if (+e.target.value > 0){
-    if (useFile && audio.muted){ audio.muted = false; $("musicBtn").textContent = "[ stop music ]"; }
-    if (!useFile && player && ytReady && muted){ player.unMute(); muted = false; $("musicBtn").textContent = "[ stop music ]"; }
-  }
-});
-$("musicBtn").addEventListener("click", () => {
-  const set = on => { $("musicBtn").textContent = on ? "[ stop music ]" : "[ play music ]"; };
-  if (useFile){
-    if (audio.paused){ audio.muted = false; audio.play().catch(() => {}); set(true); }
-    else { audio.pause(); set(false); }
-    return;
-  }
-  if (!wantPlay){   // primera activació: comença amb una entrada suau
-    wantPlay = true; muted = false; set(true);
-    setTrackUI();
-    if (player && ytReady) startSong();
-    return;
-  }
-  if (!player || !ytReady) return;
-  if (player.getPlayerState && player.getPlayerState() === 1){ player.pauseVideo(); set(false); }
-  else { player.unMute(); muted = false; player.playVideo(); set(true); }
-});
+// --- portada: entra directament i arrenca el terminal ---
+let spot = null;   // marques de temps de Spotify (Lanyard)
+$("wrap").classList.add("show"); terminal(CONFIG.terminal);
 
 $("cstatus").textContent = CONFIG.lang;
 
@@ -953,8 +671,6 @@ function presence(d){
     if (FORCE) d.discord_status = FORCE;
     setTheme(d.discord_status);
     const col = { online:"#23a55a", idle:"#f0b232", dnd:"#f23f43", offline:"#ab9ea0" };
-    const names = { online:"online", idle:"away", dnd:"do not disturb", offline:"offline" };
-    $("hudStatus").textContent = names[d.discord_status] || "offline";
     renderTags(d.discord_status);
     const act = $("activity");
     const game = (d.activities || []).find(a => a.type === 0);
@@ -1003,14 +719,6 @@ setInterval(() => {
   if (bar) bar.style.width = (pos / len * 100).toFixed(1) + "%";
   if (cur) cur.textContent = fmt(pos);
 }, 1000);
-// equalitzador i cursor fosc segons l'estat
-setInterval(() => {
-  let on = false;
-  if (useFile) on = !audio.paused && !audio.muted;
-  else if (player && ytReady && player.getPlayerState) on = player.getPlayerState() === 1 && !muted;
-  $("eq").classList.toggle("on", on);
-}, 400);
-
 // --- fons: cintes de cristall/crom ---
 const cv = $("fx"), ctx = cv.getContext("2d");
 let W, H;
@@ -1023,286 +731,8 @@ function resize(){
 }
 addEventListener("resize", resize); resize();
 
-const rnd = (a, b) => a + Math.random() * (b - a);
-const RIB_N = MOBILE ? 5 : 8;
-const RIB = Array.from({ length: RIB_N }, (_, i) => ({
-  a: (i / RIB_N) * Math.PI + rnd(-.2, .2),
-  amp: rnd(30, 120), f: rnd(1.2, 3), s: rnd(.15, .45), p: rnd(0, 6),
-  w: rnd(3, 15), dark: Math.random() < .35
-}));
-// segona explosió, més petita, a baix a la dreta
-const RIB2_N = MOBILE ? 2 : 4;
-const RIB2 = Array.from({ length: RIB2_N }, (_, i) => ({
-  a: (i / RIB2_N) * Math.PI + rnd(-.3, .3),
-  amp: rnd(15, 60), f: rnd(1.5, 3.5), s: rnd(.2, .5), p: rnd(0, 6),
-  w: rnd(2, 7), dark: Math.random() < .4
-}));
-// destells en forma d'estrella
-const GLINT = Array.from({ length: MOBILE ? 7 : 14 }, () => ({ x: rnd(.08, .95), y: rnd(.08, .92), s: rnd(6, 22), p: rnd(0, 6), v: rnd(.6, 1.6) }));
-function glint(x, y, size, a){
-  ctx.save(); ctx.globalAlpha = a; ctx.translate(x, y);
-  const g = ctx.createRadialGradient(0, 0, 0, 0, 0, size);
-  g.addColorStop(0, "rgba(255,255,255,1)"); g.addColorStop(.3, "rgba(242,203,208,.6)"); g.addColorStop(1, "rgba(242,203,208,0)");
-  ctx.fillStyle = g;
-  ctx.beginPath();
-  for (let k = 0; k < 4; k++){
-    const ang = k * Math.PI / 2;
-    ctx.lineTo(Math.cos(ang) * size, Math.sin(ang) * size);
-    ctx.lineTo(Math.cos(ang + Math.PI / 4) * size * .12, Math.sin(ang + Math.PI / 4) * size * .12);
-  }
-  ctx.closePath(); ctx.fill(); ctx.restore();
-}
-const HAIR = Array.from({ length: MOBILE ? 6 : 12 }, () => ({
-  a: rnd(0, Math.PI), amp: rnd(10, 80), f: rnd(.8, 2.5), s: rnd(.1, .3), p: rnd(0, 6), blue: Math.random() < .3
-}));
-
 let mx = 0, my = 0, tmx = 0, tmy = 0;
 addEventListener("mousemove", e => { tmx = e.clientX / W - .5; tmy = e.clientY / H - .5; });
-
-function path(r, t, cx, cy, L, steps){
-  const ca = Math.cos(r.a), sa = Math.sin(r.a), pts = [];
-  for (let i = 0; i <= steps; i++){
-    const u = i / steps, along = (u - .5) * L;
-    const off = Math.sin(u * r.f * Math.PI + t * r.s + r.p) * r.amp;
-    pts.push([cx + ca * along - sa * off, cy + sa * along + ca * off, u]);
-  }
-  return pts;
-}
-
-const CP = {   // colors del canvas [dia, nit]
-  e0:[[255,255,255,0],[232,163,172,0]], e1:[[255,255,255,.95],[226,169,177,.55]],
-  midL:[[229,153,163,1],[118,52,61,1]], midD:[[91,34,42,1],[40,16,19,1]],
-  wh:[[255,255,255,1],[238,187,194,.95]], m2L:[[203,98,112,1],[176,74,88,1]], m2D:[[146,57,69,1],[92,36,44,1]],
-  ice:[[251,238,240,1],[166,94,104,.9]], e2:[[236,179,187,.7],[164,86,96,.5]],
-  top:[[255,255,255,.95],[239,191,197,.6]], bot:[[58,22,27,.45],[0,0,0,.55]],
-  hB:[[206,87,103,.5],[220,115,129,.45]], hI:[[28,19,21,.28],[230,200,204,.14]],
-  rI:[[28,19,21,.18],[230,200,204,.12]], rB:[[206,87,103,.3],[220,115,129,.3]],
-  sL:[[255,255,255,.85],[230,155,165,.55]], sD:[[189,83,97,.8],[108,40,49,.8]], sK:[[42,16,20,.7],[22,8,10,.85]],
-  sE:[[92,38,45,.75],[244,211,215,.65]], hud:[[28,19,21,.5],[242,203,208,.5]],
-  gl:[[189,83,97,.55],[234,171,179,.55]], hz:[[206,87,103,.95],[230,155,165,.95]],
-  fg:[[244,247,251,1],[11,5,7,1]], gw:[[255,255,255,.35],[208,142,151,.14]], gx:[[189,83,97,.7],[242,203,208,.7]],
-  sp0:[[255,255,255,1],[250,235,237,1]], sp1:[[204,141,149,1],[158,92,101,1]], sp2:[[118,52,61,1],[50,20,24,1]]
-};
-const DK = {   // capvespre (dnd): colors que substitueixen els de nit quan D → 1
-  hz:[255,176,148,.95], gl:[221,179,185,.6], gx:[239,206,210,.7], gw:[238,158,146,.22], hud:[255,215,205,.5],
-  sp0:[255,228,218,1], sp1:[228,136,130,1], sp2:[98,54,60,1], sL:[255,195,175,.6], sD:[180,108,118,.82], sE:[255,212,202,.7],
-  top:[255,226,216,.65], e1:[255,205,195,.6], ice:[229,188,194,.9], midL:[182,114,123,1], m2L:[200,134,143,1], wh:[255,232,222,.95]
-};
-let C = {}, CN = -1, CD = -1;
-const rgbaS = a => `rgba(${Math.round(a[0])},${Math.round(a[1])},${Math.round(a[2])},${a[3].toFixed(3)})`;
-function canvasColors(){
-  if (CN === N && CD === D) return; CN = N; CD = D;
-  for (const k in CP){
-    if (!DK[k] || D <= 0){ C[k] = mixc(CP[k], N); continue; }
-    const a = CP[k][0], b = CP[k][1], base = a.map((v, i) => lerp(v, b[i], N));
-    C[k] = rgbaS(base.map((v, i) => lerp(v, DK[k][i], D)));
-  }
-}
-function drawRibbon(r, t, cx, cy, L){
-  const pts = path(r, t, cx, cy, L, 70), top = [], bot = [];
-  for (let i = 0; i < pts.length; i++){
-    const p = pts[i], a = pts[Math.max(0, i - 1)], b = pts[Math.min(pts.length - 1, i + 1)];
-    let tx = b[0] - a[0], ty = b[1] - a[1]; const len = Math.hypot(tx, ty) || 1;
-    const nx = -ty / len, ny = tx / len;
-    const w = r.w * Math.pow(Math.sin(Math.PI * p[2]), 1.3) * (.5 + .5 * Math.sin(p[2] * 6 + t * r.s * 2 + r.p));
-    top.push([p[0] + nx * w / 2, p[1] + ny * w / 2]);
-    bot.push([p[0] - nx * w / 2, p[1] - ny * w / 2]);
-  }
-  const g = ctx.createLinearGradient(pts[0][0], pts[0][1], pts.at(-1)[0], pts.at(-1)[1]);
-  const mid = r.dark ? C.midD : C.midL, mid2 = r.dark ? C.m2D : C.m2L;
-  g.addColorStop(0, C.e0);
-  g.addColorStop(.22, C.e1);
-  g.addColorStop(.38, mid);
-  g.addColorStop(.47, C.wh);
-  g.addColorStop(.58, mid2);
-  g.addColorStop(.72, C.ice);
-  g.addColorStop(.85, C.e2);
-  g.addColorStop(1, C.e0);
-  ctx.beginPath();
-  top.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y));
-  for (let i = bot.length - 1; i >= 0; i--) ctx.lineTo(bot[i][0], bot[i][1]);
-  ctx.closePath(); ctx.fillStyle = g; ctx.globalAlpha = .5; ctx.fill();
-  // vores: brillantor i ombra
-  ctx.globalAlpha = .55; ctx.lineWidth = 1;
-  ctx.strokeStyle = C.top;
-  ctx.beginPath(); top.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.stroke();
-  ctx.strokeStyle = C.bot; ctx.lineWidth = .8;
-  ctx.beginPath(); bot.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.stroke();
-  ctx.globalAlpha = 1;
-}
-
-// --- cristalls angulosos + gràfics HUD (estètica Y2K chrome / vector shards) ---
-const SH = Array.from({ length: MOBILE ? 12 : 22 }, () => ({
-  a: rnd(0, Math.PI * 2), len: .15 + Math.pow(Math.random(), 1.6) * .7, wid: rnd(.014, .055),
-  r0: rnd(0, .03), p: rnd(0, 6), v: rnd(.15, .4), k: Math.random() < .25
-}));
-const BARS = Array.from({ length: 34 }, () => (Math.random() < .5 ? 1 : 2) + (Math.random() < .2 ? 2 : 0));
-function shard(cx, cy, s, t, R){
-  const a = s.a + Math.sin(t * .07 + s.p) * .05 + t * .004;
-  const len = R * s.len * (1 + .05 * Math.sin(t * s.v + s.p)), w = R * s.wid, r0 = R * s.r0;
-  const ca = Math.cos(a), sa = Math.sin(a), nx = -sa, ny = ca;
-  const bx = cx + ca * r0, by = cy + sa * r0, tx = cx + ca * len, ty = cy + sa * len;
-  const mx_ = bx + ca * len * .35, my_ = by + sa * len * .35;
-  ctx.beginPath(); ctx.moveTo(bx + nx * w, by + ny * w); ctx.lineTo(tx, ty); ctx.lineTo(mx_, my_); ctx.closePath();
-  ctx.fillStyle = C.sL; ctx.fill();
-  ctx.beginPath(); ctx.moveTo(bx - nx * w * .8, by - ny * w * .8); ctx.lineTo(tx, ty); ctx.lineTo(mx_, my_); ctx.closePath();
-  ctx.fillStyle = s.k ? C.sK : C.sD; ctx.fill();
-  ctx.beginPath(); ctx.moveTo(bx + nx * w, by + ny * w); ctx.lineTo(tx, ty); ctx.lineTo(bx - nx * w * .8, by - ny * w * .8);
-  ctx.strokeStyle = C.sE; ctx.lineWidth = .8; ctx.stroke();
-}
-function hudArt(t){
-  ctx.save();
-  ctx.strokeStyle = C.hud; ctx.fillStyle = C.hud; ctx.lineWidth = .8;
-  ctx.font = "9px 'JetBrains Mono', monospace";
-  if (!MOBILE){
-    // escala de rectangles
-    const sx = W * .62, sy = H * .05;
-    ctx.beginPath(); ctx.moveTo(sx, sy);
-    for (let i = 0; i < 6; i++){ ctx.lineTo(sx + (i + 1) * 30, sy + i * 20); ctx.lineTo(sx + (i + 1) * 30, sy + (i + 1) * 20); }
-    ctx.stroke();
-  }
-  ctx.globalAlpha = .4; ctx.beginPath(); ctx.moveTo(W * .04, H * .74); ctx.lineTo(W * .96, H * .74); ctx.moveTo(W * .3, 0); ctx.lineTo(W * .3, H); ctx.stroke();
-  ctx.restore();
-}
-
-// --- escena 3D de filferro: terra en perspectiva, torres de vidre, esfera cromada en gàbia ---
-const TOWERS = [[-7,13,2.2,9,2],[-4,10,1.6,6,1.6],[4.5,11,1.8,7.5,1.8],[7.5,14,2.4,10,2.2],[0,16,2,11,2]];
-// --- barres de so sobre l'horitzó ---
-// YouTube no deixa llegir l'àudio de la pàgina: les barres segueixen un anàlisi de la cançó fet abans (eq.bin: 32 bandes a 25 fps)
-// i s'alineen amb el temps de reproducció. Si eq.bin no es pot carregar, fan una simulació.
-let eqOn = false, eqLvl = 0, eqLast = 0, eqT0 = 0, eqP0 = 0, EQ = null, eqSm = [];
-function loadEq(id){
-  EQ = null;
-  if (CONFIG.music) return;
-  fetch(`eq/${id}.bin`).then(r => r.ok ? r.arrayBuffer() : Promise.reject()).then(buf => {
-    if (track() && track().id !== id) return;                       // ja ha canviat de cançó
-    const u = new Uint8Array(buf); EQ = { B: u[0], fps: u[1], d: u.subarray(2) }; EQ.n = Math.floor(EQ.d.length / EQ.B);
-  }).catch(() => {});
-}
-function eqPoll(now){
-  if (now - eqLast < 250) return; eqLast = now;
-  try{
-    if (useFile){ eqOn = !audio.paused && !audio.muted && CONFIG.volume > 0; eqT0 = audio.currentTime; }
-    else {
-      eqOn = !!(player && ytReady && player.getPlayerState && player.getPlayerState() === 1 && !muted && CONFIG.volume > 0);
-      if (eqOn && player.getCurrentTime) eqT0 = player.getCurrentTime();
-    }
-    eqP0 = now;
-  }catch(e){ eqOn = false; }
-}
-function eqBars(t, hy){
-  eqPoll(t * 1000);
-  eqLvl += ((eqOn ? 1 : 0) - eqLvl) * (eqOn ? .08 : .05);
-  const bw = MOBILE ? 4 : 5, gap = MOBILE ? 3 : 4, step = bw + gap, n = Math.floor(W / step);
-  const maxH = H * (MOBILE ? .08 : .12), c = (n - 1) / 2;
-  let f0 = 0, f1 = 0, fk = 0;
-  if (EQ){   // frame actual (interpolat entre dos) segons el temps de la cançó
-    const tt = ((eqT0 + (eqOn ? (t * 1000 - eqP0) / 1000 : 0)) * EQ.fps) % EQ.n;
-    f0 = Math.floor(tt); f1 = (f0 + 1) % EQ.n; fk = tt - f0;
-  }
-  ctx.fillStyle = C.hz;
-  for (let i = 0; i < n; i++){
-    let a;
-    if (EQ){   // greus a les vores, aguts cap al centre (el centre el tapa la targeta)
-      const bp = (1 - Math.abs(i - c) / c) * (EQ.B - 1), b0 = Math.floor(bp), b1 = Math.min(EQ.B - 1, b0 + 1), bk = bp - b0;
-      const g = (f, b) => EQ.d[f * EQ.B + b];
-      const v0 = g(f0, b0) * (1 - bk) + g(f0, b1) * bk, v1 = g(f1, b0) * (1 - bk) + g(f1, b1) * bk;
-      a = Math.pow((v0 * (1 - fk) + v1 * fk) / 255, 1.6);
-    } else {
-      const v = (Math.sin(t * 1.7 + i * .45) + Math.sin(t * 2.9 + i * .21 + 1.3) + Math.sin(t * .9 + i * .9)) / 3;
-      a = Math.max(0, .5 + .5 * v) * (.6 + .4 * (.5 + .5 * Math.sin(i * 12.9898)));
-    }
-    const prev = eqSm[i] || 0; a = eqSm[i] = prev + (a - prev) * (a > prev ? .6 : .18);   // puja ràpid, baixa suau
-    const h = 2 + maxH * eqLvl * a, x = i * step + (W - n * step) / 2;
-    ctx.globalAlpha = .55 + .4 * eqLvl;
-    ctx.fillRect(x, hy - 1 - h, bw, h);
-    ctx.globalAlpha = .14 * (.4 + eqLvl);                      // reflex suau a terra
-    ctx.fillRect(x, hy + 2, bw, h * .45);
-  }
-  ctx.globalAlpha = 1;
-}
-function scene3d(t){
-  const vpx = W * .5, hy = H * (MOBILE ? .62 : .6), f = H * .95, camH = 1.3;
-  const P = (X, Y, Z) => [vpx + X * f / Z, hy + (camH - Y) * f / Z];
-  // terra: degradat + línies
-  let g = ctx.createLinearGradient(0, hy, 0, H);
-  g.addColorStop(0, C.gw); g.addColorStop(1, C.e0);
-  ctx.fillStyle = g; ctx.fillRect(0, hy, W, H - hy);
-  g = ctx.createLinearGradient(0, hy, 0, H);
-  g.addColorStop(0, "rgba(0,0,0,0)"); g.addColorStop(1, C.gl);
-  ctx.save(); ctx.strokeStyle = g; ctx.lineWidth = .9;
-  const rows = MOBILE ? 12 : 18, off = REDUCED ? 0 : (t * .12) % 1;
-  for (let i = 0; i < rows; i++){
-    const u = ((i + off) / rows), y = hy + (H - hy) * Math.pow(u, 2.2);
-    ctx.globalAlpha = Math.min(1, u * 1.4);
-    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
-  }
-  ctx.globalAlpha = 1;
-  for (let j = -16; j <= 16; j++){
-    ctx.beginPath(); ctx.moveTo(vpx + j * 14, hy); ctx.lineTo(vpx + j * W * .13, H); ctx.stroke();
-  }
-  ctx.restore();
-  // torres de vidre (plans amb retícula)
-  for (const [X, Z, w, h, d] of TOWERS){
-    const x0 = X - w / 2, x1 = X + w / 2, z0 = Z - d / 2;
-    const a = P(x0, 0, z0), b = P(x1, 0, z0), c = P(x1, h, z0), e = P(x0, h, z0);
-    const side = X > 0 ? P(x0, 0, z0 + d) : P(x1, 0, z0 + d), sideT = X > 0 ? P(x0, h, z0 + d) : P(x1, h, z0 + d);
-    const gg = ctx.createLinearGradient(0, e[1], 0, a[1]);
-    gg.addColorStop(0, C.e0); gg.addColorStop(.7, C.gw); gg.addColorStop(1, C.gl);
-    ctx.fillStyle = gg;
-    ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.lineTo(c[0], c[1]); ctx.lineTo(e[0], e[1]); ctx.closePath(); ctx.fill();
-    ctx.strokeStyle = C.gx; ctx.lineWidth = .8; ctx.globalAlpha = .75;
-    ctx.beginPath(); ctx.moveTo(a[0], a[1]); ctx.lineTo(b[0], b[1]); ctx.lineTo(c[0], c[1]); ctx.lineTo(e[0], e[1]); ctx.closePath(); ctx.stroke();
-    ctx.globalAlpha = .38;
-    ctx.beginPath();
-    for (let k = 1; k < 6; k++){ const u = k / 6; ctx.moveTo(a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u); ctx.lineTo(e[0] + (c[0] - e[0]) * u, e[1] + (c[1] - e[1]) * u); }
-    for (let k = 1; k < 14; k++){ const u = k / 14; ctx.moveTo(a[0] + (e[0] - a[0]) * u, a[1] + (e[1] - a[1]) * u); ctx.lineTo(b[0] + (c[0] - b[0]) * u, b[1] + (c[1] - b[1]) * u); }
-    ctx.stroke();
-    // cara lateral
-    const sx = X > 0 ? a : b, sxT = X > 0 ? e : c;
-    ctx.globalAlpha = .55;
-    ctx.beginPath(); ctx.moveTo(sx[0], sx[1]); ctx.lineTo(side[0], side[1]); ctx.lineTo(sideT[0], sideT[1]); ctx.lineTo(sxT[0], sxT[1]); ctx.closePath(); ctx.stroke();
-    ctx.globalAlpha = 1;
-  }
-  // horitzó brillant + boira
-  const hg = ctx.createLinearGradient(0, hy - 60, 0, hy + 40);
-  hg.addColorStop(0, "rgba(0,0,0,0)"); hg.addColorStop(.6, C.gw); hg.addColorStop(1, "rgba(0,0,0,0)");
-  ctx.fillStyle = hg; ctx.fillRect(0, hy - 60, W, 100);
-  const lg = ctx.createLinearGradient(0, 0, W, 0);
-  lg.addColorStop(0, C.e0); lg.addColorStop(.25, C.hz); lg.addColorStop(.75, C.hz); lg.addColorStop(1, C.e0);
-  ctx.strokeStyle = lg; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.moveTo(0, hy); ctx.lineTo(W, hy); ctx.stroke();
-  eqBars(t, hy);
-}
-function sphereCage(t){
-  if (MOBILE) return;
-  const cx = W * .8, cy = H * .34, r = Math.min(W, H) * .105, R = r * 2.1;
-  // esfera cromada
-  const sg = ctx.createRadialGradient(cx - r * .35, cy - r * .4, r * .05, cx, cy, r);
-  sg.addColorStop(0, C.sp0); sg.addColorStop(.35, C.sp1); sg.addColorStop(1, C.sp2);
-  ctx.save(); ctx.globalAlpha = .95;
-  ctx.beginPath(); ctx.arc(cx, cy, r, 0, 7); ctx.fillStyle = sg; ctx.fill(); ctx.clip();
-  ctx.strokeStyle = C.top; ctx.lineWidth = .8; ctx.globalAlpha = .6;
-  for (let k = 0; k < 7; k++){      // reflexos de la gàbia a dins
-    const ph = t * .15 + k * .9;
-    ctx.beginPath(); ctx.ellipse(cx + Math.sin(ph) * r * .3, cy, r * (.25 + k * .13), r * .98, ph * .3, 0, 7); ctx.stroke();
-  }
-  ctx.restore();
-  ctx.strokeStyle = C.sE; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(cx, cy, r, 0, 7); ctx.stroke();
-  // gàbia de filferro al voltant
-  ctx.save(); ctx.strokeStyle = C.gx; ctx.lineWidth = .9;
-  for (let k = 0; k < 6; k++){
-    const a = t * .06 + k * Math.PI / 6;
-    ctx.globalAlpha = .55;
-    ctx.beginPath(); ctx.ellipse(cx, cy, R * Math.abs(Math.cos(a)) + 2, R, 0, 0, 7); ctx.stroke();
-  }
-  for (let k = -3; k <= 3; k++){
-    ctx.globalAlpha = .4;
-    ctx.beginPath(); ctx.ellipse(cx, cy + k * R * .26, R * Math.sqrt(1 - Math.pow(k * .26, 2)), R * .12, 0, 0, 7); ctx.stroke();
-  }
-  ctx.globalAlpha = .8; ctx.lineWidth = 2.2; ctx.strokeStyle = C.wh;
-  ctx.beginPath(); ctx.arc(cx, cy, R * 1.25, -2.6 + Math.sin(t * .1) * .1, -.4); ctx.stroke();
-  ctx.restore();
-}
 
 let frameN = 0, labCovers = false;
 // --- fons ASCII: ones de xarxa que es mouen soles i reaccionen al ratolí ---
@@ -1355,12 +785,10 @@ function asciiDraw(t){
     const v = top < innerHeight;
     if (v !== visible || !sync.done){ visible = v; sync.done = true; if (window.floraBg) v ? floraBg.resume() : floraBg.pause(); }
     document.body.classList.toggle("scrolled", scrollY > 40);
-    setDuck(top < innerHeight * .5 ? .13 : 1);
   };
   addEventListener("scroll", sync, { passive: true }); addEventListener("resize", sync); addEventListener("load", sync); sync();
   const goTo = y => { snapping = true; scrollTo({ top: y, behavior: REDUCED ? "auto" : "smooth" }); setTimeout(() => { snapping = false; }, 850); };
   const jumpTo = y => scrollTo({ top: y, behavior: "instant" });
-  $("barLogo").addEventListener("click", e => { e.preventDefault(); goTo(0); });
   $("scrollhint").addEventListener("click", () => goTo(labSec.offsetTop));
   // entre la principal i el lab no es pot quedar a mitges: sempre salta de l'una a l'altre
   // (rodeta/trackpad: un sol gest; tàctil, teclat i barra de scroll: en deixar anar, s'acaba el tram segons la direcció)
@@ -1382,8 +810,7 @@ function asciiDraw(t){
   addEventListener("touchstart", () => { fromLab = scrollY > labSec.offsetTop + 4; }, { passive: true });
   addEventListener("keydown", () => { fromLab = scrollY > labSec.offsetTop + 4; });
   addEventListener("wheel", e => {
-    if (!body.classList.contains("entered") || e.ctrlKey) return;
-    if (e.target.closest && e.target.closest("#bar")) return;
+    if (e.ctrlKey) return;
     if (snapping){ e.preventDefault(); return; }
     const lt = labSec.offsetTop, y = scrollY, now = performance.now();
     if (lt > innerHeight * 1.2 && y < lt) return;   // portada més alta que la finestra (mòbil): scroll lliure
@@ -1406,15 +833,13 @@ function asciiDraw(t){
     if (fromLab && !snapping && scrollY < labSec.offsetTop - 1){ jumpTo(labSec.offsetTop); return; }   // tàctil/teclat: també s'atura al cim del lab
     clearTimeout(settleT);
     settleT = setTimeout(() => {
-      if (snapping || !body.classList.contains("entered")) return;
+      if (snapping) return;
       const lt = labSec.offsetTop;
       if (lt <= innerHeight * 1.2 && scrollY > 6 && scrollY < lt - 6) goTo(dir > 0 ? lt : 0);
     }, 120);
   }, { passive: true });
   // enllaç directe al lab (iuer0.com/#lab o iuer0.com/lab): sense pantalla d'entrada
   if (location.hash.length > 1){
-    $("enter").classList.add("hidden"); $("wrap").classList.add("show");
-    document.body.classList.add("entered"); terminal(CONFIG.terminal);
     addEventListener("load", () => { const h = location.hash.slice(1); if (h === "lab" || ["vectorheart","kde-theme","raulette"].includes(h)) labSec.scrollIntoView({ behavior: "instant" }); sync(); });
   }
 }
