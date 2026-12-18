@@ -143,9 +143,8 @@
   #kvCommit span{flex:none;color:var(--muted)}
   .kv dd a{color:inherit;text-decoration:underline;text-decoration-color:var(--blue);text-underline-offset:3px}
   .kv dd a:hover{color:var(--blue)}
-  .typed{font-family:var(--mono);font-size:.8rem;margin-top:4px;min-height:2.9em;line-height:1.45}
-  .typed .pr{color:var(--blue)}
-  .typed .out{color:var(--ink)}
+  .kofi{display:inline-block;margin-top:16px;line-height:0}
+  .kofi img{display:block;height:30px;width:auto}
   .cursor{display:inline-block;width:.5em;height:1em;background:var(--blue);vertical-align:-2px;margin-left:2px;
     animation:blink 1s steps(1) infinite}
   @keyframes blink{50%{opacity:0}}
@@ -276,7 +275,6 @@
     .wrap{opacity:1;transform:none}
   }
   @media (max-width:380px){
-    .typed{font-size:.74rem}
     .title{font-size:2.2rem}
     .avatar{width:84px;height:84px}
     .card{--px:16px;padding:0 var(--px) 14px}
@@ -319,7 +317,7 @@
         </div>
       </div>
       <dl class="kv" id="kv"></dl>
-      <p class="typed"><span id="typed"></span><span class="cursor"></span></p>
+      <a class="kofi" href="https://ko-fi.com/K8L129VI21" target="_blank" rel="noopener"><img src="https://ko-fi.com/img/githubbutton_sm.svg" alt="Support me on Ko-fi"></a>
       <div class="activity" id="activity"></div>
     </main>
     <section class="gp ghl">
@@ -441,14 +439,10 @@
   .site a:hover{color:var(--blue)}
   .priv{font-family:var(--mono);font-size:.72rem;color:var(--muted)}
   @media (hover:hover){.links a:hover{background:var(--blue);border-color:var(--blue);color:#fff;transform:translate(-2px,-2px);box-shadow:3px 3px 0 var(--ink)}}
-  .support{margin-top:56px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-family:var(--mono);font-size:.72rem;color:var(--muted)}
   .side-art{display:none;margin:8px 0 0;font-family:var(--mono);font-size:.64rem;line-height:1.15;color:var(--ink);opacity:.85;
     white-space:pre;user-select:none;overflow:hidden}
   .side-art b{font-weight:400;color:var(--blue)}
   @media (min-width:1000px) and (min-height:1000px){.side-art{display:block}}
-  .support-side{margin-top:6px;flex-direction:column;align-items:flex-start;gap:8px}
-  .support-bottom{display:none}
-  .support img{display:block;height:28px;width:auto}
   /* avís groc de "en desenvolupament" */
   .devnote{--warn:#f5c518;display:flex;gap:12px;align-items:flex-start;margin:0;padding:11px 14px;font-family:var(--mono);font-size:.72rem;line-height:1.6;
     color:var(--ink);background:color-mix(in srgb,var(--warn) 16%,transparent);border:1px solid color-mix(in srgb,var(--warn) 70%,transparent);border-left-width:4px}
@@ -490,14 +484,13 @@
   .tl dt{font-family:var(--mono);font-size:.72rem;color:var(--ink)}
   @media (max-width:900px){.blocks{grid-template-columns:1fr}.blk.l{border-right:0}.kv div{grid-template-columns:1fr;gap:2px}}
 
-  .support+footer{margin-top:28px}
   .ground{margin-top:90px;font-family:var(--mono);font-size:.64rem;line-height:1;color:var(--blue);opacity:.7;white-space:pre;overflow:hidden;user-select:none}
   .ground i{font-style:normal;color:var(--ink)}
   .ground+footer{margin-top:0}
   footer{margin-top:110px;padding-top:14px;border-top:1px dashed var(--ink);display:flex;justify-content:space-between;
     font-family:var(--mono);font-size:.66rem;color:var(--muted)}
 
-  @media (max-width:999px){.support-side{display:none}.support-bottom{display:flex}.lab{grid-template-columns:1fr;gap:28px;padding-top:40px}.idx{flex-direction:row;flex-wrap:wrap;gap:4px 18px;border-left:0}.idx a{border-left:0;border-bottom:2px solid transparent;padding:6px 0;margin:0}.idx a.on{border-bottom-color:var(--blue)}}
+  @media (max-width:999px){.lab{grid-template-columns:1fr;gap:28px;padding-top:40px}.idx{flex-direction:row;flex-wrap:wrap;gap:4px 18px;border-left:0}.idx a{border-left:0;border-bottom:2px solid transparent;padding:6px 0;margin:0}.idx a.on{border-bottom-color:var(--blue)}}
   @media (max-width:760px){
     .slide{grid-template-columns:1fr}.media{border-right:0;border-bottom:1px dashed var(--ink)}.info{padding:22px 18px}
   }
@@ -521,7 +514,6 @@
       </div>
       <div class="devnote" role="note"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><polygon fill="currentColor" points="20.9,9.1 18.1,11.9 12.1,5.9 14.9,3.1"/><g fill="none" stroke="currentColor" stroke-linecap="round"><path d="M5.5 20.5 L15.6 10.4" stroke-width="2.4"/><path d="M9.3 9.3 L19.2 19.2" stroke-width="2.6"/><path d="M6.44 3.85 A3.2 3.2 0 1 1 3.85 6.44" stroke-width="2.6" stroke-linecap="butt"/></g></svg><div><b>Under construction</b>This page is not in its final version yet.</div></div>
       <nav class="idx" id="idx" aria-label="projects"></nav>
-      <div class="support support-side"><span>// like what I do? you can support me</span><a href="https://ko-fi.com/K8L129VI21" target="_blank" rel="noopener"><img src="https://ko-fi.com/img/githubbutton_sm.svg" alt="Support me on Ko-fi"></a></div>
       <pre class="side-art" aria-hidden="true">  -%@@@*       :-====-:
   #@@@@@-   -*@@@@@@@@@@#=
    +*#*-  :#@@@@@@@@@@@@@@%-
@@ -540,7 +532,6 @@
     <main class="main">
       <div id="sections"></div>
       <p class="more">&gt; more soon_</p>
-      <div class="support support-bottom"><span>// like what I do? you can support me</span><a href="https://ko-fi.com/K8L129VI21" target="_blank" rel="noopener"><img src="https://ko-fi.com/img/githubbutton_sm.svg" alt="Support me on Ko-fi"></a></div>
     </main>
   </div>
 
@@ -556,7 +547,6 @@ const CONFIG = {
   avatar: AVATAR_DATA,
   avatarNight: "avatar-night.jpg",      // la pfp va dins del fitxer (base64), no cal cap altre arxiu     // la teva pfp (mateixa carpeta que l'index.html)
   lang: "cat / es / en",      // línia sota "IT Student"
-  terminal: { prompt: "root@iuer0:~#", cmd: "# there's no place like 127.0.0.1", out: "" },   // la línia animada sota "IT Student"
   info: [["studying", "CFGM · SMX"], ["now", "systemd & boot process"], ["terminal", "kitty"], ["desktop", "Arch · Hyprland"]],   // files fixes del bloc de la targeta (després hi va commit, en directe; l'hora i l'estat van a la capçalera)
   tz: "Europe/Madrid",
   discordId: "620169027612049409",            // la teva ID de Discord (via Lanyard) per l'estat en directe
@@ -673,40 +663,9 @@ function clouds(el, n){
 
 
 
-// --- terminal animat: escriu l'ordre, la "executa" i l'eixida es descodifica ---
-function terminal(t){
-  const el = $("typed"), still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const GL = "01#$%&*+<>/\\|~";
-  const draw = (cmd, out) => {
-    el.innerHTML = '<span class="pr">' + t.prompt + '</span> ' + cmd + (!out ? "" : '<br><span class="out">' + out + '</span>');
-  };
-  if (still){ draw(t.cmd, t.out); return; }
-  (function run(){
-    let i = 0;
-    (function type(){
-      draw(t.cmd.slice(0, i), null);
-      if (i++ < t.cmd.length) return setTimeout(type, 90 + Math.random() * 70);
-      setTimeout(() => {                 // "Enter": l'eixida apareix escrambada i es resol lletra a lletra
-        let k = 0;
-        (function decode(){
-          const done = Math.floor(k / 3);
-          let o = t.out.slice(0, done);
-          for (let n = done; n < t.out.length; n++) o += GL[Math.floor(Math.random() * GL.length)];
-          draw(t.cmd, o);
-          if (done < t.out.length){ k++; setTimeout(decode, 45); }
-          else setTimeout(() => {         // pausa, esborra l'eixida i l'ordre i torna a començar
-            let d = t.cmd.length;
-            (function wipe(){ draw(t.cmd.slice(0, d), null); if (d-- > 0) setTimeout(wipe, 40); else setTimeout(run, 500); })();
-          }, 3200);
-        })();
-      }, 450);
-    })();
-  })();
-}
-
-// --- portada: entra directament i arrenca el terminal ---
+// --- portada: entra directament ---
 let spot = null;   // marques de temps de Spotify (Lanyard)
-$("wrap").classList.add("show"); terminal(CONFIG.terminal);
+$("wrap").classList.add("show");
 
 $("cstatus").textContent = CONFIG.lang;
 $("kv").innerHTML = CONFIG.info.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")
