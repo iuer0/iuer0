@@ -98,8 +98,6 @@
   .card{width:min(410px,90vw);padding:0 22px 16px;position:relative;
     background:var(--card);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
     border:1px solid var(--ink)}
-  .chead{display:flex;justify-content:flex-start;align-items:center;margin:0 -22px 20px;padding:11px 22px;border-bottom:1px dashed var(--ink);
-    font-family:var(--mono);font-size:.62rem;letter-spacing:.1em;color:var(--muted)}
   .top{display:flex;gap:16px;align-items:flex-end}
   .avatar{width:108px;height:108px;flex:none;position:relative;border:1px solid var(--ink);background:var(--solid)}
   .avatar img{width:100%;height:100%;object-fit:cover;display:block}
@@ -167,8 +165,6 @@
   .links a:active{background:var(--blue);border-color:var(--blue);color:#fff}
   .links a{-webkit-tap-highlight-color:transparent}
 
-  .foot{display:flex;justify-content:space-between;align-items:center;margin:16px -22px 0;padding:11px 22px 0;border-top:1px dashed var(--ink);
-    font-family:var(--mono);font-size:.58rem;color:var(--muted)}
 
   /* cursor de HUD (només amb ratolí); amb vora blanca perquè es vegi sobre qualsevol fons */
   @media (hover:hover) and (pointer:fine){
@@ -251,7 +247,6 @@
       <nav class="links hbtns" id="links"></nav>
     </section>
     <main class="card">
-      <div class="chead"><span>// profile</span></div>
       <div class="top">
         <div class="avatar" id="avatar"></div>
         <div class="ident">
@@ -266,7 +261,6 @@
       <div class="tags" id="tags"></div>
       <p class="typed"><span id="typed"></span><span class="cursor"></span></p>
       <div class="activity" id="activity"></div>
-      <div class="foot"><span>© 2026 iuer0</span></div>
     </main>
   </div>
 
