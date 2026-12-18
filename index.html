@@ -727,66 +727,156 @@ let frameN = 0, labCovers = false;
 const RAMP = " .:-=+*#%@";
 let aLast = 0, aInk = [193, 60, 88], aCol = 0;
 const rgb = v => { v = String(v).trim(); let m = v.match(/^#([\da-f]{6})$/i); if (m) return [0, 2, 4].map(i => parseInt(m[1].substr(i, 2), 16)); m = v.match(/[\d.]+/g); return m && m.length >= 3 ? m.slice(0, 3).map(Number) : [193, 60, 88]; };
-const hsh = (x, y) => { let h = (x * 374761393 + y * 668265263) | 0; h = (h ^ (h >>> 13)) * 1274126177 | 0; return ((h ^ (h >>> 16)) >>> 0) / 4294967295; };
+const hsh = (x, y) => { let h = (Math.floor(x) * 374761393 + Math.floor(y) * 668265263) | 0; h = (h ^ (h >>> 13)) * 1274126177 | 0; return ((h ^ (h >>> 16)) >>> 0) / 4294967295; };
+const sm = t => t * t * (3 - 2 * t);
+const vn = (x, y) => { const xi = Math.floor(x), yi = Math.floor(y), fx = sm(x - xi), fy = sm(y - yi);
+  return (hsh(xi, yi) * (1 - fx) + hsh(xi + 1, yi) * fx) * (1 - fy) + (hsh(xi, yi + 1) * (1 - fx) + hsh(xi + 1, yi + 1) * fx) * fy; };
+const fbm = (x, y, o = 4) => { let v = 0, a = .5, f = 1; for (let i = 0; i < o; i++){ v += a * vn(x * f, y * f); a *= .5; f *= 2.03; } return v; };
 let aInk2 = [242, 230, 232];
-// paisatge ASCII: cel amb estrelles i lluna, núvols que passen, tres línies de muntanyes i herba que es belluga amb el vent
+let aStat = null, aKey = "", aStars = [], aTops = [], aDim = null;
+const A_RAMP = " .'`,:;-~=+*xX#%@";
+// paisatge ASCII d'alt detall: la part fixa (muntanyes, pins, via làctia) es pinta una vegada en un canvas a part;
+// cada fotograma només s'animen estrelles, núvols, lluna, ocells, estrella fugaç i herba
 function asciiDraw(t){
-  const CW = MOBILE ? 11 : 10, CH = MOBILE ? 17 : 16;
+  const CW = MOBILE ? 7 : 6, CH = MOBILE ? 12 : 11, FS = MOBILE ? 11 : 10;
   const cols = Math.ceil(W / CW), rows = Math.ceil(H / CH);
-  if (t - aCol > .4){
+  if (t - aCol > .5){
     const cs = getComputedStyle(document.documentElement);
     aInk = rgb(cs.getPropertyValue("--blue")); aInk2 = rgb(cs.getPropertyValue("--ink")); aCol = t;
   }
+  const font = `${FS}px "JetBrains Mono",ui-monospace,monospace`;
+  const left = x => W > 900 ? .4 + .6 * Math.max(0, Math.min(1, (x / cols - .2) / .35)) : .3;   // darrere del text, més suau (al mòbil el text ocupa tota la pantalla)
+  const cl = [aInk, aInk2];
+  const flush = (c2, B) => {
+    for (const [k, arr] of B){
+      const c = cl[k >> 6], a = ((k & 63) / 40);
+      c2.fillStyle = `rgba(${c[0]|0},${c[1]|0},${c[2]|0},${Math.min(1, a).toFixed(3)})`;
+      for (let i = 0; i < arr.length; i += 3) c2.fillText(arr[i], arr[i + 1], arr[i + 2]);
+    }
+  };
+  const mk = () => { const B = new Map(); return { B, put(ch, x, y, c, a){
+    if (a <= .03) return; const q = Math.min(40, Math.round(a * 40)), k = c * 64 + q;
+    let l = B.get(k); if (!l) B.set(k, l = []); l.push(ch, x * CW, y * CH); } }; };
+
+  // ---------- capa fixa ----------
+  const key = cols + "x" + rows + aInk.join(",");
+  if (key !== aKey){
+    aKey = key;
+    if (!aStat) aStat = document.createElement("canvas");
+    const dpr = cv.width / W;
+    aStat.width = cv.width; aStat.height = cv.height;
+    const c2 = aStat.getContext("2d"); c2.setTransform(dpr, 0, 0, dpr, 0, 0); c2.font = font; c2.textBaseline = "top";
+    const S = mk(), put = S.put;
+    // via làctia: una banda diagonal de pols d'estrelles
+    for (let y = 0; y < rows * .62; y++) for (let x = 0; x < cols; x++){
+      const u = (x / cols) * 1.6 - (y / rows) * .9, d = Math.abs(u - .55);
+      if (d > .17) continue;
+      const n = fbm(x * .06, y * .09 + 3, 4), dens = (1 - d / .17) * n;
+      if (dens > .22 && hsh(x, y + 9) < dens * 1.1) put(dens > .5 ? ":" : ".", x, y, 1, Math.min(.5, dens * .55) * left(x));
+    }
+    // estrelles (posicions fixes, titil·len a part)
+    aStars = [];
+    for (let y = 0; y < rows * .7; y++) for (let x = 0; x < cols; x++){ const h = hsh(x * 3 + 1, y * 5 + 2); if (h > .9935) aStars.push([x, y, h]); }
+    // muntanyes: 4 capes amb soroll fractal, llum de la lluna per la dreta, neu als cims, i pins a les dues més properes
+    const LAY = [
+      { b: .6, amp: 9, sc: .03, sd: 1, dens: .62, al: .62 },
+      { b: .68, amp: 8, sc: .045, sd: 7, dens: .7, al: .74 },
+      { b: .77, amp: 6, sc: .06, sd: 13, dens: .78, al: .86 },
+      { b: .88, amp: 4, sc: .08, sd: 21, dens: .88, al: 1 }
+    ];
+    aTops = LAY.map(L => { const a = new Float32Array(cols + 2); for (let x = 0; x < cols + 2; x++) a[x] = rows * L.b + (fbm(x * L.sc + L.sd, L.sd, 5) - .5) * 2 * L.amp * 1.6; return a; });
+    for (let li = 0; li < LAY.length; li++){
+      const L = LAY[li], top = aTops[li];
+      for (let x = 0; x < cols; x++){
+        const sl = (top[x + 1] - top[Math.max(0, x - 1)]) / 2, lit = Math.max(0, Math.min(1, .5 + sl * .6));
+        const y0 = Math.floor(top[x]), yEnd = li < 3 ? Math.min(rows, Math.ceil(aTops[li + 1][x]) + 2) : rows;
+        const peak = top[x] < top[Math.max(0, x - 1)] && top[x] <= top[x + 1];
+        for (let y = y0; y < yEnd; y++){
+          const dep = y - y0, fine = fbm(x * .35, y * .5 + L.sd, 3);
+          if (dep === 0){
+            put(peak ? "^" : sl < -.6 ? "/" : sl > .6 ? "\\" : sl < -.2 ? "." : sl > .2 ? "," : "_", x, y, 1, (.45 + .55 * lit) * L.al * left(x) * 1.15);
+            continue;
+          }
+          const snow = li < 2 && top[x] < rows * (.5 + li * .08) && dep < 3 + fine * 3;
+          let d = L.dens * (.35 + .65 * lit) * Math.max(.25, 1 - dep * .05) + (fine - .5) * .5;
+          if (snow){ put(dep < 2 ? "*" : "+", x, y, 1, (.35 + .4 * lit) * L.al * left(x)); continue; }
+          const i = Math.max(0, Math.min(A_RAMP.length - 1, Math.floor(d * A_RAMP.length)));
+          if (i > 0) put(A_RAMP[i], x, y, 0, L.al * (.5 + .5 * Math.min(1, d + .3)) * left(x));
+        }
+        // pins
+        if (li >= 2 && hsh(x, li + 31) < (li === 3 ? .16 : .07)){
+          const hh = 2 + Math.floor(hsh(x, 77) * (li === 3 ? 4 : 2));
+          for (let k = 0; k < hh; k++){
+            const w = Math.floor(k * .45), yy = y0 - hh + k;
+            if (yy < 0) continue;
+            for (let q = -w; q <= w; q++){
+              const ch = q === -w ? "/" : q === w ? "\\" : (k % 2 ? "#" : "%");
+              put(k === 0 ? "A" : ch, x + q, yy, 0, L.al * (.7 + .3 * (q > 0 ? 1 : 0)) * left(x + q));
+            }
+          }
+        }
+      }
+    }
+    // boira entre capes
+    for (let li = 0; li < 3; li++) for (let x = 0; x < cols; x++){
+      const y = Math.floor(aTops[li + 1][x]) - 1; if (y < 0) continue;
+      if (hsh(x, li + 55) < .6) put(".", x, y, 1, .14 * left(x));
+    }
+    c2.clearRect(0, 0, W, H); flush(c2, S.B);
+  }
   ctx.clearRect(0, 0, W, H);
-  ctx.font = `${CH - 3}px "JetBrains Mono",ui-monospace,monospace`; ctx.textBaseline = "top";
-  const B = new Map();                                   // agrupa per color/alfa: menys canvis d'estil
-  const put = (ch, x, y, c, a) => {
-    if (a <= .02) return;
-    const q = Math.min(11, Math.round(a * 12)), k = c * 16 + q;
-    let l = B.get(k); if (!l) B.set(k, l = []);
-    l.push(ch, x * CW, y * CH);
-  };
-  const px = (tmx + .5) * cols, wide = W > 900;
-  const left = x => wide ? .45 + .55 * Math.max(0, Math.min(1, (x / cols - .2) / .35)) : .55;   // darrere del text, més suau
-  const ridge = (x, base, a1, a2, a3, sd) => {
-    const u = x + px * .02 * sd;
-    return rows * base + Math.sin(u * .045 + sd) * a1 + Math.sin(u * .11 + sd * 2.3) * a2 + Math.sin(u * .27 + sd * 4.1) * a3;
-  };
-  const layers = [
-    { base: .62, a: [5, 2, .6], sd: 1.2, al: .4, c: 0, fill: ":." },
-    { base: .74, a: [4, 2.2, .8], sd: 3.4, al: .58, c: 0, fill: "+:" },
-    { base: .87, a: [3, 1.6, .7], sd: 5.9, al: .8, c: 0, fill: "#%" }
-  ];
-  const tops = layers.map(L => { const a = new Float32Array(cols); for (let x = 0; x < cols; x++) a[x] = ridge(x, L.base, L.a[0], L.a[1], L.a[2], L.sd); return a; });
-  // cel: estrelles que titil·len
-  const mxs = cols * .8 - tmx * 3, mys = rows * .2, R = Math.min(cols * .08, rows * .17);
-  for (let y = 0; y < rows * .7; y++){
-    for (let x = 0; x < cols; x++){
-      if (y >= tops[0][x] - 1) break;
-      const dx = x - mxs, dy = (y - mys) * 1.9, d = Math.sqrt(dx * dx + dy * dy);
-      if (d < R * 1.9) continue;   // la lluna i el seu halo es pinten a part
-      const h = hsh(x, y);
-      if (h > .985 && Math.abs(x - px) < cols){
-        const tw = .5 + .5 * Math.sin(t * (.8 + h * 3) + h * 99);
-        put(h > .995 ? "*" : h > .99 ? "+" : ".", x, y, 1, left(x) * (.3 + .6 * tw));
+  ctx.drawImage(aStat, 0, 0, W, H);
+  ctx.font = font; ctx.textBaseline = "top";
+
+  // ---------- capa animada ----------
+  const D = mk(), put = D.put;
+  const px = (tmx + .5) * cols;
+  for (const [x, y, h] of aStars){
+    if (y >= aTops[0][Math.min(cols, x)] - 1) continue;
+    const tw = .5 + .5 * Math.sin(t * (.8 + h * 3) + h * 99), big = h > .9975;
+    put(big ? "*" : h > .996 ? "+" : ".", x, y, 1, left(x) * (.28 + .62 * tw) * (big ? 1.1 : 1) * (1 + Math.max(0, 1 - Math.abs(x - px) / 25) * .5));
+  }
+  // lluna
+  const mxs = cols * .8 - tmx * 4, mys = rows * .2, R = Math.min(cols * .07, rows * .17), asp = CH / CW;
+  {
+    const RM = " .,:;-=+*%#@", breathe = .85 + .15 * Math.sin(t * .5), LX = -.5, LY = -.45, LZ = .74;
+    const CR = [[-.35,-.25,.2],[.3,.15,.26],[.05,.55,.14],[-.55,.3,.12],[.5,-.45,.13],[-.1,-.05,.09],[.62,.5,.1],[-.25,.7,.08],[.15,-.6,.07],[-.7,-.05,.07],[.7,.1,.06],[.35,.72,.07],[-.05,.3,.05],[.45,.4,.05]];
+    const rm = R * 1.1, x0 = Math.floor(mxs - rm * 2.1), x1 = Math.ceil(mxs + rm * 2.1), y0 = Math.floor(mys - rm * 2.1 / asp), y1 = Math.ceil(mys + rm * 2.1 / asp);
+    for (let y = Math.max(0, y0); y <= y1; y++){
+      for (let x = Math.max(0, x0); x <= Math.min(cols - 1, x1); x++){
+        const u = (x - mxs) / rm, v = (y - mys) * asp / rm, r2 = u * u + v * v;
+        if (r2 <= 1){
+          const nz = Math.sqrt(1 - r2);
+          let b = Math.max(0, u * LX + v * LY + nz * LZ);
+          b = Math.pow(b, .8) * (.8 + .2 * Math.sin(u * 3.1 + 1.2) * Math.cos(v * 2.6 - .4) + (fbm(u * 3 + 5, v * 3 + 5, 3) - .5) * .5);
+          for (const c of CR){
+            const d = Math.hypot(u - c[0], v - c[1]);
+            if (d < c[2]) b *= .6 + .28 * (d / c[2]); else if (d < c[2] * 1.2) b *= 1.25;
+          }
+          b = Math.min(1, b * 1.55 + (hsh(x, y) - .5) * .05);
+          const idx = Math.round(b * (RM.length - 1));
+          if (idx > 0) put(RM[idx], x, y, 1, .35 + .75 * b);
+        } else {
+          const d = Math.sqrt(r2);
+          if (d < 2.1){ const g = Math.pow(1 - (d - 1) / 1.1, 2.4) * breathe; if (hsh(x, y + 3) < .3 + g) put(g > .5 ? ":" : g > .2 ? "." : "'", x, y, 1, .5 * g * left(x)); }
+        }
       }
     }
   }
-  // núvols: cúmuls fets de bombolles, base plana, il·luminats per dalt (la lluna)
+  // núvols: cúmuls de molts bombolles amb textura i base plana
   const CLOUDS = [
-    { y: .13, sp: .5, w: 30, h: 3.6, sd: 2.1, al: .42 },
-    { y: .24, sp: .3, w: 40, h: 4.4, sd: 7.7, al: .36 },
-    { y: .35, sp: .18, w: 24, h: 3, sd: 4.4, al: .24 },
-    { y: .08, sp: .2, w: 20, h: 2.4, sd: 9.3, al: .22 }
+    { y: .13, sp: .5, w: 70, h: 8, sd: 2.1, al: .5 },
+    { y: .25, sp: .3, w: 90, h: 10, sd: 7.7, al: .42 },
+    { y: .36, sp: .17, w: 56, h: 7, sd: 4.4, al: .28 },
+    { y: .08, sp: .2, w: 46, h: 5, sd: 9.3, al: .26 }
   ];
-  const RAMPC = " .:-=+*#";
+  const RC = " .:-=+*#%";
   for (const C of CLOUDS){
-    const span = cols + C.w * 1.6, off = ((C.x0 !== undefined ? C.x0 : (C.x0 = C.sd * 13 % span)) + t * C.sp * 2.2) % span - C.w * .8;
-    const base = rows * C.y, bl = [];
-    const nb = 6;
+    const span = cols + C.w * 1.6, off = ((C.x0 !== undefined ? C.x0 : (C.x0 = (C.sd * 31) % span)) + t * C.sp * 3.2) % span - C.w * .8;
+    const base = rows * C.y, bl = [], nb = 10;
     for (let k = 0; k < nb; k++){
       const f = k / (nb - 1), hs = hsh(k, Math.floor(C.sd * 10));
-      bl.push({ cx: C.w * (.08 + .84 * f), cy: base - C.h * (Math.sin(f * Math.PI) * .5 + hs * .25), rx: C.w * (.16 + hs * .1), ry: C.h * (.45 + hs * .3) });
+      bl.push({ cx: C.w * (.06 + .88 * f), cy: base - C.h * (Math.sin(f * Math.PI) * .45 + hs * .3), rx: C.w * (.1 + hs * .09), ry: C.h * (.4 + hs * .3) });
     }
     for (let y = Math.floor(base - C.h * 1.6); y <= Math.ceil(base); y++){
       if (y < 0 || y >= rows) continue;
@@ -794,78 +884,38 @@ function asciiDraw(t){
         const x = Math.floor(off + xx); if (x < 0 || x >= cols) continue;
         let dn = 0;
         for (const b of bl){ const dx = (xx - b.cx) / b.rx, dy = (y - b.cy) / b.ry, q = dx * dx + dy * dy; if (q < 1) dn += (1 - q) * (1 - q); }
-        if (y > base - .5) dn *= .5;                                  // base plana i fosca
-        if (dn < .12) continue;
-        const top = Math.max(0, Math.min(1, 1 - (y - (base - C.h * 1.4)) / (C.h * 1.4)));   // 1 = dalt del núvol
-        const lum = Math.min(1, dn * .7 + top * .45) + (hsh(x, y) - .5) * .12;
-        const ch = RAMPC[Math.max(1, Math.min(RAMPC.length - 1, Math.round(lum * (RAMPC.length - 1))))];
-        put(ch, x, y, 1, C.al * (.4 + .6 * lum) * left(x));
+        dn += (fbm(xx * .25 + C.sd, y * .35 + t * .03, 3) - .5) * .35 * (dn > 0 ? 1 : 0);
+        if (y > base - 1) dn *= .5;
+        if (dn < .1) continue;
+        const top = Math.max(0, Math.min(1, 1 - (y - (base - C.h * 1.4)) / (C.h * 1.4)));
+        const lum = Math.min(1, dn * .65 + top * .5);
+        put(RC[Math.max(1, Math.min(RC.length - 1, Math.round(lum * (RC.length - 1))))], x, y, 1, C.al * (.35 + .65 * lum) * left(x));
       }
     }
   }
-  // lluna: esfera il·luminada des de dalt a l'esquerra, amb mars, cràters i un halo que respira
-  {
-    const RAMPM = " .,:;-=+*%#@", rm = R * 1.12, breathe = .85 + .15 * Math.sin(t * .5);
-    const LX = -.5, LY = -.45, LZ = .74;
-    const CR = [[-.35,-.25,.2],[.3,.15,.26],[.05,.55,.14],[-.55,.3,.12],[.5,-.45,.13],[-.1,-.05,.09],[.62,.5,.1],[-.25,.7,.08]];
-    const x0 = Math.floor(mxs - rm * 2.2), x1 = Math.ceil(mxs + rm * 2.2), y0 = Math.floor(mys - rm * 1.3), y1 = Math.ceil(mys + rm * 1.3);
-    for (let y = Math.max(0, y0); y <= y1; y++){
-      for (let x = Math.max(0, x0); x <= Math.min(cols - 1, x1); x++){
-        const u = (x - mxs) / rm, v = (y - mys) * 1.9 / rm, r2 = u * u + v * v;
-        if (r2 <= 1){
-          const nz = Math.sqrt(1 - r2);
-          let b = Math.max(0, u * LX + v * LY + nz * LZ);            // llum difusa
-          b = Math.pow(b, .8) * (.78 + .22 * Math.sin(u * 3.1 + 1.2) * Math.cos(v * 2.6 - .4));   // mars (zones fosques)
-          for (const c of CR){
-            const d = Math.hypot(u - c[0], v - c[1]);
-            if (d < c[2]) b *= .62 + .25 * (d / c[2]);               // interior del cràter
-            else if (d < c[2] * 1.22) b *= 1.22;                      // vora il·luminada
-          }
-          b = Math.min(1, b * 1.55 + (hsh(x, y) - .5) * .05);
-          const idx = Math.max(0, Math.min(RAMPM.length - 1, Math.round(b * (RAMPM.length - 1))));
-          if (idx > 0) put(RAMPM[idx], x, y, 1, .35 + .75 * b);
-        } else {
-          const d = Math.sqrt(r2);
-          if (d < 1.9){ const g = Math.pow(1 - (d - 1) / .9, 2.4) * breathe; const ch = g > .5 ? ":" : g > .2 ? "." : "'"; if (hsh(x, y) < .35 + g) put(ch, x, y, 1, .5 * g * left(x)); }
-        }
-      }
-    }
+  // ocells (3) i una estrella fugaç de tant en tant
+  for (let k = 0; k < 3; k++){
+    const bx = ((t * (1.6 + k * .5) + k * 47) % (cols + 20)) - 10, by = rows * (.3 + k * .045) + Math.sin(t * .5 + k * 2) * 3;
+    const f = Math.sin(t * (5 + k) + k) > 0;
+    put(f ? "v" : "^", bx, by, 1, .6 * left(bx)); put(f ? "~" : "-", bx - 1, by - (f ? 0 : 0), 1, .35 * left(bx)); put(f ? "~" : "-", bx + 1, by, 1, .35 * left(bx));
   }
-  // muntanyes
-  for (let li = 0; li < 3; li++){
-    const L = layers[li], top = tops[li];
+  { const ph = (t % 14) / 14;
+    if (ph < .08){ const k = ph / .08, sx = cols * .55 + k * cols * .3, sy = rows * .04 + k * rows * .2;
+      for (let q = 0; q < 12; q++) put(q === 0 ? "*" : q < 4 ? "=" : q < 8 ? "-" : ".", sx - q * 1.5, sy - q * .6, 1, (1 - q / 12) * (1 - k * .6) * .9); } }
+  // herba al peu: tres files, mogudes pel vent (i pel ratolí)
+  for (let r = 0; r < 3; r++){
+    const gy = rows - 3 + r;
     for (let x = 0; x < cols; x++){
-      const y0 = Math.floor(top[x]), slope = (top[Math.min(cols - 1, x + 1)] - top[Math.max(0, x - 1)]) / 2;
-      const yEnd = li < 2 ? Math.min(rows, Math.ceil(tops[li + 1][x]) + 1) : rows;
-      for (let y = y0; y < yEnd; y++){
-        const dep = y - y0;
-        let ch;
-        if (dep === 0) ch = slope < -.35 ? "/" : slope > .35 ? "\\" : "_";
-        else ch = L.fill[(x + y) % 2];
-        const fade = Math.max(.35, 1 - dep * .12);
-        put(ch, x, y, li === 2 ? 0 : 0, L.al * (dep === 0 ? 1.4 : fade * .75) * left(x));
-      }
+      const w = Math.sin(x * .2 + t * 1.8 + r) + Math.sin(x * .06 - t * .9) * .8 + Math.exp(-Math.pow(x - px, 2) / 80) * Math.sin(t * 4) * 1.3;
+      const ch = r === 0 ? (w > .6 ? "/" : w < -.6 ? "\\" : "|") : r === 1 ? (w > .35 ? "/" : w < -.35 ? "\\" : "!") : (w > .2 ? "," : w < -.2 ? "'" : ".");
+      if (hsh(x, r + 7) > .15) put(ch, x, gy, 0, (.62 - r * .12) * left(x));
     }
   }
-  // herba al peu, mogut pel vent (i pel ratolí)
-  const gy = rows - 2;
-  for (let r = 0; r < 2; r++){
-    for (let x = 0; x < cols; x++){
-      const w = Math.sin(x * .22 + t * 1.8 + r) + Math.sin(x * .07 - t * .9) * .8 + Math.exp(-Math.pow(x - px, 2) / 40) * Math.sin(t * 4) * 1.2;
-      const ch = r === 0 ? (w > .55 ? "/" : w < -.55 ? "\\" : "|") : (w > .3 ? "/" : w < -.3 ? "\\" : "'");
-      if (hsh(x, r + 7) > .22) put(ch, x, gy + r, 0, .55 * left(x) * (r ? .7 : 1));
-    }
-  }
-  const aMax = .55 + .35 * N, cols2 = [aInk, aInk2];
-  for (const [k, arr] of B){
-    const c = cols2[k >> 4], a = ((k & 15) / 12) * aMax;
-    ctx.fillStyle = `rgba(${c[0]|0},${c[1]|0},${c[2]|0},${a.toFixed(3)})`;
-    for (let i = 0; i < arr.length; i += 3) ctx.fillText(arr[i], arr[i + 1], arr[i + 2]);
-  }
+  flush(ctx, D.B);
 }
 (function loop(ms){
   if (labCovers && !REDUCED){ requestAnimationFrame(loop); return; }
-  if (ms - aLast >= (MOBILE ? 66 : 45) || REDUCED){ aLast = ms; asciiDraw(ms / 1000); }
+  if (ms - aLast >= (MOBILE ? 66 : 50) || REDUCED){ aLast = ms; asciiDraw(ms / 1000); }
   mx += (tmx - mx) * .05; my += (tmy - my) * .05;
   if (!REDUCED) requestAnimationFrame(loop);
 })(0);
