@@ -1255,10 +1255,6 @@ const PROJECTS = [
     ],
     deep: {
       blocks: [
-        { side: "w", h: "// what it is", p: [
-          "Hyprland, configured in Lua, manages the windows; Quickshell draws everything around them. The files are written in one reference palette and the theme turns it into the active one at run time.",
-          "The interface, the palette names and the code comments are in Catalan."
-        ]},
         { side: "w", h: "// how it is built", kv: [
           ["Hyprland · Lua", "Monitors, GPUs, input, window rules and keybindings live in one Lua config. Games get their own rules: no blur, fully opaque and direct scanout."],
           ["Quickshell · QML", "One entry file and a shared-state singleton that holds audio, network, battery, weather, notifications and media. Quickshell reloads itself when a file is saved."],
