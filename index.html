@@ -95,17 +95,20 @@
   .wrap.show{animation:rise .9s cubic-bezier(.2,.8,.2,1) forwards}
   @keyframes rise{to{opacity:1;transform:none}}
 
-  .card{--px:22px;width:min(410px,90vw);padding:0 var(--px) 18px;position:relative;
-    background:var(--card);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
-    border:1px solid var(--ink)}
-  .top{display:flex;gap:16px;align-items:flex-end}
-  .avatar{width:108px;height:108px;flex:none;position:relative;border:1px solid var(--ink);background:var(--solid)}
+  .byline{display:flex;align-items:center;gap:14px;margin:0 0 26px}
+  .bl-t{min-width:0}
+  .bl-m{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:7px;font-family:var(--mono);font-size:.64rem;color:var(--muted)}
+  .bl-m .role{margin:0}
+  .facts{margin:0 0 20px!important;display:flex!important;flex-wrap:wrap;gap:4px 26px!important}
+  .facts div{display:flex!important;gap:9px}
+  .facts dd{overflow:visible!important}
+  .avatar{width:64px;height:64px;flex:none;position:relative;border:1px solid var(--ink);background:var(--solid)}
   .avatar img{width:100%;height:100%;object-fit:cover;display:block}
   /* versió de nit (avatar-night.jpg): fons blau com el cel, traç blanc i ull amb el color original */
   .avatar img.night{position:absolute;inset:0;opacity:var(--n)}
   .avatar::after{content:"";position:absolute;inset:0;
     background:linear-gradient(180deg,transparent 60%,rgba(206,87,103,.18))}
-  .title{font-weight:900;font-size:2.9rem;letter-spacing:-.07em;line-height:.85}
+  .title{font-weight:900;font-size:1.9rem;letter-spacing:-.06em;line-height:.9}
   .title span{color:var(--blue)}
   .meta{font-family:var(--mono);font-size:.64rem;color:var(--muted);margin-top:8px;line-height:1.6}
   .role{display:inline-block;margin-top:8px;padding:2px 7px;background:var(--ink);color:var(--oninv);
@@ -119,7 +122,7 @@
   .chead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 calc(var(--px) * -1) 20px;padding:10px var(--px);border-bottom:1px dashed var(--ink);
     font-family:var(--mono);font-size:.64rem;letter-spacing:.04em;color:var(--muted)}
   .tags{font-family:var(--mono);font-size:.68rem;color:var(--ink);line-height:1.5}
-  .hline{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px}
+  .hline{margin:0 0 30px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px}
   .tags .sep{color:var(--blue);margin:0 6px}
   .tags .st{color:var(--ink);display:inline-flex;align-items:center;gap:6px}
   .tags .st.on{font-weight:800}
@@ -139,9 +142,6 @@
   .kv div{display:contents}
   .kv div[hidden]{display:none}
   .kv dt{color:var(--blue);font-weight:600} .kv dd{color:var(--ink);min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  #kvCommit{display:flex;gap:6px}
-  #kvCommit a,#kvCommit span{min-width:0;overflow:hidden;text-overflow:ellipsis}
-  #kvCommit span{flex:none;color:var(--muted)}
   .kv dd a{color:inherit;text-decoration:underline;text-decoration-color:var(--blue);text-underline-offset:3px}
   .kv dd a:hover{color:var(--blue)}
   .cursor{display:inline-block;width:.5em;height:1em;background:var(--blue);vertical-align:-2px;margin-left:2px;
@@ -175,7 +175,7 @@
   #lab::before{content:"";position:absolute;left:0;right:0;top:-26vh;height:26vh;pointer-events:none;background:linear-gradient(to bottom,transparent,rgba(11,5,7,.55) 55%,#0b0507)}
   @media (prefers-reduced-motion:no-preference){
     #fx{transform-origin:50% 0;will-change:transform;transform:translate3d(0,calc(var(--p,0) * -36vh),0) scale(calc(1 + var(--p,0) * .24))}
-    .intro,.card{will-change:translate,opacity;translate:0 calc(var(--p,0) * -14vh);opacity:calc(1 - var(--p,0) * 1.5)}
+    .intro,.col2{will-change:translate,opacity;translate:0 calc(var(--p,0) * -14vh);opacity:calc(1 - var(--p,0) * 1.5)}
   }
   @media (max-width:700px){.flora-bg{opacity:.55!important}}
   #scrollhint{position:fixed;left:50%;bottom:clamp(22px,5vh,46px);transform:translateX(-50%);z-index:8;display:flex;align-items:center;gap:8px;
@@ -211,12 +211,11 @@
   .hbtns a.copied{background:var(--ink);border-color:var(--ink);color:var(--oninv)}
   /* GitHub: contribucions de l'any (sota els botons) i últims commits (sota la targeta) */
   .col2{display:grid;gap:18px;width:min(410px,90vw);min-width:0}
-  .col2 .card{width:auto}
   .gp{--px:22px;position:relative;min-width:0;background:var(--card);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--ink);padding:0 var(--px) 16px}
   .gp .chead{margin-bottom:14px}
-  .feat{margin-top:30px;max-width:640px}
+  .feat{margin:0}
   .feat-h{font-family:var(--mono);font-size:.64rem;letter-spacing:.04em;color:var(--muted);margin-bottom:9px}
-  .feat-g{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .feat-g{display:grid;grid-template-columns:1fr;gap:10px}
   .fcard{position:relative;display:flex;align-items:center;gap:12px;min-width:0;padding:8px 34px 8px 8px;background:var(--card);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--ink);color:var(--ink);text-decoration:none;transition:transform .15s,box-shadow .15s}
   .fcard:hover{transform:translate(-2px,-2px);box-shadow:3px 3px 0 var(--ink)}
   .fcard img{width:92px;height:59px;object-fit:cover;flex:none;display:block;border:1px solid var(--ink)}
@@ -261,11 +260,8 @@
     .wrap{opacity:1;transform:none}
   }
   @media (max-width:380px){
-    .title{font-size:2.2rem}
-    .avatar{width:84px;height:84px}
-    .card{--px:16px;padding:0 var(--px) 14px}
   }
-  @media (max-width:640px){ .title{font-size:2.4rem} .avatar{width:92px;height:92px} }
+ 
 </style>
 </head>
 <body>
@@ -275,9 +271,19 @@
   <!-- portada: text a l'esquerra, targeta a la dreta -->
   <div class="wrap" id="wrap">
     <section class="intro">
+      <div class="byline">
+        <div class="avatar" id="avatar"></div>
+        <div class="bl-t"><h1 class="title" id="name"></h1><div class="bl-m"><span class="role">IT Student</span><span class="cstatus" id="cstatus"></span></div></div>
+      </div>
       <h2 class="headline">Open source<br>&amp; Linux <em>enthusiast</em><b>.</b></h2>
       <p class="lead">IT student finishing the CFGM in microcomputer systems and networks. I like networking and, above all, cybersecurity: figuring out how things really work underneath. I'm also very into Linux, and lately I've been getting interested in programming.</p>
+      <dl class="kv facts" id="kv"></dl>
       <div class="hline"><nav class="links hbtns" id="links"></nav><div class="tags" id="tags" title="Discord status"></div></div>
+      <section class="gp ghc" aria-label="GitHub contributions, last year">
+        <div class="gh-cal" id="ghCal"></div>
+      </section>
+    </section>
+    <div class="col2">
       <div class="feat">
         <div class="feat-h">// featured</div>
         <div class="feat-g">
@@ -285,25 +291,6 @@
           <a class="fcard" href="#lab" data-golab="raulette"><img src="lab/img/feat-raulette.jpg" alt="" loading="lazy"><span><b>Raulette</b><i>game · school project</i></span><em aria-hidden="true">↓</em></a>
         </div>
       </div>
-      <section class="gp ghc" aria-label="GitHub contributions, last year">
-        <div class="gh-cal" id="ghCal"></div>
-      </section>
-    </section>
-    <div class="col2">
-    <main class="card">
-      <div class="chead"><span>// about</span></div>
-      <div class="top">
-        <div class="avatar" id="avatar"></div>
-        <div class="ident">
-          <h1 class="title" id="name"></h1>
-          <div class="role">IT Student</div>
-          <div class="meta">
-            <div class="cstatus" id="cstatus"></div>
-          </div>
-        </div>
-      </div>
-      <dl class="kv" id="kv"></dl>
-    </main>
     <section class="gp ghl">
       <div class="chead"><span>// latest commits</span></div>
       <ol class="gh-log" id="ghLog"></ol>
@@ -659,17 +646,7 @@ $("wrap").classList.add("show");
 
 $("cstatus").textContent = CONFIG.lang;
 $("kv").innerHTML = CONFIG.info.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")
-  + '<div id="kvCommitRow" hidden><dt>commit</dt><dd id="kvCommit"></dd></div>';
-// últim commit públic (API de GitHub, sense clau); si falla, la fila s'amaga
-fetch("https://api.github.com/users/" + CONFIG.name + "/events/public?per_page=30").then(r => r.ok ? r.json() : Promise.reject()).then(ev => {
-  const e = ev.find(x => x.type === "PushEvent" && x.payload && x.payload.commits && x.payload.commits.length); if (!e) return;
-  const c = e.payload.commits[e.payload.commits.length - 1], mins = Math.max(1, Math.round((Date.now() - new Date(e.created_at)) / 60000));
-  const ago = mins < 60 ? mins + "m" : mins < 1440 ? Math.round(mins / 60) + "h" : Math.round(mins / 1440) + "d";
-  const msg = c.message.split("\n")[0], repo = e.repo.name;
-  $("kvCommit").innerHTML = `<a href="https://github.com/${esc(repo)}/commit/${esc(c.sha)}" target="_blank" rel="noopener" title="${esc(repo)}">${esc(msg)}</a><span>· ${ago}</span>`;
-  $("kvCommitRow").hidden = false;
-}).catch(() => {});
-
+ ;
 // franja de GitHub: contribucions de l'últim any (API pública de tercers) i últims commits (API de GitHub); cada part s'amaga si falla
 {
   const gh = $("gh"), ago = t => { const m = Math.max(1, Math.round((Date.now() - new Date(t)) / 60000)); return m < 60 ? m + "m" : m < 1440 ? Math.round(m / 60) + "h" : m < 43200 ? Math.round(m / 1440) + "d" : Math.round(m / 43200) + "mo"; };
@@ -991,7 +968,7 @@ function asciiDraw(t){
 {
   const labSec = $("lab"), fine = matchMedia("(hover:hover) and (pointer:fine)");
   let visible = false, snapping = false, floraWait = false;
-  const pEls = [$("fx"), document.querySelector(".intro"), document.querySelector(".card")];
+  const pEls = [$("fx"), document.querySelector(".intro"), document.querySelector(".col2")];
   const floraGo = () => { if (floraWait){ floraWait = false; if (visible && window.floraBg) floraBg.resume(); } };
   const sync = () => {
     const top = labSec.getBoundingClientRect().top;
