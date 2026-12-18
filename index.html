@@ -95,17 +95,14 @@
   .wrap.show{animation:rise .9s cubic-bezier(.2,.8,.2,1) forwards}
   @keyframes rise{to{opacity:1;transform:none}}
 
-  .card{width:min(410px,90vw);padding:22px 22px 16px;position:relative;
+  .card{width:min(410px,90vw);padding:0 22px 16px;position:relative;
     background:var(--card);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
     border:1px solid var(--ink)}
-  .card .tick{position:absolute;width:7px;height:7px;background:var(--ink)}
-  .tick.tl{top:-4px;left:-4px}.tick.tr{top:-4px;right:-4px}
-  .tick.bl{bottom:-4px;left:-4px}.tick.br{bottom:-4px;right:-4px}
-
+  .chead{display:flex;justify-content:space-between;align-items:center;margin:0 -22px 20px;padding:11px 22px;border-bottom:1px dashed var(--ink);
+    font-family:var(--mono);font-size:.62rem;letter-spacing:.1em;color:var(--muted)}
+  .cdot{display:inline-flex;align-items:center;gap:7px;color:var(--ink)}
+  .cdot i{width:7px;height:7px;background:var(--blue)}
   .top{display:flex;gap:16px;align-items:flex-end}
-  .stamp{position:absolute;top:14px;right:16px;font-family:var(--mono);font-size:.62rem;font-weight:600;
-    letter-spacing:.12em;color:var(--ink);display:flex;align-items:center;gap:6px}
-  .stamp::before{content:"";width:16px;height:3px;background:var(--blue)}
   .avatar{width:108px;height:108px;flex:none;position:relative;border:1px solid var(--ink);background:var(--solid)}
   .avatar img{width:100%;height:100%;object-fit:cover;display:block}
   /* versió de nit (avatar-night.jpg): fons blau com el cel, traç blanc i ull amb el color original */
@@ -121,9 +118,7 @@
   .cstatus{max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .dot{display:inline-block;width:7px;height:7px;margin-right:5px;background:#ab9ea0;vertical-align:0}
 
-  .rule{position:relative;height:1px;background:var(--ink);margin:16px 0 12px}
-  .rule::after{content:"";position:absolute;right:0;top:-3px;width:46px;height:7px;background:var(--ink)}
-  .rule::before{content:"";position:absolute;right:54px;top:-3px;width:10px;height:7px;background:var(--blue)}
+  .rule{height:0;border-top:1px dashed var(--ink);margin:16px 0 12px;opacity:.6}
 
   .tags{font-family:var(--mono);font-size:.68rem;color:var(--ink);line-height:1.5}
   .tags .sep{color:var(--blue);margin:0 6px}
@@ -174,10 +169,8 @@
   .links a:active{background:var(--blue);border-color:var(--blue);color:#fff}
   .links a{-webkit-tap-highlight-color:transparent}
 
-  .foot{display:flex;justify-content:space-between;align-items:center;margin-top:16px;
+  .foot{display:flex;justify-content:space-between;align-items:center;margin:16px -22px 0;padding:11px 22px 0;border-top:1px dashed var(--ink);
     font-family:var(--mono);font-size:.58rem;color:var(--muted)}
-  .barcode{flex:1;min-width:0;margin-left:14px;height:12px;
-    background:repeating-linear-gradient(90deg,var(--ink) 0 1px,transparent 1px 3px,var(--ink) 3px 5px,transparent 5px 6px,var(--ink) 6px 7px,transparent 7px 10px)}
 
   /* cursor de HUD (només amb ratolí); amb vora blanca perquè es vegi sobre qualsevol fons */
   @media (hover:hover) and (pointer:fine){
@@ -260,8 +253,7 @@
       <nav class="links hbtns" id="links"></nav>
     </section>
     <main class="card">
-      <i class="tick tl"></i><i class="tick tr"></i><i class="tick bl"></i><i class="tick br"></i>
-      <div class="stamp">07 // FEB</div>
+      <div class="chead"><span>// profile</span><span class="cdot"><i></i>iuer0.com</span></div>
       <div class="top">
         <div class="avatar" id="avatar"></div>
         <div class="ident">
@@ -276,7 +268,7 @@
       <div class="tags" id="tags"></div>
       <p class="typed"><span id="typed"></span><span class="cursor"></span></p>
       <div class="activity" id="activity"></div>
-      <div class="foot"><span>© 2026 iuer0</span><div class="barcode"></div></div>
+      <div class="foot"><span>© 2026 iuer0</span></div>
     </main>
   </div>
 
