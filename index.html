@@ -1197,7 +1197,7 @@ function showItem(sec, id){
 R.querySelectorAll(".proj").forEach(sec => showItem(sec, SECTIONS.find(s => s.key === sec.dataset.key).items[0].id));
 R.getElementById("sections").addEventListener("click", e => {
   const t = e.target.closest(".tab");
-  if (t){ showItem(t.closest(".proj"), t.dataset.id); history.replaceState(null, "", "#" + t.dataset.id); return; }
+  if (t){ showItem(t.closest(".proj"), t.dataset.id); try { history.replaceState(null, "", "#" + t.dataset.id); } catch (e) {} return; }
   const b = e.target.closest(".thumbs button"); if (!b) return;
   const sl = b.closest(".slide"), p = PROJECTS.find(x => x.id === sl.dataset.id), k = +b.dataset.k;
   sl.querySelector(".stage").innerHTML = media(p.shots[k]);
