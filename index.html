@@ -98,10 +98,8 @@
   .card{width:min(410px,90vw);padding:0 22px 16px;position:relative;
     background:var(--card);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
     border:1px solid var(--ink)}
-  .chead{display:flex;justify-content:space-between;align-items:center;margin:0 -22px 20px;padding:11px 22px;border-bottom:1px dashed var(--ink);
+  .chead{display:flex;justify-content:flex-start;align-items:center;margin:0 -22px 20px;padding:11px 22px;border-bottom:1px dashed var(--ink);
     font-family:var(--mono);font-size:.62rem;letter-spacing:.1em;color:var(--muted)}
-  .cdot{display:inline-flex;align-items:center;gap:7px;color:var(--ink)}
-  .cdot i{width:7px;height:7px;background:var(--blue)}
   .top{display:flex;gap:16px;align-items:flex-end}
   .avatar{width:108px;height:108px;flex:none;position:relative;border:1px solid var(--ink);background:var(--solid)}
   .avatar img{width:100%;height:100%;object-fit:cover;display:block}
@@ -249,11 +247,11 @@
     <section class="intro">
       <h2 class="headline">Open source<br>&amp; Linux <em>enthusiast</em><b>.</b></h2>
       <p class="lead">IT student finishing the CFGM in microcomputer systems and networks. I like networking and, above all, cybersecurity: figuring out how things really work underneath. I'm also very into Linux, and lately I've been getting interested in programming.</p>
-      <div class="chips"><span>Linux</span><span>Bash</span><span>Networking</span><span>TCP/IP</span><span>DNS &amp; DHCP</span><span>FTP</span><span>Mail</span><span>Cybersecurity</span><span>HTML / CSS / JS</span></div>
+      <div class="chips"><span>Linux</span><span>Bash</span><span>Networking</span><span>TCP/IP</span><span>DNS &amp; DHCP</span><span>FTP</span><span>Mail</span><span>Cybersecurity</span></div>
       <nav class="links hbtns" id="links"></nav>
     </section>
     <main class="card">
-      <div class="chead"><span>// profile</span><span class="cdot"><i></i>iuer0.com</span></div>
+      <div class="chead"><span>// profile</span></div>
       <div class="top">
         <div class="avatar" id="avatar"></div>
         <div class="ident">
@@ -729,33 +727,90 @@ let frameN = 0, labCovers = false;
 const RAMP = " .:-=+*#%@";
 let aLast = 0, aInk = [193, 60, 88], aCol = 0;
 const rgb = v => { v = String(v).trim(); let m = v.match(/^#([\da-f]{6})$/i); if (m) return [0, 2, 4].map(i => parseInt(m[1].substr(i, 2), 16)); m = v.match(/[\d.]+/g); return m && m.length >= 3 ? m.slice(0, 3).map(Number) : [193, 60, 88]; };
+const hsh = (x, y) => { let h = (x * 374761393 + y * 668265263) | 0; h = (h ^ (h >>> 13)) * 1274126177 | 0; return ((h ^ (h >>> 16)) >>> 0) / 4294967295; };
+let aInk2 = [242, 230, 232];
+// paisatge ASCII: cel amb estrelles i lluna, núvols que passen, tres línies de muntanyes i herba que es belluga amb el vent
 function asciiDraw(t){
   const CW = MOBILE ? 11 : 10, CH = MOBILE ? 17 : 16;
   const cols = Math.ceil(W / CW), rows = Math.ceil(H / CH);
-  if (t - aCol > .4){ aInk = rgb(getComputedStyle(document.documentElement).getPropertyValue("--blue")); aCol = t; }
-  const amax = .5 + .3 * N;                         // més viu de nit
-  const lv = RAMP.length - 1, fills = [];
-  for (let i = 0; i <= lv; i++) fills.push(`rgba(${aInk[0]|0},${aInk[1]|0},${aInk[2]|0},${(amax * Math.pow(i / lv, .8)).toFixed(3)})`);
+  if (t - aCol > .4){
+    const cs = getComputedStyle(document.documentElement);
+    aInk = rgb(cs.getPropertyValue("--blue")); aInk2 = rgb(cs.getPropertyValue("--ink")); aCol = t;
+  }
   ctx.clearRect(0, 0, W, H);
   ctx.font = `${CH - 3}px "JetBrains Mono",ui-monospace,monospace`; ctx.textBaseline = "top";
-  const px = (tmx + .5) * cols, py = (tmy + .5) * rows, wide = W > 900;
-  let last = -1;
-  for (let y = 0; y < rows; y++){
+  const B = new Map();                                   // agrupa per color/alfa: menys canvis d'estil
+  const put = (ch, x, y, c, a) => {
+    if (a <= .02) return;
+    const q = Math.min(11, Math.round(a * 12)), k = c * 16 + q;
+    let l = B.get(k); if (!l) B.set(k, l = []);
+    l.push(ch, x * CW, y * CH);
+  };
+  const px = (tmx + .5) * cols, wide = W > 900;
+  const left = x => wide ? .45 + .55 * Math.max(0, Math.min(1, (x / cols - .2) / .35)) : .55;   // darrere del text, més suau
+  const ridge = (x, base, a1, a2, a3, sd) => {
+    const u = x + px * .02 * sd;
+    return rows * base + Math.sin(u * .045 + sd) * a1 + Math.sin(u * .11 + sd * 2.3) * a2 + Math.sin(u * .27 + sd * 4.1) * a3;
+  };
+  const layers = [
+    { base: .62, a: [5, 2, .6], sd: 1.2, al: .4, c: 0, fill: ":." },
+    { base: .74, a: [4, 2.2, .8], sd: 3.4, al: .58, c: 0, fill: "+:" },
+    { base: .87, a: [3, 1.6, .7], sd: 5.9, al: .8, c: 0, fill: "#%" }
+  ];
+  const tops = layers.map(L => { const a = new Float32Array(cols); for (let x = 0; x < cols; x++) a[x] = ridge(x, L.base, L.a[0], L.a[1], L.a[2], L.sd); return a; });
+  // cel: estrelles que titil·len
+  const mxs = cols * .8 - tmx * 3, mys = rows * .2, R = Math.min(cols * .08, rows * .17);
+  for (let y = 0; y < rows * .7; y++){
     for (let x = 0; x < cols; x++){
-      let v = Math.sin(x * .085 + t * .55 + Math.sin(y * .07 + t * .3) * 1.7)
-            + Math.sin(y * .11 - t * .42 + Math.sin(x * .05 - t * .22) * 2.1)
-            + Math.sin((x + y) * .045 + t * .26);
-      v = v / 3 * .5 + .5;
-      const dx = x - px, dy = (y - py) * 1.7, d2 = dx * dx + dy * dy;
-      v += .55 * Math.exp(-d2 / 90) * (.5 + .5 * Math.cos(Math.sqrt(d2) * .8 - t * 3));
-      v = Math.pow(Math.max(0, Math.min(1, v)), 2.2);
-      // a la zona del text (esquerra) es redueix perquè es llegeixi bé
-      const fx = x / cols, m = wide ? .28 + .72 * Math.max(0, Math.min(1, (fx - .22) / .4)) : .45;
-      const i = Math.floor(v * m * lv + .5);
-      if (i < 1) continue;
-      if (i !== last){ ctx.fillStyle = fills[i]; last = i; }
-      ctx.fillText(RAMP[i], x * CW, y * CH);
+      if (y >= tops[0][x] - 1) break;
+      const dx = x - mxs, dy = (y - mys) * 1.9, d = Math.sqrt(dx * dx + dy * dy);
+      if (d < R){ put(d < R * .6 ? "@" : "%", x, y, 1, (.55 + .3 * (1 - d / R)) * (.8 + .2 * Math.sin(t * .6))); continue; }   // lluna
+      if (d < R * 1.7){ put(".", x, y, 1, .22 * (1 - (d - R) / (R * .7))); continue; }   // halo
+      const h = hsh(x, y);
+      if (h > .985 && Math.abs(x - px) < cols){
+        const tw = .5 + .5 * Math.sin(t * (.8 + h * 3) + h * 99);
+        put(h > .995 ? "*" : h > .99 ? "+" : ".", x, y, 1, left(x) * (.3 + .6 * tw));
+      }
     }
+  }
+  // núvols: bandes primes que passen lentament
+  for (let k = 0; k < 3; k++){
+    const cy = Math.floor(rows * (.1 + k * .13)), sp = (k + 1) * .45, len = 14 + k * 9;
+    for (let x = 0; x < cols; x++){
+      const u = (x - t * sp * 2) % (cols * 1.3), v = ((u % (len * 3)) + len * 3) % (len * 3);
+      if (v < len && Math.sin(v / len * Math.PI) > .3) put(k % 2 ? "=" : "-", x, cy + (x % 3 === 0 ? 0 : 0), 0, left(x) * .16 * Math.sin(v / len * Math.PI));
+    }
+  }
+  // muntanyes
+  for (let li = 0; li < 3; li++){
+    const L = layers[li], top = tops[li];
+    for (let x = 0; x < cols; x++){
+      const y0 = Math.floor(top[x]), slope = (top[Math.min(cols - 1, x + 1)] - top[Math.max(0, x - 1)]) / 2;
+      const yEnd = li < 2 ? Math.min(rows, Math.ceil(tops[li + 1][x]) + 1) : rows;
+      for (let y = y0; y < yEnd; y++){
+        const dep = y - y0;
+        let ch;
+        if (dep === 0) ch = slope < -.35 ? "/" : slope > .35 ? "\\" : "_";
+        else ch = L.fill[(x + y) % 2];
+        const fade = Math.max(.35, 1 - dep * .12);
+        put(ch, x, y, li === 2 ? 0 : 0, L.al * (dep === 0 ? 1.4 : fade * .75) * left(x));
+      }
+    }
+  }
+  // herba al peu, mogut pel vent (i pel ratolí)
+  const gy = rows - 2;
+  for (let r = 0; r < 2; r++){
+    for (let x = 0; x < cols; x++){
+      const w = Math.sin(x * .22 + t * 1.8 + r) + Math.sin(x * .07 - t * .9) * .8 + Math.exp(-Math.pow(x - px, 2) / 40) * Math.sin(t * 4) * 1.2;
+      const ch = r === 0 ? (w > .55 ? "/" : w < -.55 ? "\\" : "|") : (w > .3 ? "/" : w < -.3 ? "\\" : "'");
+      if (hsh(x, r + 7) > .22) put(ch, x, gy + r, 0, .55 * left(x) * (r ? .7 : 1));
+    }
+  }
+  const aMax = .55 + .35 * N, cols2 = [aInk, aInk2];
+  for (const [k, arr] of B){
+    const c = cols2[k >> 4], a = ((k & 15) / 12) * aMax;
+    ctx.fillStyle = `rgba(${c[0]|0},${c[1]|0},${c[2]|0},${a.toFixed(3)})`;
+    for (let i = 0; i < arr.length; i += 3) ctx.fillText(arr[i], arr[i + 1], arr[i + 2]);
   }
 }
 (function loop(ms){
