@@ -60,5 +60,5 @@ It is deployed with GitHub Pages straight from `main`, on a custom domain set in
 
 ## Related
 
-- [vectorheart-spotify-theme](https://github.com/iuer0/vectorheart-spotify-theme): a Spicetify theme for Spotify with the same look as this page.
+- [vectorheart-spotify-theme](https://github.com/iuer0/vectorheart-spotify-theme): a Spicetify theme for Spotify with a Y2K / HUD sci-fi look: chrome ribbons over a warped blue mesh, in a night and a day scheme.
 - [raulette](https://github.com/iuer0/raulette): the game of our intermodular project, built by a team of six. More info at [raulette.es](https://raulette.es).
