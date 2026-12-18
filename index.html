@@ -1255,25 +1255,9 @@ const PROJECTS = [
     ],
     deep: {
       blocks: [
-        { side: "w", h: "// the idea", p: [
+        { side: "w", h: "// what it is", p: [
           "Hyprland, configured in Lua, manages the windows; Quickshell draws everything around them: the bar, the widgets, the side panel, the menus, the settings and the lock screen. The files are written in one reference palette and the theme turns it into the active one at run time.",
           "The interface, the palette names and the code comments are in Catalan."
-        ]},
-        { side: "w", h: "// the desktop", kv: [
-          ["Top bar", "Four blocks: launcher, workspaces (with the icons of their apps), status and session. It shows system figures, the notification count and, optionally, pending updates and network speed. The tray lists every background app."],
-          ["Widgets", "Folded into a square of tiles; Super + R unfolds them into a grid with a page-turn animation. With a window open they shrink into a strip of icons in the top bar."],
-          ["Side panel", "Super + Tab. Quick tiles and sliders for Wi-Fi, Bluetooth, sound, brightness and battery; every tile opens its own page inside the panel, and typing searches the apps."],
-          ["Fake glass", "The wallpaper is blurred once and shown behind every panel, so Hyprland doesn't have to blur on every frame. Real blur comes back when windows are open."]
-        ]},
-        { side: "w", h: "// the system", kv: [
-          ["Appearance", "Still or video wallpapers and 21 palettes, from the soft reference one to vivid ones (Super + W)."],
-          ["Settings", "A system settings window for displays, sound, network, Bluetooth, keyboard, mouse, power, updates and more (Super + ,)."],
-          ["Screen sharing", "Its own picker for the Hyprland portal: screens, windows with live thumbnails, workspaces or a region."],
-          ["Screenshots", "An editor to freeze the screen, crop, draw and annotate, built on a themed satty."],
-          ["Lock and login", "A minimal lock screen in Quickshell, with hyprlock as a fallback, and a matching SDDM login screen. Typed passwords show as small rounded shapes instead of dots."],
-          ["Sounds", "Notifications, panel pages, switches and workspaces play synthesised sound effects that follow the volume of whatever is playing."],
-          ["Cursor and icons", "An own cursor theme, drawn by a script and recoloured with the palette, and WhiteSur icons with the folders in the palette colour."],
-          ["Qt apps", "A Kvantum theme, CromVidre: translucent windows with blur behind, rounded selections and pill-shaped text fields."]
         ]},
         { side: "w", h: "// how it is built", kv: [
           ["Hyprland · Lua", "Monitors, GPUs, input, window rules and keybindings live in one Lua config. Games get their own rules: no blur, fully opaque and direct scanout."],
@@ -1281,14 +1265,6 @@ const PROJECTS = [
           ["Bash helpers", "More than twenty small scripts do the rest: switching palette, the blurred wallpaper copy, screenshots, the screen-share picker, the clipboard, the update count, the position for the weather and more."],
           ["Palettes", "Colours are written once, in the reference palette, and one command switches Quickshell, GTK, Qt, kitty, the cursor and more to another one."],
           ["Gaming", "Steam and Epic start on the NVIDIA GPU with their own settings, while video decoding stays on the AMD one. An FPS overlay toggles with Right Shift + F12."]
-        ]},
-        { side: "w", h: "// keybindings", kv: [
-          ["Super + Tab", "Side panel"],
-          ["Super + R", "Unfold and fold the widgets"],
-          ["Super + W", "Wallpaper and palette"],
-          ["Super + ,", "System settings"],
-          ["Super + H", "Show every keybinding"],
-          ["Super + L", "Lock the screen"]
         ]},
         { side: "w", h: "// running it", p: [
           "Made for Arch Linux with Hyprland 0.55 or newer (tested on 0.57), on an AMD + NVIDIA laptop with a 2560×1600 display; other hardware will need some tweaking. An install script copies the config into ~/.config and backs up whatever it overwrites. The repository lists every file, script and keybinding."
