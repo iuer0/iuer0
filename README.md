@@ -30,7 +30,7 @@ The page is a single HTML file (`index.html`): no frameworks, no packages and no
 
 - **Background.** A `<canvas>` draws an animated ASCII landscape of Montserrat at night: a starry sky with a moon, drifting clouds, the rock massif in the foreground and the valley with its lights. It is drawn from a coarse map of the scene plus procedural detail, and it pauses when the lab covers it.
 - **Lab.** The portfolio is a section of the same document, rendered in a Shadow DOM and split into the projects and the rice. Scrolling down from the home page glides to it in one move, while the scene rises and zooms as if the camera tilted down to the lily field. The featured cards on the home page jump straight to their section, and the Ko-fi button sits in the lab's side column. The lily field is `lab/flora-bg.js`.
-- **Introduction.** My name, role and languages as a byline, a short line of what I'm up to (`CONFIG.now`, `CONFIG.setup`) and the buttons. My Discord presence is read through [Lanyard](https://github.com/Phineas/lanyard) (WebSocket, with polling as a fallback) and shows as a small status next to the buttons.
+- **Introduction.** My name, role and languages as a byline, a short line of what I'm up to (`CONFIG.info`) and the buttons. My Discord presence is read through [Lanyard](https://github.com/Phineas/lanyard) (WebSocket, with polling as a fallback) and shows as a small status next to the buttons.
 - **GitHub activity.** A grid of the contributions of the last year (hover a square for the day and the count) and a list of my latest public commits. The commits come from the GitHub search API, and the grid from `github-contributions-api.jogruber.de`, a third-party service that reads the public contributions page. Each one shows an empty state if it can't load, and both are hidden on short windows so they don't push the home page below the fold.
 - **Accessibility.** Animations stop when the system asks for reduced motion.
 
@@ -45,7 +45,7 @@ The page is a single HTML file (`index.html`): no frameworks, no packages and no
 
 ## Making it yours
 
-Everything personal is in the `CONFIG` object at the top of the script in `index.html`: name, avatar, language line, the two lines about what I'm up to (`now`, `setup`), time zone (`tz`), social links and your Discord ID.
+Everything personal is in the `CONFIG` object at the top of the script in `index.html`: name, avatar, language line, the list of what I'm up to (`info`), time zone (`tz`), social links and your Discord ID.
 
 For the live status, set `discordId` to your own Discord user ID and join the [Lanyard server](https://discord.gg/lanyard), which is what lets it see your presence.
 

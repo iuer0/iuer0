@@ -99,7 +99,7 @@
   .bl-t{min-width:0}
   .bl-m{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:7px;font-family:var(--mono);font-size:.64rem;color:var(--muted)}
   .bl-m .role{margin:0}
-  .facts{margin:0 0 26px;font-size:.92rem;line-height:1.65;opacity:.62;max-width:36em}
+  .kv.facts{margin:0 0 28px}
   .avatar{width:64px;height:64px;flex:none;position:relative;border:1px solid var(--ink);background:var(--solid)}
   .avatar img{width:100%;height:100%;object-fit:cover;display:block}
   /* versió de nit (avatar-night.jpg): fons blau com el cel, traç blanc i ull amb el color original */
@@ -275,7 +275,7 @@
       </div>
       <h2 class="headline">Open source<br>&amp; Linux <em>enthusiast</em><b>.</b></h2>
       <p class="lead">IT student finishing the CFGM in microcomputer systems and networks. I like networking and, above all, cybersecurity: figuring out how things really work underneath. I'm also very into Linux, and lately I've been getting interested in programming.</p>
-      <p class="facts" id="kv"></p>
+      <dl class="kv facts" id="kv"></dl>
       <div class="hline"><nav class="links hbtns" id="links"></nav><div class="tags" id="tags" title="Discord status"></div></div>
       <section class="gp ghc" aria-label="GitHub contributions, last year">
         <div class="gh-cal" id="ghCal"></div>
@@ -523,8 +523,7 @@ const CONFIG = {
   avatar: AVATAR_DATA,
   avatarNight: "avatar-night.jpg",      // la pfp va dins del fitxer (base64), no cal cap altre arxiu     // la teva pfp (mateixa carpeta que l'index.html)
   lang: "cat / es / en",      // línia sota "IT Student"
-  now: "systemd and the boot process",   // frase sota la presentació: «Right now I'm digging into …»
-  setup: "Arch Linux with Hyprland and kitty",   // «… My daily setup is …»   // files fixes del bloc de la targeta (després hi va commit, en directe; l'hora i l'estat van a la capçalera)
+  info: [["studying", "CFGM · SMX"], ["now", "systemd & boot process"], ["terminal", "kitty"], ["desktop", "Arch · Hyprland"]],   // llista sota la presentació   // files fixes del bloc de la targeta (després hi va commit, en directe; l'hora i l'estat van a la capçalera)
   tz: "Europe/Madrid",
   discordId: "620169027612049409",            // la teva ID de Discord (via Lanyard) per l'estat en directe
   // url = obre un enllaç · copy = copia el text al porta-retalls (per a IDs sense pàgina pública)
@@ -644,7 +643,7 @@ function clouds(el, n){
 $("wrap").classList.add("show");
 
 $("cstatus").textContent = CONFIG.lang;
-$("kv").textContent = `Right now I'm digging into ${CONFIG.now}. My daily setup is ${CONFIG.setup}.`;
+$("kv").innerHTML = CONFIG.info.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("");
  ;
 // franja de GitHub: contribucions de l'últim any (API pública de tercers) i últims commits (API de GitHub); cada part s'amaga si falla
 {
