@@ -131,6 +131,9 @@
   #yt{position:fixed;width:200px;height:200px;left:0;bottom:0;opacity:0;pointer-events:none;z-index:-1}
   .links a.copied{background:var(--ink);border-color:var(--ink);color:var(--oninv)}
 
+  .kv{margin:12px 0 0;font-family:var(--mono);font-size:.68rem}
+  .kv div{display:flex;justify-content:space-between;gap:14px;padding:7px 0;border-top:1px dashed var(--ink)}
+  .kv dt{color:var(--muted)} .kv dd{text-align:right;color:var(--ink)}
   .typed{font-family:var(--mono);font-size:.8rem;margin-top:12px;min-height:2.9em;line-height:1.45}
   .typed .pr{color:var(--blue)}
   .typed .out{color:var(--ink)}
@@ -259,6 +262,7 @@
       </div>
       <div class="rule"></div>
       <div class="tags" id="tags"></div>
+      <dl class="kv" id="kv"></dl>
       <p class="typed"><span id="typed"></span><span class="cursor"></span></p>
       <div class="activity" id="activity"></div>
     </main>
@@ -480,6 +484,7 @@ const CONFIG = {
   avatarNight: "avatar-night.jpg",      // la pfp va dins del fitxer (base64), no cal cap altre arxiu     // la teva pfp (mateixa carpeta que l'index.html)
   lang: "cat / es / en",      // línia sota "IT Student"
   terminal: { prompt: "root@iuer0:~#", cmd: "whoami", out: "iuer0" },   // la línia animada sota "IT Student"
+  info: [["studying", "CFGM · SMX"], ["focus", "networking · security"], ["system", "Arch Linux"]],   // files del bloc de la targeta
   tags: ["ensopit"],          // la resta (available / afk) s'afegeix sola segons Discord
   discordId: "620169027612049409",            // la teva ID de Discord (via Lanyard) per l'estat en directe
   // url = obre un enllaç · copy = copia el text al porta-retalls (per a IDs sense pàgina pública)
@@ -632,6 +637,7 @@ let spot = null;   // marques de temps de Spotify (Lanyard)
 $("wrap").classList.add("show"); terminal(CONFIG.terminal);
 
 $("cstatus").textContent = CONFIG.lang;
+$("kv").innerHTML = CONFIG.info.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("");
 
 // --- estat de Discord (Lanyard) ---
 async function lanyard(){
