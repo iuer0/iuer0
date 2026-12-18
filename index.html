@@ -213,8 +213,7 @@
   .headline em{font-style:normal;color:var(--blue)}
   .headline b{color:var(--ink);font-weight:900}
   .lead{max-width:34em;font-size:1.02rem;line-height:1.65;opacity:.82}
-  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 26px}
-  .chips span{font-family:var(--mono);font-size:.7rem;padding:6px 11px;border:1px solid var(--ink);background:var(--card)}
+  .intro .lead{margin:0 0 28px}
   .hbtns{display:flex;flex-wrap:wrap;gap:10px;margin:0}
   .hbtns a{display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:0 18px;border:1px solid var(--ink);background:var(--card);
     font-family:var(--sans);font-size:.92rem;font-weight:700;color:var(--ink);text-decoration:none;
@@ -225,8 +224,47 @@
     .hbtns a:hover{background:var(--blue);border-color:var(--blue);color:#fff;transform:translate(-2px,-2px);box-shadow:3px 3px 0 var(--ink)}
   }
   .hbtns a.copied{background:var(--ink);border-color:var(--ink);color:var(--oninv)}
+  /* GitHub: contribucions de l'any (sota els botons) i últims commits (sota la targeta) */
+  .col2{display:grid;gap:18px;width:min(410px,90vw);min-width:0}
+  .col2 .card{width:auto}
+  .gp{--px:22px;position:relative;min-width:0;background:var(--card);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--ink);padding:0 var(--px) 16px}
+  .gp .chead{margin-bottom:14px}
+  .feat{margin-top:30px;max-width:640px}
+  .feat-h{font-family:var(--mono);font-size:.64rem;letter-spacing:.04em;color:var(--muted);margin-bottom:9px}
+  .feat-g{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .fcard{position:relative;display:flex;align-items:center;gap:12px;min-width:0;padding:8px 34px 8px 8px;background:var(--card);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--ink);color:var(--ink);text-decoration:none;transition:transform .15s,box-shadow .15s}
+  .fcard:hover{transform:translate(-2px,-2px);box-shadow:3px 3px 0 var(--ink)}
+  .fcard img{width:92px;height:59px;object-fit:cover;flex:none;display:block;border:1px solid var(--ink)}
+  .fcard span{display:grid;gap:3px;min-width:0}
+  .fcard b{font-weight:800;font-size:.95rem;letter-spacing:-.01em;line-height:1.1}
+  .fcard i{font-style:normal;font-family:var(--mono);font-size:.62rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .fcard em{position:absolute;right:11px;top:50%;transform:translateY(-50%);font-style:normal;font-family:var(--mono);color:var(--blue)}
+  .ghc{margin-top:14px;max-width:640px;padding:16px var(--px)}
+  .gh-cal{display:grid;grid-template-rows:repeat(7,auto);grid-auto-flow:column;grid-auto-columns:1fr;gap:3px}
+  .gh-cal i{display:block;aspect-ratio:1;background:rgba(242,230,232,.07)}
+  .gh-cal i.l1,.gh-leg i.l1{background:#5a2230} .gh-cal i.l2,.gh-leg i.l2{background:#8f3347}
+  .gh-cal i.l3,.gh-leg i.l3{background:#ce5767} .gh-cal i.l4,.gh-leg i.l4{background:#f08a98}
+  .gh-cal i.e{background:none}
+  .gh-cal i[data-d]:hover{outline:1px solid var(--ink);outline-offset:1px}
+  .gh-tip{position:fixed;z-index:40;pointer-events:none;padding:7px 10px;background:#0b0507;border:1px solid var(--ink);box-shadow:3px 3px 0 var(--ink);font-family:var(--mono);font-size:.68rem;line-height:1.45;white-space:nowrap;color:var(--ink)}
+  .gh-tip[hidden]{display:none}
+  .gh-tip b{color:var(--blue);font-weight:600}
+  .gh-tip span{display:block;color:var(--muted);font-size:.62rem}
+  .gh-leg{display:flex;align-items:center;justify-content:flex-end;gap:3px;margin-top:9px;font-family:var(--mono);font-size:.6rem;color:var(--muted)}
+  .gh-leg span{margin:0 4px}.gh-leg i{width:10px;height:10px;background:rgba(242,230,232,.07)}
+  .gh-log{margin:0;padding:0;list-style:none;font-family:var(--mono);font-size:.7rem;line-height:1.5;display:grid;gap:6px;min-width:0}
+  .gh-log li{display:flex;gap:10px;min-width:0;align-items:baseline}
+  .gh-log a{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink);text-decoration:none}
+  .gh-log a:hover{text-decoration:underline;text-decoration-color:var(--blue);text-underline-offset:3px}
+  .gh-log b{color:var(--blue);font-weight:600;margin-right:8px}
+  .gh-log span{flex:none;color:var(--muted)}
+  .gh-log .off{flex:1}
+  /* finestres baixes: la franja quedaria tallada per sota de la portada */
+  @media (min-width:901px) and (max-height:760px){.gp{display:none!important}}
   @media (max-width:900px){
     #scrollhint{display:none}
+    .feat-g{grid-template-columns:1fr}.feat,.ghc{max-width:none}
+    .gp{--px:16px}.ghc{width:100%}.col2{justify-self:start;width:100%}
     .wrap{grid-template-columns:minmax(0,1fr);justify-items:start;gap:34px;width:min(560px,100% - 32px);padding:calc(var(--bh) + 26px) 0 110px}
     .headline{font-size:clamp(2.3rem,10vw,3.4rem)}
   }
@@ -255,9 +293,19 @@
     <section class="intro">
       <h2 class="headline">Open source<br>&amp; Linux <em>enthusiast</em><b>.</b></h2>
       <p class="lead">IT student finishing the CFGM in microcomputer systems and networks. I like networking and, above all, cybersecurity: figuring out how things really work underneath. I'm also very into Linux, and lately I've been getting interested in programming.</p>
-      <div class="chips"><span>Linux</span><span>Bash</span><span>Networking</span><span>TCP/IP</span><span>DNS &amp; DHCP</span><span>FTP</span><span>Mail</span><span>Cybersecurity</span></div>
       <nav class="links hbtns" id="links"></nav>
+      <div class="feat">
+        <div class="feat-h">// featured</div>
+        <div class="feat-g">
+          <a class="fcard" href="#lab" data-golab="rice"><img src="lab/img/feat-rice.jpg" alt="" loading="lazy"><span><b>Smoked Glass</b><i>Arch · Hyprland rice</i></span><em aria-hidden="true">↓</em></a>
+          <a class="fcard" href="#lab" data-golab="raulette"><img src="lab/img/feat-raulette.jpg" alt="" loading="lazy"><span><b>Raulette</b><i>game · school project</i></span><em aria-hidden="true">↓</em></a>
+        </div>
+      </div>
+      <section class="gp ghc" aria-label="GitHub contributions, last year">
+        <div class="gh-cal" id="ghCal"></div>
+      </section>
     </section>
+    <div class="col2">
     <main class="card">
       <div class="chead"><span id="kvTime">…</span><div class="tags" id="tags"></div></div>
       <div class="top">
@@ -274,6 +322,11 @@
       <p class="typed"><span id="typed"></span><span class="cursor"></span></p>
       <div class="activity" id="activity"></div>
     </main>
+    <section class="gp ghl">
+      <div class="chead"><span>// latest commits</span></div>
+      <ol class="gh-log" id="ghLog"></ol>
+    </section>
+    </div>
   </div>
 
 <section id="lab" aria-label="lab"><div id="floraBox"></div><div id="labshadow"></div></section>
@@ -345,7 +398,21 @@
   .deck{margin-top:0;overflow:hidden;border:1px solid var(--ink);background:var(--card)}
   .proj .tabs+.deck{margin-top:12px}
   .item[hidden]{display:none}
+  .group-h{display:flex;align-items:center;gap:14px;margin:0 0 26px;font-family:var(--mono);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
+  .group-h i{flex:1;border-top:1px solid var(--ink)} .group-h b{color:var(--blue);font-weight:600;letter-spacing:.04em}
+  .group-h:not(:first-child){margin-top:34px}
+  .idx-g{font-family:var(--mono);font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding:16px 0 6px 14px}
+  .idx-g:first-child{padding-top:0}
   .slide{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);min-height:460px}
+  .slide.big{grid-template-columns:minmax(0,1fr);min-height:0}
+  .slide.big .media{border-right:0;border-bottom:1px dashed var(--ink)}
+  .slide.big .stage{min-height:0;aspect-ratio:16/10;flex:none;padding:20px}
+  .slide.big .stage img,.slide.big .stage video{inset:20px;width:calc(100% - 40px);height:calc(100% - 40px)}
+  .slide.big .info{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);column-gap:40px;align-content:start;padding:30px 30px 28px}
+  .slide.big .info>*{grid-column:1}
+  .slide.big .badge{justify-self:start}
+  .slide.big .info>ul{grid-column:2;grid-row:1/span 5;margin-top:8px}
+  @media (max-width:760px){.slide.big .info{grid-template-columns:minmax(0,1fr)}.slide.big .info>ul{grid-column:1;grid-row:auto}}
   .media{border-right:1px dashed var(--ink);display:flex;flex-direction:column}
   .stage{position:relative;flex:1;display:flex;align-items:center;justify-content:center;padding:16px;min-height:340px;
     background-image:radial-gradient(var(--dots) 1px, transparent 1.3px);background-size:18px 18px}
@@ -446,7 +513,8 @@
       <div class="spec" aria-label="lab summary">
         <div class="spec-h"><span>v0.1</span><span><i class="dot"></i>in progress</span></div>
         <dl>
-          <div><dt>projects</dt><dd id="specN">04</dd></div>
+          <div><dt>projects</dt><dd id="specN">03</dd></div>
+          <div><dt>rice</dt><dd id="specR">01</dd></div>
           <div><dt>stack</dt><dd>html · css · js</dd></div>
           <div><dt>hosting</dt><dd>GitHub Pages</dd></div>
         </dl>
@@ -471,7 +539,6 @@
 
     <main class="main">
       <div id="sections"></div>
-      <section class="extras" id="sec-extras" data-key="extras"></section>
       <p class="more">&gt; more soon_</p>
       <div class="support support-bottom"><span>// like what I do? you can support me</span><a href="https://ko-fi.com/K8L129VI21" target="_blank" rel="noopener"><img src="https://ko-fi.com/img/githubbutton_sm.svg" alt="Support me on Ko-fi"></a></div>
     </main>
@@ -655,6 +722,47 @@ fetch("https://api.github.com/users/" + CONFIG.name + "/events/public?per_page=3
   $("kvCommit").innerHTML = `<a href="https://github.com/${esc(repo)}/commit/${esc(c.sha)}" target="_blank" rel="noopener" title="${esc(repo)}">${esc(msg)}</a><span>· ${ago}</span>`;
   $("kvCommitRow").hidden = false;
 }).catch(() => {});
+
+// franja de GitHub: contribucions de l'últim any (API pública de tercers) i últims commits (API de GitHub); cada part s'amaga si falla
+{
+  const gh = $("gh"), ago = t => { const m = Math.max(1, Math.round((Date.now() - new Date(t)) / 60000)); return m < 60 ? m + "m" : m < 1440 ? Math.round(m / 60) + "h" : m < 43200 ? Math.round(m / 1440) + "d" : Math.round(m / 43200) + "mo"; };
+  // esquelet mentre carrega (o si no es pot carregar): la franja sempre hi és
+  $("ghCal").innerHTML = "<i></i>".repeat(7 * (innerWidth < 700 ? 26 : 53));
+    $("ghLog").innerHTML = '<li><span class="off">loading…</span></li>';
+  fetch("https://github-contributions-api.jogruber.de/v4/" + CONFIG.name + "?y=last").then(r => r.ok ? r.json() : Promise.reject()).then(j => {
+    let days = (j.contributions || []).filter(d => d && d.date); if (!days.length) throw 0;
+    const total = days.reduce((a, d) => a + (d.count || 0), 0);
+    if (innerWidth < 700) days = days.slice(-26 * 7);   // mòbil: mig any, perquè les caselles no quedin minúscules
+    const dow = new Date(days[0].date + "T00:00:00Z").getUTCDay();
+    $("ghCal").innerHTML = '<i class="e"></i>'.repeat(dow) + days.map(d => `<i class="l${Math.min(4, d.level | 0)}" data-c="${d.count | 0}" data-d="${esc(d.date)}"></i>`).join("");
+    $("ghCal").setAttribute("aria-label", total.toLocaleString("en-GB") + " contributions in the last year");
+  }).catch(() => {});
+  fetch("https://api.github.com/search/commits?q=author:" + encodeURIComponent(CONFIG.name) + "&sort=author-date&order=desc&per_page=5").then(r => r.ok ? r.json() : Promise.reject()).then(j => {
+    const it = (j.items || []).slice(0, 5); if (!it.length) throw 0;
+    $("ghLog").innerHTML = it.map(c => { const repo = c.repository ? c.repository.name : "", msg = (c.commit.message || "").split("\n")[0];
+      return `<li><a href="${esc(c.html_url)}" target="_blank" rel="noopener" title="${esc(c.repository ? c.repository.full_name : "")}"><b>${esc(repo)}</b>${esc(msg)}</a><span>${ago(c.commit.author.date)}</span></li>`; }).join("");
+  }).catch(() => { $("ghLog").innerHTML = '<li><span class="off">commits unavailable right now</span></li>'; });
+}
+
+// indicador de les caselles del gràfic: dia i nombre de contribucions
+{
+  const cal = $("ghCal"), tip = document.createElement("div"); tip.className = "gh-tip"; tip.hidden = true; document.body.appendChild(tip);
+  let hideT = 0;
+  const show = (el, touch) => {
+    if (!el || !el.dataset || el.dataset.d === undefined) { tip.hidden = true; return; }
+    const n = +el.dataset.c, d = new Date(el.dataset.d + "T00:00:00Z");
+    tip.innerHTML = `<b>${n ? n : "No"}</b> contribution${n === 1 ? "" : "s"}<span>${d.toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", year: "numeric", timeZone: "UTC" })}</span>`;
+    tip.hidden = false;
+    const r = el.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight;
+    tip.style.left = Math.max(8, Math.min(innerWidth - w - 8, r.left + r.width / 2 - w / 2)) + "px";
+    tip.style.top = (r.top - h - 9 < 8 ? r.bottom + 9 : r.top - h - 9) + "px";
+    clearTimeout(hideT); if (touch) hideT = setTimeout(() => { tip.hidden = true; }, 2200);
+  };
+  cal.addEventListener("pointermove", e => show(e.target, e.pointerType === "touch"));
+  cal.addEventListener("pointerdown", e => show(e.target, e.pointerType === "touch"));
+  cal.addEventListener("pointerleave", e => { if (e.pointerType !== "touch") tip.hidden = true; });
+  addEventListener("scroll", () => { tip.hidden = true; }, { passive: true });
+}
 
 // --- estat de Discord (Lanyard) ---
 async function lanyard(){
@@ -991,6 +1099,12 @@ function asciiDraw(t){
   };
   const jumpTo = y => scrollTo({ top: y, behavior: "instant" });
   $("scrollhint").addEventListener("click", () => goTo(labSec.offsetTop));
+  document.querySelectorAll("[data-golab]").forEach(a => a.addEventListener("click", e => {
+    e.preventDefault();
+    const sec = window.labRoot ? window.labRoot.getElementById("sec-" + a.dataset.golab) : null;   // baixa directament a la secció del lab
+    const g = sec && sec.previousElementSibling, off = 24 + (g && g.classList.contains("group-h") ? g.offsetHeight + 26 : 0);
+    goTo(sec ? Math.max(labSec.offsetTop, Math.round(sec.getBoundingClientRect().top + scrollY - off)) : labSec.offsetTop);
+  }));
   // entre la principal i el lab no es pot quedar a mitges: sempre salta de l'una a l'altre
   // (rodeta/trackpad: un sol gest; tàctil, teclat i barra de scroll: en deixar anar, s'acaba el tram segons la direcció)
   const body = document.body;
@@ -1041,13 +1155,14 @@ function asciiDraw(t){
   }, { passive: true });
   // enllaç directe al lab (iuer0.com/#lab o iuer0.com/lab): sense pantalla d'entrada
   if (location.hash.length > 1){
-    addEventListener("load", () => { const h = location.hash.slice(1); if (h === "lab" || ["vectorheart","raulette"].includes(h)) labSec.scrollIntoView({ behavior: "instant" }); sync(); });
+    addEventListener("load", () => { const h = location.hash.slice(1); if (h === "lab" || ["vectorheart","raulette","rice"].includes(h)) labSec.scrollIntoView({ behavior: "instant" }); sync(); });
   }
 }
 </script>
 <script>
 (function(){
 const host = document.getElementById("labshadow"), R = host.attachShadow({ mode: "open" });
+window.labRoot = R;   // la portada l'usa per baixar directament a una secció del lab
 R.appendChild(document.getElementById("labtpl").content.cloneNode(true));
 // ── Afegir un projecte = afegir un objecte a aquesta llista ──
 const PROJECTS = [
@@ -1121,6 +1236,38 @@ const PROJECTS = [
     },
     site: ["raulette.es", "https://raulette.es", "SrCente", "https://github.com/SrCente"],
     links: [["code ↗", "https://github.com/iuer0/raulette"]]
+  },
+  {
+    id: "rice", part: "rice", big: true, title: "Smoked Glass", badge: "desktop · Arch Linux · Hyprland", kind: "desktop", year: "2026", ver: "live",
+    tags: ["hyprland", "quickshell", "qml", "lua", "bash"],
+    desc: "My Arch Linux desktop, built on Hyprland and Quickshell: translucent black glass, white rims, rounded corners, soft synthesised sounds and colour palettes that switch live. The bar, the side panel, the widgets, the settings window and the lock and login screens are all written in QML, so every part of the desktop shares the same style.",
+    points: [
+      "Desktop widgets folded into a square of tiles that unfolds into a grid: clock, music, weather, gauges, calendar, notifications, network, processes, disks, GitHub contributions, synced lyrics and more.",
+      "A side panel that unrolls diagonally from the bar, with its own pages for sound, network, Bluetooth, battery, notifications and the clipboard.",
+      "21 colour palettes and still or video wallpapers, switched live from a single menu.",
+      "Matching themes for the apps I use too: kitty, GTK, Qt, rofi, Obsidian and Spotify."
+    ],
+    shots: [
+      ["img/rice/escriptori.jpg", "The desktop with the widgets folded"],
+      ["img/rice/ginys.jpg", "Widgets unfolded, with the side panel"],
+      ["img/rice/aparenca.jpg", "Appearance menu: wallpapers and palettes"],
+      ["img/rice/configuracio.jpg", "System settings window"]
+    ],
+    deep: {
+      blocks: [
+        { side: "w", h: "// how it is built", kv: [
+          ["Hyprland · Lua", "Monitors, GPUs, input, window rules and keybindings live in one Lua config. Games get their own rules: no blur, fully opaque and direct scanout."],
+          ["Quickshell · QML", "One entry file and a shared-state singleton that holds audio, network, battery, weather, notifications and media. Quickshell reloads itself when a file is saved."],
+          ["Bash helpers", "More than twenty small scripts do the rest: switching palette, the blurred wallpaper copy, screenshots, the screen-share picker, the clipboard, the update count, the position for the weather and more."],
+          ["Palettes", "Colours are written once, in the reference palette, and one command switches Quickshell, GTK, Qt, kitty, the cursor and more to another one."],
+          ["Gaming", "Steam and Epic start on the NVIDIA GPU with their own settings, while video decoding stays on the AMD one. An FPS overlay toggles with Right Shift + F12."]
+        ]},
+        { side: "w", h: "// running it", p: [
+          "Made for Arch Linux with Hyprland 0.55 or newer (tested on 0.57), on an AMD + NVIDIA laptop with a 2560×1600 display; other hardware will need some tweaking. An install script copies the config into ~/.config and backs up whatever it overwrites. The repository lists every file, script and keybinding."
+        ]}
+      ]
+    },
+    links: [["code ↗", "https://github.com/iuer0/dotfiles"]]
   }
 ];
 
@@ -1128,7 +1275,8 @@ const PROJECTS = [
 PROJECTS.forEach(p => { p.shots = p.shots.map(s => s.map((v, i) => (i === 1 || !v) ? v : "lab/" + v)); });
 const esc = s => s.replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]));
 const pad = n => String(n).padStart(2, "0");
-R.getElementById("specN").textContent = pad(PROJECTS.length);
+R.getElementById("specN").textContent = pad(PROJECTS.filter(p => p.part !== "rice").length);
+R.getElementById("specR").textContent = pad(PROJECTS.filter(p => p.part === "rice").length);
 
 const ICON = '<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><polygon fill="currentColor" points="20.9,9.1 18.1,11.9 12.1,5.9 14.9,3.1"/><g fill="none" stroke="currentColor" stroke-linecap="round"><path d="M5.5 20.5 L15.6 10.4" stroke-width="2.4"/><path d="M9.3 9.3 L19.2 19.2" stroke-width="2.6"/><path d="M6.44 3.85 A3.2 3.2 0 1 1 3.85 6.44" stroke-width="2.6" stroke-linecap="butt"/></g></svg>';
 const media = m => /\.mp4$/.test(m[0])
@@ -1146,7 +1294,7 @@ const deepHtml = d => `
       </div>`).join("")}</div>
   </div>`;
 const card = p => `
-  <article class="slide" data-id="${p.id}" aria-label="${esc(p.title)}">
+  <article class="slide${p.big ? " big" : ""}" data-id="${p.id}" aria-label="${esc(p.title)}">
     <div class="media">
       ${p.shots.length ? `<div class="stage">${media(p.shots[0])}</div>
       <div class="thumbs">${p.shots.map((s, k) => `<button type="button" data-k="${k}" class="${k ? "" : "on"}">${k + 1}</button>`).join("")}<span class="cap">${esc(p.shots[0][1])}</span></div>` : `<div class="stage empty"><span>// preview coming soon</span></div>
@@ -1169,28 +1317,18 @@ const SECTIONS = [];
 PROJECTS.forEach(p => {
   const key = p.group || p.id;
   let s = SECTIONS.find(x => x.key === key);
-  if (!s) SECTIONS.push(s = { key, title: p.group || p.title, items: [] });
+  if (!s) SECTIONS.push(s = { key, title: p.group || p.title, part: p.part || "projects", items: [] });
   s.items.push(p);
 });
-R.getElementById("idx").innerHTML = SECTIONS.map((s, i) => `<a href="#sec-${s.key}" data-key="${s.key}">${pad(i + 1)} ${esc(s.title)}</a>`).join("");
-R.getElementById("sections").innerHTML = SECTIONS.map((s, i) => `
+SECTIONS.forEach((s, i) => { s.n = SECTIONS.slice(0, i).filter(x => x.part === s.part).length + 1; });   // cada apartat numera des d'1
+const partHead = (s, i, fn) => (i === 0 || SECTIONS[i - 1].part !== s.part) ? fn(SECTIONS.filter(x => x.part === s.part).length) : "";
+R.getElementById("idx").innerHTML = SECTIONS.map((s, i) => partHead(s, i, () => `<span class="idx-g">${esc(s.part)}</span>`) + `<a href="#sec-${s.key}" data-key="${s.key}">${pad(s.n)} ${esc(s.title)}</a>`).join("");
+R.getElementById("sections").innerHTML = SECTIONS.map((s, i) => partHead(s, i, n => `<div class="group-h"><span>${esc(s.part)}</span><i></i><b>${pad(n)}</b></div>`) + `
   <section class="proj" id="sec-${s.key}" data-key="${s.key}">
-    <div class="proj-h"><b>${pad(i + 1)}</b>// ${esc(s.title)}</div>
+    <div class="proj-h"><b>${pad(s.n)}</b>// ${esc(s.title)}</div>
     ${s.items.length > 1 ? `<div class="tabs" role="tablist">${s.items.map(p => `<button class="tab" role="tab" type="button" data-id="${p.id}">${esc(p.title)}</button>`).join("")}</div>` : ""}
     ${s.items.map(p => `<div class="item" data-id="${p.id}"><div class="deck">${card(p)}</div>${p.deep ? deepHtml(p.deep) : ""}</div>`).join("")}
   </section>`).join("");
-
-// dotfiles: configuracions personals, no son projectes (llista curta; afegir-ne mes aqui)
-const EXTRAS = [
-  { title: "arch setup", stack: "Arch Linux · Hyprland · Quickshell", url: "https://github.com/iuer0/dotfiles" }
-];
-R.getElementById("sec-extras").innerHTML = `
-  <div class="proj-h"><b>+</b>// dotfiles </div>
-  <div class="xlist">
-    <p class="xint">check out my dotfiles</p>
-    ${EXTRAS.map(x => `<div class="xrow"><b>${esc(x.title)}</b><span>${esc(x.stack)}</span><a href="${x.url}" target="_blank" rel="noopener">github ↗</a></div>`).join("")}
-  </div>`;
-R.getElementById("idx").insertAdjacentHTML("beforeend", `<a class="extra" href="#sec-extras" data-key="extras">+ dotfiles</a>`);
 
 // si l'usuari prefereix menys moviment, els vídeos no es reprodueixen sols
 const calm = matchMedia("(prefers-reduced-motion:reduce)").matches;
@@ -1225,7 +1363,6 @@ R.getElementById("sections").addEventListener("click", e => {
   const upd = () => {
     let cur = SECTIONS[0].key;
     R.querySelectorAll(".proj").forEach(sec => { if (sec.getBoundingClientRect().top <= 170) cur = sec.dataset.key; });
-    if (R.getElementById("sec-extras").getBoundingClientRect().top <= 170) cur = "extras";
     mark(cur);
   };
   addEventListener("scroll", upd, { passive: true }); upd(); }
