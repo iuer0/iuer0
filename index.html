@@ -680,7 +680,7 @@ const PAL = {   // [dia, nit] en rgba
   dots:[[28,19,21,.16],[214,166,172,.16]],  frame:[[28,19,21,.55],[222,183,188,.35]],
   ghost:[[28,19,21,.30],[238,187,194,.30]], ghostfill:[[28,19,21,.035],[238,187,194,.045]]
 };
-const THEMES = { online:[0,0], dnd:[1,1], idle:[1,0], offline:[1,0] };
+const THEMES = { online:[1,0], dnd:[1,0], idle:[1,0], offline:[1,0] };   // només el tema fosc, sigui quin sigui l'estat
 const lerp = (a, b, t) => a + (b - a) * t;
 const mix2 = (a, b, t) => `rgba(${[0,1,2].map(i => Math.round(lerp(a[i], b[i], t))).join(",")},${lerp(a[3], b[3], t).toFixed(3)})`;
 // 3 colors: passa per un blau de capvespre en lloc d'un gris
@@ -688,13 +688,13 @@ const mixc = (p, t) => p.length === 3 ? (t < .5 ? mix2(p[0], p[1], t * 2) : mix2
 // el text canvia més de pressa al mig perquè no es perdi mai durant la transició
 const SHARP = { ink:1, muted:1, oninv:1 };
 const sharp = t => { const f = x => 1 / (1 + Math.exp(-14 * (x - .5))); return (f(t) - f(0)) / (f(1) - f(0)); };
-let N = 0, D = 0, NT = -1, DT = -1, tw = 0;
+let N = 1, D = 0, NT = -1, DT = -1, tw = 0;
 function applyTheme(){
   const st = document.documentElement.style;
   for (const k in PAL) st.setProperty("--" + k, mixc(PAL[k], SHARP[k] ? sharp(N) : N));
   st.setProperty("--n", N.toFixed(3)); st.setProperty("--d", D.toFixed(3));
 }
-function setTheme(status, instant){
+function setTheme(status, instant){   // el tema és sempre el fosc; l'estat només canvia l'etiqueta
   const [nt, dt] = THEMES[status] || THEMES.offline;
   if (nt === NT && dt === DT) return;
   NT = nt; DT = dt;
@@ -713,6 +713,7 @@ function setTheme(status, instant){
 const FORCE = new URLSearchParams(location.search).get("status");
 { let last = FORCE; if (!last) try{ last = localStorage.getItem("iuer0-status"); }catch(e){}
   if (last){ setTheme(last, true); renderTags(last); } }
+applyTheme();   // fosc des del primer moment
 CONFIG.links.forEach(l => {
   const a = document.createElement("a");
   a.innerHTML = `${ico(l.icon)}<span>${esc(l.label)}</span>`;
