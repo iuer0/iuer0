@@ -134,13 +134,13 @@
   /* bloc d'informació tipus fastfetch: sense línies, clau en rosa i valor alineat */
   .kv{margin:14px 0 0;font-family:var(--mono);font-size:.7rem;line-height:1.55;display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:16px;row-gap:3px}
   .kv div{display:contents}
+  .kv div[hidden]{display:none}
   .kv dt{color:var(--blue);font-weight:600} .kv dd{color:var(--ink);min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   #kvCommit{display:flex;gap:6px}
   #kvCommit a,#kvCommit span{min-width:0;overflow:hidden;text-overflow:ellipsis}
   #kvCommit span{flex:none;color:var(--muted)}
   .kv dd a{color:inherit;text-decoration:underline;text-decoration-color:var(--blue);text-underline-offset:3px}
   .kv dd a:hover{color:var(--blue)}
-  .quote{margin:16px 0 0;font-family:var(--mono);font-size:.64rem;color:var(--muted)}
   .typed{font-family:var(--mono);font-size:.8rem;margin-top:4px;min-height:2.9em;line-height:1.45}
   .typed .pr{color:var(--blue)}
   .typed .out{color:var(--ink)}
@@ -270,7 +270,6 @@
       <div class="rule"></div>
       <div class="tags" id="tags"></div>
       <dl class="kv" id="kv"></dl>
-      <p class="quote" id="quote"></p>
       <p class="typed"><span id="typed"></span><span class="cursor"></span></p>
       <div class="activity" id="activity"></div>
     </main>
@@ -491,9 +490,8 @@ const CONFIG = {
   avatar: AVATAR_DATA,
   avatarNight: "avatar-night.jpg",      // la pfp va dins del fitxer (base64), no cal cap altre arxiu     // la teva pfp (mateixa carpeta que l'index.html)
   lang: "cat / es / en",      // línia sota "IT Student"
-  terminal: { prompt: "root@iuer0:~#", cmd: "whoami", out: "iuer0" },   // la línia animada sota "IT Student"
+  terminal: { prompt: "root@iuer0:~#", cmd: "# there's no place like 127.0.0.1", out: "" },   // la línia animada sota "IT Student"
   info: [["studying", "CFGM · SMX"], ["now", "learning programming"], ["terminal", "kitty"], ["desktop", "Arch · Hyprland"]],   // files fixes del bloc de la targeta (després hi van time i latest commit, en directe)
-  quote: "# there's no place like 127.0.0.1",
   tz: "Europe/Madrid",
   tags: ["ensopit"],          // la resta (available / afk) s'afegeix sola segons Discord
   discordId: "620169027612049409",            // la teva ID de Discord (via Lanyard) per l'estat en directe
@@ -616,7 +614,7 @@ function terminal(t){
   const el = $("typed"), still = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const GL = "01#$%&*+<>/\\|~";
   const draw = (cmd, out) => {
-    el.innerHTML = '<span class="pr">' + t.prompt + '</span> ' + cmd + (out === null ? "" : '<br><span class="out">' + out + '</span>');
+    el.innerHTML = '<span class="pr">' + t.prompt + '</span> ' + cmd + (!out ? "" : '<br><span class="out">' + out + '</span>');
   };
   if (still){ draw(t.cmd, t.out); return; }
   (function run(){
@@ -649,7 +647,6 @@ $("wrap").classList.add("show"); terminal(CONFIG.terminal);
 $("cstatus").textContent = CONFIG.lang;
 $("kv").innerHTML = CONFIG.info.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")
   + '<div><dt>time</dt><dd id="kvTime">…</dd></div><div id="kvCommitRow" hidden><dt>commit</dt><dd id="kvCommit"></dd></div>';
-$("quote").textContent = CONFIG.quote;
 { const tick = () => { try { $("kvTime").textContent = new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: CONFIG.tz, timeZoneName: "short" }); } catch (e) {} };
   tick(); setInterval(tick, 20000); }
 // últim commit públic (API de GitHub, sense clau); si falla, la fila s'amaga
