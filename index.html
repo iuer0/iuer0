@@ -259,7 +259,7 @@
       <nav class="links hbtns" id="links"></nav>
     </section>
     <main class="card">
-      <div class="chead"><span id="chost"></span><div class="tags" id="tags"></div></div>
+      <div class="chead"><span id="kvTime">…</span><div class="tags" id="tags"></div></div>
       <div class="top">
         <div class="avatar" id="avatar"></div>
         <div class="ident">
@@ -492,9 +492,8 @@ const CONFIG = {
   avatarNight: "avatar-night.jpg",      // la pfp va dins del fitxer (base64), no cal cap altre arxiu     // la teva pfp (mateixa carpeta que l'index.html)
   lang: "cat / es / en",      // línia sota "IT Student"
   terminal: { prompt: "root@iuer0:~#", cmd: "# there's no place like 127.0.0.1", out: "" },   // la línia animada sota "IT Student"
-  info: [["studying", "CFGM · SMX"], ["now", "learning programming"], ["terminal", "kitty"], ["desktop", "Arch · Hyprland"]],   // files fixes del bloc de la targeta (després hi van time i latest commit, en directe)
+  info: [["studying", "CFGM · SMX"], ["now", "learning programming"], ["terminal", "kitty"], ["desktop", "Arch · Hyprland"]],   // files fixes del bloc de la targeta (després hi va commit, en directe; l'hora i l'estat van a la capçalera)
   tz: "Europe/Madrid",
-  host: "iuer0@arch:~",       // text de la capçalera de la targeta (l'estat de Discord va a la dreta)
   discordId: "620169027612049409",            // la teva ID de Discord (via Lanyard) per l'estat en directe
   // url = obre un enllaç · copy = copia el text al porta-retalls (per a IDs sense pàgina pública)
   links: [
@@ -645,9 +644,8 @@ let spot = null;   // marques de temps de Spotify (Lanyard)
 $("wrap").classList.add("show"); terminal(CONFIG.terminal);
 
 $("cstatus").textContent = CONFIG.lang;
-$("chost").textContent = CONFIG.host;
 $("kv").innerHTML = CONFIG.info.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")
-  + '<div><dt>time</dt><dd id="kvTime">…</dd></div><div id="kvCommitRow" hidden><dt>commit</dt><dd id="kvCommit"></dd></div>';
+  + '<div id="kvCommitRow" hidden><dt>commit</dt><dd id="kvCommit"></dd></div>';
 { const tick = () => { try { $("kvTime").textContent = new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: CONFIG.tz, timeZoneName: "short" }); } catch (e) {} };
   tick(); setInterval(tick, 20000); }
 // últim commit públic (API de GitHub, sense clau); si falla, la fila s'amaga
