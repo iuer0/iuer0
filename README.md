@@ -37,7 +37,7 @@ The page is a single HTML file (`index.html`): no frameworks, no packages and no
 |---|---|
 | `index.html` | The page itself, with the settings at the top of its script |
 | `lab/` | The portfolio screenshots in `lab/img/` and `lab/flora-bg.js`, the animated ASCII lily-field background (no dependencies, options as `data-*` attributes on the script tag) |
-| `avatar*.jpg`, `favicon*`, `og.png` | Avatars, icons and the link-preview image (2400×1260, used by Discord and other apps) |
+| `avatar*.jpg`, `favicon*`, `og.png` | Avatars, icons and the link-preview image (1200×300, used by Discord and other apps) |
 | `CNAME` | Custom domain for GitHub Pages |
 
 ## Making it yours
