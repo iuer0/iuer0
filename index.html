@@ -225,13 +225,12 @@
     .hbtns a:hover{background:var(--blue);border-color:var(--blue);color:#fff;transform:translate(-2px,-2px);box-shadow:3px 3px 0 var(--ink)}
   }
   .hbtns a.copied{background:var(--ink);border-color:var(--ink);color:var(--oninv)}
-  /* franja de GitHub (gràfic de contribucions de l'any + últims commits) */
-  .gh{grid-column:1/-1;justify-self:stretch;min-width:0;--px:22px;position:relative;background:var(--card);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--ink);padding:0 var(--px) 16px}
-  .gh[hidden]{display:none}
-  .gh .chead{margin-bottom:16px}
-  .gh-b{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(22px,4vw,48px);align-items:start}
-  .gh-b>[hidden]{display:none}
-  .gh-b>:only-child{grid-column:1/-1}
+  /* GitHub: contribucions de l'any (sota els botons) i últims commits (sota la targeta) */
+  .col2{display:grid;gap:18px;width:min(410px,90vw);min-width:0}
+  .col2 .card{width:auto}
+  .gp{--px:22px;position:relative;min-width:0;background:var(--card);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--ink);padding:0 var(--px) 16px}
+  .gp .chead{margin-bottom:14px}
+  .ghc{margin-top:30px;max-width:640px;padding:16px var(--px)}
   .gh-cal{display:grid;grid-template-rows:repeat(7,auto);grid-auto-flow:column;grid-auto-columns:1fr;gap:3px}
   .gh-cal i{display:block;aspect-ratio:1;background:rgba(242,230,232,.07)}
   .gh-cal i.l1,.gh-leg i.l1{background:#5a2230} .gh-cal i.l2,.gh-leg i.l2{background:#8f3347}
@@ -239,7 +238,7 @@
   .gh-cal i.e{background:none}
   .gh-leg{display:flex;align-items:center;justify-content:flex-end;gap:3px;margin-top:9px;font-family:var(--mono);font-size:.6rem;color:var(--muted)}
   .gh-leg span{margin:0 4px}.gh-leg i{width:10px;height:10px;background:rgba(242,230,232,.07)}
-  .gh-log{margin:0;padding:0;list-style:none;font-family:var(--mono);font-size:.7rem;line-height:1.5;display:grid;gap:5px;min-width:0}
+  .gh-log{margin:0;padding:0;list-style:none;font-family:var(--mono);font-size:.7rem;line-height:1.5;display:grid;gap:6px;min-width:0}
   .gh-log li{display:flex;gap:10px;min-width:0;align-items:baseline}
   .gh-log a{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink);text-decoration:none}
   .gh-log a:hover{text-decoration:underline;text-decoration-color:var(--blue);text-underline-offset:3px}
@@ -247,10 +246,10 @@
   .gh-log span{flex:none;color:var(--muted)}
   .gh-log .off{flex:1}
   /* finestres baixes: la franja quedaria tallada per sota de la portada */
-  @media (min-width:901px) and (max-height:700px){.gh{display:none!important}}
+  @media (min-width:901px) and (max-height:760px){.gp{display:none!important}}
   @media (max-width:900px){
     #scrollhint{display:none}
-    .gh{--px:16px}.gh-b{grid-template-columns:minmax(0,1fr);gap:20px}
+    .gp{--px:16px}.ghc{width:100%}.col2{justify-self:start;width:100%}
     .wrap{grid-template-columns:minmax(0,1fr);justify-items:start;gap:34px;width:min(560px,100% - 32px);padding:calc(var(--bh) + 26px) 0 110px}
     .headline{font-size:clamp(2.3rem,10vw,3.4rem)}
   }
@@ -281,7 +280,11 @@
       <p class="lead">IT student finishing the CFGM in microcomputer systems and networks. I like networking and, above all, cybersecurity: figuring out how things really work underneath. I'm also very into Linux, and lately I've been getting interested in programming.</p>
       <div class="chips"><span>Linux</span><span>Bash</span><span>Networking</span><span>TCP/IP</span><span>DNS &amp; DHCP</span><span>FTP</span><span>Mail</span><span>Cybersecurity</span></div>
       <nav class="links hbtns" id="links"></nav>
+      <section class="gp ghc" aria-label="GitHub contributions, last year">
+        <div class="gh-cal" id="ghCal"></div>
+      </section>
     </section>
+    <div class="col2">
     <main class="card">
       <div class="chead"><span id="kvTime">…</span><div class="tags" id="tags"></div></div>
       <div class="top">
@@ -298,13 +301,11 @@
       <p class="typed"><span id="typed"></span><span class="cursor"></span></p>
       <div class="activity" id="activity"></div>
     </main>
-    <section class="gh" id="gh">
-      <div class="chead"><span>// github</span><div class="tags" id="ghTotal"></div></div>
-      <div class="gh-b">
-        <div class="gh-c" id="ghC"><div class="gh-cal" id="ghCal"></div><div class="gh-leg"><span>less</span><i class="l0"></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i><span>more</span></div></div>
-        <ol class="gh-log" id="ghLog"></ol>
-      </div>
+    <section class="gp ghl">
+      <div class="chead"><span>// latest commits</span></div>
+      <ol class="gh-log" id="ghLog"></ol>
     </section>
+    </div>
   </div>
 
 <section id="lab" aria-label="lab"><div id="floraBox"></div><div id="labshadow"></div></section>
@@ -692,16 +693,15 @@ fetch("https://api.github.com/users/" + CONFIG.name + "/events/public?per_page=3
   const gh = $("gh"), ago = t => { const m = Math.max(1, Math.round((Date.now() - new Date(t)) / 60000)); return m < 60 ? m + "m" : m < 1440 ? Math.round(m / 60) + "h" : m < 43200 ? Math.round(m / 1440) + "d" : Math.round(m / 43200) + "mo"; };
   // esquelet mentre carrega (o si no es pot carregar): la franja sempre hi és
   $("ghCal").innerHTML = "<i></i>".repeat(7 * (innerWidth < 700 ? 26 : 53));
-  $("ghTotal").textContent = "loading…";
-  $("ghLog").innerHTML = '<li><span class="off">loading…</span></li>';
+    $("ghLog").innerHTML = '<li><span class="off">loading…</span></li>';
   fetch("https://github-contributions-api.jogruber.de/v4/" + CONFIG.name + "?y=last").then(r => r.ok ? r.json() : Promise.reject()).then(j => {
     let days = (j.contributions || []).filter(d => d && d.date); if (!days.length) throw 0;
     const total = days.reduce((a, d) => a + (d.count || 0), 0);
     if (innerWidth < 700) days = days.slice(-26 * 7);   // mòbil: mig any, perquè les caselles no quedin minúscules
     const dow = new Date(days[0].date + "T00:00:00Z").getUTCDay();
     $("ghCal").innerHTML = '<i class="e"></i>'.repeat(dow) + days.map(d => `<i class="l${Math.min(4, d.level | 0)}" title="${d.count} contributions · ${esc(d.date)}"></i>`).join("");
-    $("ghTotal").textContent = total.toLocaleString("en-GB") + " contributions · last year";
-  }).catch(() => { $("ghTotal").textContent = "contributions unavailable"; });
+    $("ghCal").title = total.toLocaleString("en-GB") + " contributions in the last year";
+  }).catch(() => {});
   fetch("https://api.github.com/search/commits?q=author:" + encodeURIComponent(CONFIG.name) + "&sort=author-date&order=desc&per_page=5").then(r => r.ok ? r.json() : Promise.reject()).then(j => {
     const it = (j.items || []).slice(0, 5); if (!it.length) throw 0;
     $("ghLog").innerHTML = it.map(c => { const repo = c.repository ? c.repository.name : "", msg = (c.commit.message || "").split("\n")[0];
