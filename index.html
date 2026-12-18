@@ -770,14 +770,70 @@ function asciiDraw(t){
     aStat.width = cv.width; aStat.height = cv.height;
     const c2 = aStat.getContext("2d"); c2.setTransform(dpr, 0, 0, dpr, 0, 0); c2.font = font; c2.textBaseline = "top";
     const S = mk(), put = S.put;
-    const row = p => rows * (.26 + p * .74);
-    aSky = new Float32Array(cols);
-    for (let x = 0; x < cols; x++) aSky[x] = row(prof(x / cols)) + (fbm(x * .7, .5, 3) - .5) * 1.8;
-    // agulles arrodonides de conglomerat (cúpules de parets verticals) sobre la silueta del massís
-    const doms = [];
-    for (let k = 0; k < 46; k++){ const f0 = .29 + .5 * hsh(k, 1); doms.push([cols * f0, cols * (.004 + .009 * hsh(k, 2)), rows * (.012 + .05 * hsh(k, 3)) * (f0 < .63 ? 1 : .7) * (f0 > .78 ? .3 : 1)]); }
-    for (let x = 0; x < cols; x++){ let bmp = 0; for (const [cx, w, h] of doms){ const u = (x - cx) / w; if (Math.abs(u) < 1) bmp = Math.max(bmp, Math.pow(1 - u * u, .35) * h); } aSky[x] -= bmp; }
+    const row = p => rows * (.3 + p * .7);
     const smo = (a, b, v) => sm(Math.max(0, Math.min(1, (v - a) / (b - a))));
+    // ---- massís de Montserrat: vessant boscós + agulles de conglomerat (monòlits alts, estrets i arrodonits) pintats de lluny a prop ----
+    const G = new Array(cols * rows);
+    const gset = (x, y, ch, c, a) => { x |= 0; y |= 0; if (x < 0 || x >= cols || y < 0 || y >= rows) return; G[y * cols + x] = [ch, c, a]; };
+    const env = new Float32Array(cols);
+    for (let x = 0; x < cols; x++) env[x] = row(prof(x / cols)) + (fbm(x * .5, .5, 3) - .5) * 1.5;
+    for (let x = 0; x < cols; x++){
+      const fx = x / cols, top = Math.floor(env[x]);
+      for (let y = Math.max(0, top); y < rows; y++){
+        const dep = y - top, cn = fbm(x * .2, y * .34, 3);
+        const outcrop = fx > .4 && fx < .82 && y > rows * .86 && y < rows * .97 && fbm(x * .06 + 4, y * .1 + 4, 4) > .6;
+        if (outcrop){ const o = fbm(x * .3, y * .4, 2); gset(x, y, ".:;+="[Math.min(4, Math.floor(o * 5))], 1, .3 + .4 * o); continue; }
+        const dk = Math.min(1, dep / (rows * .25));
+        gset(x, y, cn > .62 ? "@" : cn > .53 ? "&" : cn > .45 ? "%" : cn > .38 ? "8" : "o", 0, .3 + .3 * cn + dk * .14);
+        if (hsh(x, y + 71) < .035) gset(x, y, "'", 1, .3);
+      }
+    }
+    const ND = [];
+    ND.push({ cx: .47, w: .09, h: .11, z: 0, wall: 1, sd: 91 }, { cx: .58, w: .075, h: .1, z: 1, wall: 1, sd: 92 }, { cx: .76, w: .05, h: .11, z: 0, wall: 1, sd: 93 }, { cx: .66, w: .04, h: .08, z: 1, wall: 1, sd: 94 });
+    for (let k = 0; k < 92; k++){
+      const r = hsh(k, 9), f0 = r < .66 ? .36 + .32 * hsh(k, 1) : .7 + .15 * hsh(k, 1);
+      const hs = f0 < .69 ? 1 - Math.abs(f0 - .53) / .2 * .5 : .85 * (1 - Math.abs(f0 - .77) / .1 * .5);
+      ND.push({ cx: f0, w: .0045 + .0075 * hsh(k, 2), h: (.07 + .22 * Math.pow(hsh(k, 3), .8)) * Math.max(.35, hs), z: Math.floor(hsh(k, 4) * 3), sd: k });
+    }
+    ND.sort((a, b) => a.z - b.z || a.h - b.h);
+    const RK = " .:;=+*%#@";
+    for (const N of ND){
+      const cx = N.cx * cols, w = N.w * cols, h = N.h * rows, zf = (N.z + 1) / 3;
+      const base = env[Math.max(0, Math.min(cols - 1, Math.floor(cx)))] + rows * .02;
+      for (let x = Math.floor(cx - w); x <= Math.ceil(cx + w); x++){
+        if (x < 0 || x >= cols) continue;
+        const ex = (x - cx) / w; if (Math.abs(ex) > 1) continue;
+        const capH = h * Math.pow(Math.max(0, 1 - Math.pow(Math.abs(ex), N.wall ? 5 : 3.2)), N.wall ? .3 : .42) * (1 + (hsh(x, N.sd) - .5) * .05);
+        const top = Math.ceil(base - capH), bot = Math.ceil(env[x] + rows * .045);
+        const groove = vn(x * .85 + N.sd * 5.1, 1.7);
+        const edge = Math.abs(ex) > .84;
+        for (let y = top; y < bot; y++){
+          const dep = y - top;
+          const side = N.wall ? .5 + .4 * Math.sin(x * .25 + N.sd) : smo(-.4, .9, ex);
+          let b = .16 + .64 * side * (.5 + .5 * zf) + (hsh(x, y) - .5) * .16 - (groove < .3 ? .3 : 0) - Math.min(.2, dep / (rows * .3) * .2);
+          const a0 = .5 + .5 * zf;
+          if (dep === 0){ gset(x, y, Math.abs(ex) < .25 ? "_" : ex < 0 ? "/" : "\\", 1, (.55 + .3 * side) * a0); continue; }
+          if (edge){ gset(x, y, ex < 0 ? "(" : ")", side > .5 ? 1 : 0, (.4 + .45 * side) * a0); continue; }
+          if (y - top > 3 && Math.sin(y * 1.15 + vn(x * .2, N.sd) * 6) > .88){ gset(x, y, "-", 0, .5 * a0); continue; }   // estrats
+          if (groove < .3){ gset(x, y, "|!l1"[(x + y) % 4], 0, .62 * a0); continue; }
+          const lt = side * (.55 + .45 * zf) + (hsh(x, y) - .5) * .25 - (groove < .3 ? .35 : 0), hh = (x * 7 + y * 3) % 4;
+          if (lt > .6) gset(x, y, "%#@&"[hh], 1, (.45 + .5 * lt) * a0);
+          else if (lt > .3) gset(x, y, "=+*%"[hh], 0, (.55 + .3 * lt) * a0);
+          else gset(x, y, "|!l:"[hh], 0, .5 * a0);
+        }
+      }
+    }
+    // boira a la base de les agulles
+    for (let x = 0; x < cols; x++){ const fx = x / cols; if (fx < .27 || fx > .85) continue; for (let q = -3; q < 3; q++) if (hsh(x, q + 400) < .5) gset(x, env[x] + q, hsh(x, q) > .5 ? "." : ":", 1, .2); }
+    // pins als marges (primer pla)
+    for (let x = 0; x < cols; x++){
+      const fx = x / cols; if (!((fx < .14 || fx > .86) && hsh(x, 501) < .1)) continue;
+      const hh = 4 + Math.floor(hsh(x, 77) * 7), y0 = Math.floor(env[x]);
+      for (let k = 0; k < hh; k++){ const w = Math.floor(k * .5), yy = y0 - hh + k;
+        for (let q = -w; q <= w; q++) gset(x + q, yy, k === 0 ? "A" : q === -w ? "/" : q === w ? "\\" : (k % 2 ? "#" : "%"), 0, .85); }
+    }
+    aSky = new Float32Array(cols);
+    for (let x = 0; x < cols; x++){ let y = 0; while (y < rows && !G[y * cols + x]) y++; aSky[x] = y; }
     // via làctia: banda diagonal de pols d'estrelles amb vetes fosques de pols còsmica
     for (let y = 0; y < rows * .8; y++) for (let x = 0; x < cols; x++){
       if (y >= aSky[x] - 1) continue;
@@ -799,46 +855,7 @@ function asciiDraw(t){
       const v = g + g2;
       if (hsh(x, y + 4) < v * 1.8) put(v > .5 ? ";" : v > .25 ? ":" : ".", x, y, 2, Math.min(.7, v * .95) * (g2 > g ? .6 : 1));
     }
-    // massís de Montserrat: agulles de conglomerat (cares il·luminades, esquerdes verticals, vora lluminosa), vessant boscós i afloraments
-    for (let x = 0; x < cols; x++){
-      const fx = x / cols, top = Math.floor(aSky[x]);
-      const mw = fx < .27 ? 0 : fx < .62 ? 1 : Math.max(0, .8 * (1 - (fx - .62) / .2));
-      const rockD = rows * .15 * mw * (.55 + .9 * fbm(x * .07, 2, 3));
-      const sl = (aSky[Math.min(cols - 1, x + 1)] - aSky[Math.max(0, x - 1)]) / 2;
-      const fiss = vn(x * .55, 3.3);
-      for (let y = Math.max(0, top); y < rows; y++){
-        const dep = y - top;
-        if (dep === 0){   // vora superior: lluminosa a les cares de cara a la lluna (dreta)
-          put(sl > 1.1 ? "/" : sl < -1.1 ? "\\" : sl > .4 ? "," : sl < -.4 ? "'" : "_", x, y, 1, (.4 + .5 * (sl < 0 ? 1 : .5)) * left(x));
-          continue;
-        }
-        if (dep < rockD){
-          const gx = fbm((x + 1) * .1, y * .15 + 2, 4) - fbm((x - 1) * .1, y * .15 + 2, 4);
-          let sh = .5 + gx * 3.4 + (hsh(x, y) - .5) * .22 - (fiss < .3 ? .26 : 0) - dep / rockD * .12;
-          const strata = Math.sin(y * 1.3 + fbm(x * .1, y * .3, 2) * 7) > .86;
-          if (sh > .62) put(".:;=+*"[Math.min(5, Math.floor((sh - .62) * 16))], x, y, 1, Math.min(.95, .4 + (sh - .5) * 1.1) * left(x));
-          else if (fiss < .3) put("|!l1"[(x + y) % 4], x, y, 0, .7 * left(x));
-          else if (strata) put("-", x, y, 0, .55 * left(x));
-          else put("%#xX&"[(x + y * 3) % 5], x, y, 1, (.14 + .14 * (1 - sh)) * left(x));
-          continue;
-        }
-        // vessant: bosc dens + afloraments de roca clara (baix a la dreta del massís)
-        const cn = fbm(x * .2, y * .34, 3);
-        const outcrop = fx > .42 && fx < .8 && y > rows * .84 && y < rows * .96 && fbm(x * .06 + 4, y * .1 + 4, 4) > .6;
-        if (outcrop){ const o = fbm(x * .3, y * .4, 2); put(".:;+="[Math.min(4, Math.floor(o * 5))], x, y, 1, (.3 + .4 * o) * left(x)); continue; }
-        const dk = Math.min(1, dep / (rows * .25));
-        put(cn > .62 ? "@" : cn > .53 ? "&" : cn > .45 ? "%" : cn > .38 ? "8" : "o", x, y, 0, (.3 + .3 * cn + dk * .14) * left(x));
-        if (hsh(x, y + 71) < .035) put("'", x, y, 1, .3 * left(x));
-      }
-      // pins als marges (primer pla)
-      if ((fx < .14 || fx > .86) && hsh(x, 501) < .1){
-        const hh = 4 + Math.floor(hsh(x, 77) * 7), y0 = top;
-        for (let k = 0; k < hh; k++){
-          const w = Math.floor(k * .5), yy = y0 - hh + k; if (yy < 0) continue;
-          for (let q = -w; q <= w; q++) put(k === 0 ? "A" : q === -w ? "/" : q === w ? "\\" : (k % 2 ? "#" : "%"), x + q, yy, 0, .85 * left(x + q));
-        }
-      }
-    }
+    for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++){ const g = G[y * cols + x]; if (g) put(g[0], x, y, g[1], g[2] * left(x)); }
     // llums de la ciutat a la plana (dreta)
     aLights = [];
     for (let y = Math.floor(rows * .88); y < rows * .97; y++) for (let x = Math.floor(cols * .78); x < cols; x++) if (y > aSky[x] + 1 && hsh(x * 7, y * 3) < .07) aLights.push([x, y, hsh(x, y)]);
