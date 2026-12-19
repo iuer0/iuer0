@@ -197,7 +197,7 @@
   .col2{position:relative;display:flex;flex-direction:column;justify-content:flex-start;gap:30px;min-width:0;padding-top:14px}
   .col2 .note-h{font-style:italic;font-size:1rem;color:var(--muted);margin:0 0 12px;font-weight:400}
   /* graf de skills (canvas): sense caixa, damunt del fons */
-  .graph{position:relative;width:min(100%,560px);height:clamp(250px,36vh,350px);margin:0 0 4px}
+  .graph{position:relative;width:min(100%,560px);height:clamp(210px,27vh,270px);margin:0 0 4px}
   .graph canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
   .gexp{position:absolute;right:0;top:-26px;z-index:2;background:none;border:0;padding:4px 0;font:inherit;font-family:var(--mono);font-size:.7rem;letter-spacing:.02em;color:var(--muted);cursor:pointer;border-bottom:1px solid rgba(206,87,103,.6);transition:color .2s,border-color .2s}
   .gexp:hover,.gexp:focus-visible{color:var(--blue);border-color:var(--blue);outline:none}
@@ -222,8 +222,8 @@
   .fcard em{display:none}
   @media (hover:hover){.fcard:hover img{filter:none;border-color:var(--blue)}.fcard:hover b{color:var(--blue)}}
   /* contribucions: només la quadrícula, sota el text principal */
-  .ghc{margin:0;max-width:none}
-  .ghc .gh-cal{max-width:250px;gap:4px}
+  .ghc{margin:6px 0 0;max-width:520px}
+  .ghc .gh-cal{gap:3px}
   .gh-cal{display:grid;grid-template-rows:repeat(7,auto);grid-auto-flow:column;grid-auto-columns:1fr;gap:3px}
   .gh-cal i{display:block;aspect-ratio:1;background:rgba(242,230,232,.07)}
   .gh-cal i.l1,.gh-leg i.l1{background:#5a2230} .gh-cal i.l2,.gh-leg i.l2{background:#8f3347}
@@ -245,9 +245,9 @@
   .gh-log .off{flex:1}
   /* finestres baixes: la franja quedaria tallada per sota de la portada */
   @media (min-width:901px) and (max-height:760px){.gp{display:none!important}}
-  @media (min-width:901px) and (max-height:780px){.ghc{display:none!important}}
+  @media (min-width:901px) and (max-height:830px){.ghc{display:none!important}}
   @media (min-width:901px) and (max-height:820px){.graph{height:300px}}
-  @media (min-width:901px) and (max-height:940px){.ghl{display:none!important}}
+  @media (min-width:901px) and (max-height:860px){.ghl{display:none!important}}
   @media (max-width:900px){
     #scrollhint{display:none}
     .gp{width:100%}.ghc{max-width:none}
@@ -288,6 +288,10 @@
         <ul class="sr" id="gsr"></ul>
         <button class="gexp" id="gexp" type="button" aria-haspopup="dialog"></button>
       </div>
+      <section class="gp ghc" aria-label="GitHub contributions, last year">
+      <h3 class="chead">Contributions · last year</h3>
+      <div class="gh-cal" id="ghCal"></div>
+    </section>
     </section>
     <div class="col2">
       <div class="feat">
@@ -297,10 +301,6 @@
           <a class="fcard" href="#lab" data-golab="raulette"><img src="lab/img/feat-raulette.jpg" alt="" loading="lazy"><span><b>Raulette</b><i>game · school project</i></span><em aria-hidden="true">↓</em></a>
         </div>
       </div>
-    <section class="gp ghc" aria-label="GitHub contributions, last year">
-      <h3 class="chead">Contributions · last quarter</h3>
-      <div class="gh-cal" id="ghCal"></div>
-    </section>
     <section class="gp ghl">
       <h3 class="chead">Recent commits</h3>
       <ol class="gh-log" id="ghLog"></ol>
@@ -615,7 +615,8 @@ function initGraph(cfg, els = { box: $("graph"), cv: $("gcv"), sr: $("gsr") }, o
   const step = () => {
     const a = alpha, cx = W / 2, cy = H / 2, SX = W > 560 ? Math.min(1.9, Math.max(1, W / H / 1.7)) : 1;
     for (let i = 0; i < nodes.length; i++){ const p = nodes[i];
-      for (let j = i + 1; j < nodes.length; j++){ const q = nodes[j]; let dx = (p.x - q.x) / SX, dy = p.y - q.y, d2 = dx * dx + dy * dy + .01; if (d2 > 90000) continue; const f = (opts.rep || 3000) * (W < 560 ? .45 : 1) * (p.kind !== "tool" && q.kind !== "tool" ? 4 : 1) / d2 * a, d = Math.sqrt(d2); dx = dx / d * f; dy = dy / d * f; p.vx += dx; p.vy += dy; q.vx -= dx; q.vy -= dy; } }
+      for (let j = i + 1; j < nodes.length; j++){ const q = nodes[j]; let dx = (p.x - q.x) / SX, dy = p.y - q.y, d2 = dx * dx + dy * dy + .01; if (d2 > 90000) continue; const f = (opts.rep || 3000) * (W < 560 ? .45 : 1) * (p.kind !== "tool" && q.kind !== "tool" ? 4 : 1) / d2 * a, d = Math.sqrt(d2); if (p.kind !== "tool" && q.kind !== "tool"){ const ax = Math.abs(p.x - q.x), ay = Math.abs(p.y - q.y); if (ax < 125 && ay < 22){ const sg = p.y >= q.y ? 1 : -1, u = (22 - ay) * .06 * Math.max(a, .15); p.vy += sg * u; q.vy -= sg * u; } }   // les etiquetes de temes i projectes no s'han de tapar
+      dx = dx / d * f; dy = dy / d * f; p.vx += dx; p.vy += dy; q.vx -= dx; q.vy -= dy; } }
     for (const e of edges){ const dx = e.b.x - e.a.x, dy = e.b.y - e.a.y, d = Math.sqrt(dx * dx + dy * dy) || 1, f = (d - e.len) * e.k * a, fx = dx / d * f, fy = dy / d * f; e.a.vx += fx; e.a.vy += fy; e.b.vx -= fx; e.b.vy -= fy; }
     for (const n of nodes){
       n.vx += (cx - n.x) * .0014 * a * (n.kind === "root" ? 4 : 1); n.vy += (cy - n.y) * .0045 * a * (n.kind === "root" ? 8 : 1);
@@ -799,7 +800,7 @@ const tagsHTML = list => list.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${Stri
   // versió petita: només els temes (àrees) i els projectes; cada projecte s'enllaça amb les àrees de les eines que hi fa servir
   const small = { areas: Object.fromEntries(Object.keys(G.areas).map(a => [a, []])), projects: G.projects,
     extra: Object.entries(G.projects).flatMap(([n, p]) => Object.entries(G.areas).filter(([, t]) => p.uses.some(u => t.includes(u))).map(([a]) => [n, a])) };
-  initGraph(small, undefined, { rep: 1500, extraLen: 120, extraK: .012 });
+  initGraph(small, undefined, { rep: 2800, extraLen: 120, extraK: .012 });
   const gov = $("gov"), btn = $("gexp"), closeBtn = $("gclose"); let big = false, last = null;
   const close = () => { if (gov.hidden) return; gov.hidden = true; document.documentElement.classList.remove("gopen"); last && last.focus && last.focus(); };
   const open = () => { last = document.activeElement; gov.hidden = false; document.documentElement.classList.add("gopen");
@@ -818,15 +819,15 @@ if (CONFIG.available) $("avail").innerHTML = `<i class="live"></i>${esc(CONFIG.a
 {
   const gh = $("gh"), ago = t => { const m = Math.max(1, Math.round((Date.now() - new Date(t)) / 60000)); return m < 60 ? m + "m" : m < 1440 ? Math.round(m / 60) + "h" : m < 43200 ? Math.round(m / 1440) + "d" : Math.round(m / 43200) + "mo"; };
   // esquelet mentre carrega (o si no es pot carregar): la franja sempre hi és
-  $("ghCal").innerHTML = "<i></i>".repeat(7 * 13);
+  $("ghCal").innerHTML = "<i></i>".repeat(7 * (innerWidth < 700 ? 26 : 53));
     $("ghLog").innerHTML = '<li><span class="off">loading…</span></li>';
   fetch("https://github-contributions-api.jogruber.de/v4/" + CONFIG.name + "?y=last").then(r => r.ok ? r.json() : Promise.reject()).then(j => {
     let days = (j.contributions || []).filter(d => d && d.date); if (!days.length) throw 0;
-    days = days.slice(-13 * 7);   // només l'últim trimestre
+    if (innerWidth < 700) days = days.slice(-26 * 7);   // mòbil: mig any, perquè les caselles no quedin minúscules
     const total = days.reduce((a, d) => a + (d.count || 0), 0);
     const dow = new Date(days[0].date + "T00:00:00Z").getUTCDay();
     $("ghCal").innerHTML = '<i class="e"></i>'.repeat(dow) + days.map(d => `<i class="l${Math.min(4, d.level | 0)}" data-c="${d.count | 0}" data-d="${esc(d.date)}"></i>`).join("");
-    $("ghCal").setAttribute("aria-label", total.toLocaleString("en-GB") + " contributions in the last quarter");
+    $("ghCal").setAttribute("aria-label", total.toLocaleString("en-GB") + " contributions in the last year");
   }).catch(() => {});
   fetch("https://api.github.com/search/commits?q=author:" + encodeURIComponent(CONFIG.name) + "&sort=author-date&order=desc&per_page=5").then(r => r.ok ? r.json() : Promise.reject()).then(j => {
     const it = (j.items || []).slice(0, 5); if (!it.length) throw 0;
