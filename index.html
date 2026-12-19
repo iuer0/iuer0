@@ -209,7 +209,7 @@
   html.gopen,html.gopen body{overflow:hidden}
   .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   .avail{display:flex;align-items:center;gap:10px;margin:0;font-style:italic;font-size:1.05rem;opacity:.9}
-  .avail .live{display:inline-block;width:8px;height:8px;border-radius:50%;background:#23a55a;box-shadow:0 0 0 2px rgba(35,165,90,.25);animation:live 2s ease-in-out infinite}
+  @media (min-width:901px){.hline .avail{margin-left:auto}}
   .gp{position:relative;min-width:0}
   .gp .chead{display:block;margin:0 0 10px;padding:0;border:0;font-family:var(--serif);font-style:italic;font-size:1rem;letter-spacing:0;color:var(--muted)}
   .feat{margin:0}
@@ -814,7 +814,7 @@ const tagsHTML = list => list.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${Stri
   gov.addEventListener("touchmove", e => e.stopPropagation(), { passive: true });
   btn.textContent = "expand · all " + new Set(Object.values(G.areas).flat()).size + " tools ↗";
 }
-if (CONFIG.available) $("avail").innerHTML = `<i class="live"></i>${esc(CONFIG.available)}`; else $("avail").hidden = true;
+if (CONFIG.available) $("avail").innerHTML = esc(CONFIG.available); else $("avail").hidden = true;
  ;
 // franja de GitHub: contribucions de l'últim any (API pública de tercers) i últims commits (API de GitHub); cada part s'amaga si falla
 {
