@@ -620,7 +620,8 @@ function initGraph(cfg){
   const lw = n => n.kind === "tool" ? n.id.length * 6.3 + 8 : n.kind === "root" ? n.id.length * 8.6 + 12 : n.id.length * 7.2 + 12;
   const fit = () => {   // només a l'hora de dibuixar: estira i desplaça el conjunt perquè ocupi exactament l'ample de la caixa (etiquetes incloses)
     if (W < 560) { view.k = 1; view.o = 0; return; }
-    let lo = 1e9, hi = -1e9; for (const n of nodes){ lo = Math.min(lo, n.x - R(n) - 2); hi = Math.max(hi, n.x + R(n) + lw(n)); }
+    let lo = 1e9, hi = -1e9, xm = -1e9; for (const n of nodes) xm = Math.max(xm, n.x);
+    for (const n of nodes){ lo = Math.min(lo, n.x - R(n) - 2); hi = Math.max(hi, n.x + R(n) + (n.x > xm - 90 ? 2 : lw(n))); }   // els de la vora dreta giren l'etiqueta cap a l'esquerra
     const pad = 14, k = Math.max(.85, Math.min(1.7, (W - 2 * pad) / Math.max(hi - lo, 1))), o = pad - lo * k;
     const t = drag ? 0 : .1; view.k += (k - view.k) * t; view.o += (o - view.o) * t;
   };
