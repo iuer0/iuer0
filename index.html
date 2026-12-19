@@ -99,7 +99,6 @@
   .bl-t{min-width:0}
   .bl-n{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
   .bl-m{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:6px;font-family:var(--mono);font-size:.64rem;color:var(--muted)}
-  .bl-m .role{margin:0}
   .avatar{width:64px;height:64px;flex:none;position:relative;border:1px solid var(--ink);background:var(--solid)}
   .avatar img{width:100%;height:100%;object-fit:cover;display:block}
   /* versió de nit (avatar-night.jpg): fons blau com el cel, traç blanc i ull amb el color original */
@@ -109,8 +108,6 @@
   .title{font-weight:500;font-size:2rem;letter-spacing:-.025em;line-height:.9}
   .title span{color:var(--blue)}
   .meta{font-family:var(--mono);font-size:.64rem;color:var(--muted);margin-top:8px;line-height:1.6}
-  .role{display:inline-block;color:var(--ink);font-family:var(--mono);font-size:.64rem;letter-spacing:.02em}
-  .role::before{content:"";display:inline-block;width:6px;height:6px;margin-right:7px;background:var(--blue);vertical-align:1px}
   .cstatus{max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .dot{display:inline-block;width:7px;height:7px;margin-right:5px;background:#ab9ea0;vertical-align:0}
 
@@ -200,7 +197,12 @@
   .col2{position:relative;display:flex;flex-direction:column;justify-content:center;gap:34px;min-width:0;padding-top:clamp(0px,12vh,120px)}
   .col2 .note-h{font-style:italic;font-size:1rem;color:var(--muted);margin:0 0 12px;font-weight:400}
   .facts-row{display:flex;flex-wrap:wrap;align-items:flex-start;gap:14px 56px;margin:0 0 22px}
-  .kv.facts{margin:0 0 6px}
+  /* llistes: files separades per una línia fina; etiqueta en serif cursiva i valor en mono */
+  .kv.facts{display:block;margin:0 0 6px;min-width:min(100%,290px)}
+  .kv.facts div{display:grid;grid-template-columns:5.4em minmax(0,1fr);align-items:baseline;gap:14px;padding:5px 0;border-top:1px solid rgba(242,230,232,.16)}
+  .kv.facts div:last-child{border-bottom:1px solid rgba(242,230,232,.16)}
+  .kv.facts dt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:1rem;color:var(--muted)}
+  .kv.facts dd{font-family:var(--mono);font-size:.74rem;color:var(--ink)}
   .avail{display:flex;align-items:center;gap:10px;margin:0 0 20px;font-style:italic;font-size:1.05rem;opacity:.9}
   .avail .live{display:inline-block;width:8px;height:8px;border-radius:50%;background:#23a55a;box-shadow:0 0 0 2px rgba(35,165,90,.25);animation:live 2s ease-in-out infinite}
   .gp{position:relative;min-width:0}
@@ -267,7 +269,7 @@
     <section class="intro">
       <div class="byline">
         <div class="avatar" id="avatar"></div>
-        <div class="bl-t"><div class="bl-n"><h1 class="title" id="name"></h1><div class="tags" id="tags" title="Discord status"></div></div><div class="bl-m"><span class="role">IT Student</span><span class="cstatus" id="cstatus"></span></div></div>
+        <div class="bl-t"><div class="bl-n"><h1 class="title" id="name"></h1><div class="tags" id="tags" title="Discord status"></div></div><div class="bl-m"><span class="cstatus" id="cstatus"></span></div></div>
       </div>
       <h2 class="headline">Open source<br>&amp; Linux <em>enthusiast</em><b>.</b></h2>
       <p class="lead">IT student finishing the CFGM in microcomputer systems and networks. I like networking and, above all, cybersecurity: figuring out how things really work underneath. I'm also very into Linux, and lately I've been getting interested in programming.</p>
