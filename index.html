@@ -524,7 +524,7 @@
 
   <div class="lab">
     <aside class="side">
-      <h1>lab<i>.</i></h1>
+      <h1>lab</h1>
       <div class="spec" aria-label="lab summary">
         <div class="spec-h"><span>v0.1</span><span><i class="dot"></i>in progress</span></div>
         <dl>
@@ -724,7 +724,7 @@ function initGraph(cfg, els = { box: $("graph"), cv: $("gcv"), sr: $("gsr") }, o
 }
 
 // --- contingut ---
-$("name").innerHTML = `${esc(CONFIG.name)}<span>.</span>`;
+$("name").textContent = CONFIG.name;
 const img = new Image(); img.alt = CONFIG.name; img.src = CONFIG.avatar; $("avatar").appendChild(img);
 { const n = new Image(); n.alt = ""; n.className = "night"; n.src = CONFIG.avatarNight || CONFIG.avatar; $("avatar").appendChild(n);
   const d = document.createElement("i"); d.className = "dusk"; $("avatar").appendChild(d); }
