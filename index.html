@@ -164,7 +164,7 @@
     .intro,.col2{will-change:translate,opacity;translate:0 calc(var(--p,0) * -14vh);opacity:calc(1 - var(--p,0) * 1.5)}
   }
   @media (max-width:700px){.flora-bg{opacity:.55!important}}
-  #scrollhint{position:fixed;left:50%;bottom:clamp(18px,4vh,40px);transform:translateX(-50%);z-index:8;display:flex;flex-direction:column;align-items:center;gap:6px;
+  #scrollhint{position:fixed;right:max(4vw,calc((100vw - 1240px)/2 + 150px));bottom:clamp(18px,4vh,40px);transform:translateX(50%);z-index:8;display:flex;flex-direction:column;align-items:center;gap:6px;
     color:var(--ink);cursor:pointer;opacity:0;pointer-events:none;transition:opacity .6s,color .2s;padding:6px 14px}
   body:not(.scrolled) #scrollhint{opacity:1;pointer-events:auto;transition-delay:1.2s}
   #scrollhint .tx{font-style:italic;font-size:1.1rem;line-height:1;letter-spacing:.01em}
@@ -197,7 +197,7 @@
   .col2{position:relative;display:flex;flex-direction:column;justify-content:center;gap:34px;min-width:0;padding-top:clamp(0px,12vh,120px)}
   .col2 .note-h{font-style:italic;font-size:1rem;color:var(--muted);margin:0 0 12px;font-weight:400}
   /* graf de skills (canvas): sense caixa, damunt del fons */
-  .graph{position:relative;width:min(100%,840px);height:clamp(220px,30vh,320px);margin:0 0 16px}
+  .graph{position:relative;width:min(100%,840px);height:clamp(260px,36vh,370px);margin:0 0 12px}
   .graph canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
   .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   .avail{display:flex;align-items:center;gap:10px;margin:0 0 20px;font-style:italic;font-size:1.05rem;opacity:.9}
@@ -530,7 +530,7 @@ const CONFIG = {
   graph: {
     areas: {
       networks: ["GNS3", "MikroTik", "DHCP", "Kea", "VirtualBox", "Ubuntu Server"],
-      linux: ["Arch", "Hyprland", "Bash", "systemd", "Quickshell", "kitty"],
+      linux: ["Arch", "Debian", "Ubuntu", "Hyprland", "KDE", "GNOME", "Bash", "systemd", "Quickshell", "kitty"],
       web: ["HTML", "CSS", "JavaScript", "Canvas", "Spicetify"],
       code: ["C#", "Python", "Lua", "QML", "Git"]
     },
@@ -540,7 +540,7 @@ const CONFIG = {
       "Vectorheart":   { go: "themes",    uses: ["CSS", "JavaScript", "Spicetify"] },
       "iuer0.com":     { go: "iuer0-com", uses: ["HTML", "CSS", "JavaScript", "Canvas"] }
     },
-    extra: [["GNS3", "MikroTik"], ["GNS3", "VirtualBox"], ["MikroTik", "DHCP"], ["Kea", "DHCP"], ["Ubuntu Server", "Kea"], ["Ubuntu Server", "VirtualBox"], ["Quickshell", "QML"], ["Hyprland", "Arch"]]
+    extra: [["Ubuntu", "Ubuntu Server"], ["GNS3", "MikroTik"], ["GNS3", "VirtualBox"], ["MikroTik", "DHCP"], ["Kea", "DHCP"], ["Ubuntu Server", "Kea"], ["Ubuntu Server", "VirtualBox"], ["Quickshell", "QML"], ["Hyprland", "Arch"]]
   },
   available: "Open to internships and work placements",   // buit = no es mostrales fixes del bloc de la targeta (després hi va commit, en directe; l'hora i l'estat van a la capçalera)
   tz: "Europe/Madrid",
@@ -595,7 +595,7 @@ function initGraph(cfg){
   const step = () => {
     const a = alpha, cx = W / 2, cy = H / 2;
     for (let i = 0; i < nodes.length; i++){ const p = nodes[i];
-      for (let j = i + 1; j < nodes.length; j++){ const q = nodes[j]; let dx = p.x - q.x, dy = p.y - q.y, d2 = dx * dx + dy * dy + .01; if (d2 > 70000) continue; const f = (W < 560 ? 2600 : 1500) * (p.kind !== "tool" && q.kind !== "tool" ? 2.2 : 1) / d2 * a, d = Math.sqrt(d2); dx = dx / d * f; dy = dy / d * f; p.vx += dx; p.vy += dy; q.vx -= dx; q.vy -= dy; } }
+      for (let j = i + 1; j < nodes.length; j++){ const q = nodes[j]; let dx = p.x - q.x, dy = p.y - q.y, d2 = dx * dx + dy * dy + .01; if (d2 > 70000) continue; const f = (W < 560 ? 2600 : 2100) * (p.kind !== "tool" && q.kind !== "tool" ? 2.2 : 1) / d2 * a, d = Math.sqrt(d2); dx = dx / d * f; dy = dy / d * f; p.vx += dx; p.vy += dy; q.vx -= dx; q.vy -= dy; } }
     for (const e of edges){ const dx = e.b.x - e.a.x, dy = e.b.y - e.a.y, d = Math.sqrt(dx * dx + dy * dy) || 1, f = (d - e.len) * e.k * a, fx = dx / d * f, fy = dy / d * f; e.a.vx += fx; e.a.vy += fy; e.b.vx -= fx; e.b.vy -= fy; }
     for (const n of nodes){
       n.vx += (cx - n.x) * .0006 * a * (n.kind === "root" ? 10 : 1); n.vy += (cy - n.y) * .0045 * a * (n.kind === "root" ? 8 : 1);
