@@ -196,13 +196,13 @@
   /* columna de notes al marge: línia fina a l'esquerra, sense caixes ni vidre */
   .col2{position:relative;display:flex;flex-direction:column;justify-content:center;gap:34px;min-width:0;padding-top:clamp(0px,12vh,120px)}
   .col2 .note-h{font-style:italic;font-size:1rem;color:var(--muted);margin:0 0 12px;font-weight:400}
-  .facts-row{display:flex;flex-wrap:wrap;align-items:flex-start;gap:14px 56px;margin:0 0 22px}
-  /* llistes: files separades per una línia fina; etiqueta en serif cursiva i valor en mono */
-  .kv.facts{display:block;margin:0 0 6px;min-width:min(100%,290px)}
-  .kv.facts div{display:grid;grid-template-columns:5.4em minmax(0,1fr);align-items:baseline;gap:14px;padding:5px 0;border-top:1px solid rgba(242,230,232,.16)}
-  .kv.facts div:last-child{border-bottom:1px solid rgba(242,230,232,.16)}
-  .kv.facts dt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:1rem;color:var(--muted)}
-  .kv.facts dd{font-family:var(--mono);font-size:.74rem;color:var(--ink)}
+  /* dades i stack: etiqueta en serif cursiva i etiquetes de vora fina, amb una marca rosa al davant */
+  .kv.facts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:7px 22px;margin:0 0 22px;max-width:36em;align-items:center}
+  .kv.facts div{display:contents}
+  .kv.facts dt{font-family:var(--serif);font-style:italic;font-weight:400;font-size:1rem;color:var(--muted);white-space:nowrap}
+  .kv.facts dd{display:flex;flex-wrap:wrap;gap:6px}
+  .tg{display:inline-block;padding:2px 9px;border:1px solid rgba(242,230,232,.24);background:rgba(242,230,232,.04);
+    font-family:var(--mono);font-size:.68rem;line-height:1.4;color:var(--ink);white-space:nowrap}
   .avail{display:flex;align-items:center;gap:10px;margin:0 0 20px;font-style:italic;font-size:1.05rem;opacity:.9}
   .avail .live{display:inline-block;width:8px;height:8px;border-radius:50%;background:#23a55a;box-shadow:0 0 0 2px rgba(35,165,90,.25);animation:live 2s ease-in-out infinite}
   .gp{position:relative;min-width:0}
@@ -273,7 +273,7 @@
       </div>
       <h2 class="headline">Open source<br>&amp; Linux <em>enthusiast</em><b>.</b></h2>
       <p class="lead">IT student finishing the CFGM in microcomputer systems and networks. I like networking and, above all, cybersecurity: figuring out how things really work underneath. I'm also very into Linux, and lately I've been getting interested in programming.</p>
-      <div class="facts-row"><dl class="kv facts" id="kv"></dl><dl class="kv facts" id="stack"></dl></div>
+      <dl class="kv facts" id="kv"></dl>
       <p class="avail" id="avail"></p>
       <div class="hline"><nav class="links hbtns" id="links"></nav></div>
       <section class="gp ghc" aria-label="GitHub contributions, last year">
@@ -646,9 +646,8 @@ function clouds(el, n){
 $("wrap").classList.add("show");
 
 $("cstatus").textContent = CONFIG.lang;
-const kvHTML = list => list.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("");
-$("kv").innerHTML = kvHTML(CONFIG.info);
-$("stack").innerHTML = kvHTML(CONFIG.stack);
+const tagsHTML = (list, split) => list.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${(split ? String(v).split(" · ") : [v]).map(t => `<span class="tg">${esc(t)}</span>`).join("")}</dd></div>`).join("");
+$("kv").innerHTML = tagsHTML(CONFIG.info, false) + tagsHTML(CONFIG.stack, true);
 if (CONFIG.available) $("avail").innerHTML = `<i class="live"></i>${esc(CONFIG.available)}`; else $("avail").hidden = true;
  ;
 // franja de GitHub: contribucions de l'últim any (API pública de tercers) i últims commits (API de GitHub); cada part s'amaga si falla
