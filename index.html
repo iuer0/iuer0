@@ -287,7 +287,7 @@
         </div>
       </div>
     <section class="gp ghc" aria-label="GitHub contributions, last year">
-      <h3 class="chead">Contributions</h3>
+      <h3 class="chead">Contributions · last 6 months</h3>
       <div class="gh-cal" id="ghCal"></div>
     </section>
     <section class="gp ghl">
@@ -598,8 +598,12 @@ function initGraph(cfg){
     for (let i = 0; i < nodes.length; i++){ const p = nodes[i];
       for (let j = i + 1; j < nodes.length; j++){ const q = nodes[j]; let dx = p.x - q.x, dy = p.y - q.y, d2 = dx * dx + dy * dy + .01; if (d2 > 70000) continue; const f = (W < 560 ? 2600 : 2100) * (p.kind !== "tool" && q.kind !== "tool" ? 2.2 : 1) / d2 * a, d = Math.sqrt(d2); dx = dx / d * f; dy = dy / d * f; p.vx += dx; p.vy += dy; q.vx -= dx; q.vy -= dy; } }
     for (const e of edges){ const dx = e.b.x - e.a.x, dy = e.b.y - e.a.y, d = Math.sqrt(dx * dx + dy * dy) || 1, f = (d - e.len) * e.k * a, fx = dx / d * f, fy = dy / d * f; e.a.vx += fx; e.a.vy += fy; e.b.vx -= fx; e.b.vy -= fy; }
+    let mx = 0, lo = 1e9, hi = -1e9; for (const n of nodes){ mx += n.x; if (n.x < lo) lo = n.x; if (n.x > hi) hi = n.x; } mx /= nodes.length;   // el conjunt es manté centrat i ocupa l'ample de la caixa
+    const sx = W > 560 ? 1 + (Math.max(.8, Math.min(1.3, (W * .86) / Math.max(hi - lo, 1))) - 1) * .08 * Math.min(1, a * 3) : 1;
+    for (const n of nodes) if (n.fx === null) n.x = cx + (n.x - cx) * sx;
     for (const n of nodes){
-      n.vx += (cx - n.x) * .0006 * a * (n.kind === "root" ? 10 : 1); n.vy += (cy - n.y) * .0045 * a * (n.kind === "root" ? 8 : 1);
+      if (n.fx === null) n.x += (cx - mx) * .12 * Math.min(1, a * 3);
+      n.vx += (cx - n.x) * .0016 * a * (n.kind === "root" ? 6 : 1); n.vy += (cy - n.y) * .0045 * a * (n.kind === "root" ? 8 : 1);
       if (n.fx !== null){ n.x = n.fx; n.y = n.fy; n.vx = n.vy = 0; continue; }
       n.vx *= .82; n.vy *= .82; n.x += n.vx; n.y += n.vy;
       const px = n.kind === "tool" ? 46 : 30; n.x = Math.max(px, Math.min(W - px - (n.kind === "tool" ? 30 : 60), n.x)); n.y = Math.max(16, Math.min(H - 16, n.y)); }
@@ -764,15 +768,15 @@ if (CONFIG.available) $("avail").innerHTML = `<i class="live"></i>${esc(CONFIG.a
 {
   const gh = $("gh"), ago = t => { const m = Math.max(1, Math.round((Date.now() - new Date(t)) / 60000)); return m < 60 ? m + "m" : m < 1440 ? Math.round(m / 60) + "h" : m < 43200 ? Math.round(m / 1440) + "d" : Math.round(m / 43200) + "mo"; };
   // esquelet mentre carrega (o si no es pot carregar): la franja sempre hi és
-  $("ghCal").innerHTML = "<i></i>".repeat(7 * (innerWidth < 700 ? 26 : 53));
+  $("ghCal").innerHTML = "<i></i>".repeat(7 * 26);
     $("ghLog").innerHTML = '<li><span class="off">loading…</span></li>';
   fetch("https://github-contributions-api.jogruber.de/v4/" + CONFIG.name + "?y=last").then(r => r.ok ? r.json() : Promise.reject()).then(j => {
     let days = (j.contributions || []).filter(d => d && d.date); if (!days.length) throw 0;
+    days = days.slice(-26 * 7);   // últims sis mesos: caselles prou grans per llegir-se a la columna estreta
     const total = days.reduce((a, d) => a + (d.count || 0), 0);
-    if (innerWidth < 700) days = days.slice(-26 * 7);   // mòbil: mig any, perquè les caselles no quedin minúscules
     const dow = new Date(days[0].date + "T00:00:00Z").getUTCDay();
     $("ghCal").innerHTML = '<i class="e"></i>'.repeat(dow) + days.map(d => `<i class="l${Math.min(4, d.level | 0)}" data-c="${d.count | 0}" data-d="${esc(d.date)}"></i>`).join("");
-    $("ghCal").setAttribute("aria-label", total.toLocaleString("en-GB") + " contributions in the last year");
+    $("ghCal").setAttribute("aria-label", total.toLocaleString("en-GB") + " contributions in the last six months");
   }).catch(() => {});
   fetch("https://api.github.com/search/commits?q=author:" + encodeURIComponent(CONFIG.name) + "&sort=author-date&order=desc&per_page=5").then(r => r.ok ? r.json() : Promise.reject()).then(j => {
     const it = (j.items || []).slice(0, 5); if (!it.length) throw 0;
