@@ -194,10 +194,10 @@
   @media (hover:hover){.hbtns a:hover{color:var(--blue);text-decoration-thickness:2px}.hbtns a:hover[target]::after{transform:translate(2px,-2px)}}
   .hbtns a.copied{color:var(--blue)}
   /* columna de notes al marge: línia fina a l'esquerra, sense caixes ni vidre */
-  .col2{position:relative;display:flex;flex-direction:column;justify-content:flex-start;gap:30px;min-width:0;padding-top:14px}
+  .col2{position:relative;display:flex;flex-direction:column;justify-content:space-between;gap:26px;min-width:0;padding:14px 0 88px}
   .col2 .note-h{font-style:italic;font-size:1rem;color:var(--muted);margin:0 0 12px;font-weight:400}
   /* graf de skills (canvas): sense caixa, damunt del fons */
-  .graph{position:relative;width:min(100%,560px);height:clamp(210px,27vh,270px);margin:0 0 4px}
+  .graph{position:relative;width:min(100%,560px);height:clamp(190px,25vh,250px);margin:0 0 4px}
   .graph canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
   .gexp{position:absolute;right:0;top:-26px;z-index:2;background:none;border:0;padding:4px 0;font:inherit;font-family:var(--mono);font-size:.7rem;letter-spacing:.02em;color:var(--muted);cursor:pointer;border-bottom:1px solid rgba(206,87,103,.6);transition:color .2s,border-color .2s}
   .gexp:hover,.gexp:focus-visible{color:var(--blue);border-color:var(--blue);outline:none}
@@ -222,7 +222,7 @@
   .fcard em{display:none}
   @media (hover:hover){.fcard:hover img{filter:none;border-color:var(--blue)}.fcard:hover b{color:var(--blue)}}
   /* contribucions: només la quadrícula, sota el text principal */
-  .ghc{margin:6px 0 0;max-width:520px}
+  .ghc{margin:10px 0 0;max-width:min(100%,780px)}
   .ghc .gh-cal{gap:3px}
   .gh-cal{display:grid;grid-template-rows:repeat(7,auto);grid-auto-flow:column;grid-auto-columns:1fr;gap:3px}
   .gh-cal i{display:block;aspect-ratio:1;background:rgba(242,230,232,.07)}
@@ -550,15 +550,16 @@ const CONFIG = {
       security: ["Kali", "Nmap", "Wireshark", "Hydra", "John", "SSH", "OpenVPN", "Firewall", "HTTPS"],
       linux: ["Arch", "Debian", "Ubuntu", "Hyprland", "KDE", "GNOME", "Bash", "systemd", "Quickshell", "kitty"],
       web: ["HTML", "CSS", "JavaScript", "Canvas", "Spicetify"],
+      gamedev: ["Unity", "Blender"],
       code: ["C#", "Python", "Lua", "QML", "Git"]
     },
     projects: {
       "Smoked Glass":  { go: "rice",      uses: ["Arch", "Hyprland", "Quickshell", "QML", "Lua", "Bash", "kitty", "Python", "Git"] },
-      "Raulette":      { go: "raulette",  uses: ["C#", "Python", "Git"] },
+      "Raulette":      { go: "raulette",  uses: ["C#", "Python", "Git", "Unity", "Blender"] },
       "Vectorheart":   { go: "themes",    uses: ["CSS", "JavaScript", "Spicetify", "Git"] },
       "iuer0.com":     { go: "iuer0-com", uses: ["HTML", "CSS", "JavaScript", "Canvas", "Git"] }
     },
-    extra: [["Packet Tracer", "GNS3"], ["VLAN", "MikroTik"], ["Subnetting", "VLAN"], ["OSPF / RIP", "MikroTik"], ["NAT", "Firewall"], ["Dualboot", "Arch"], ["Dualboot", "Windows 11"], ["Windows Server", "PowerShell"], ["RAID", "Clonezilla"], ["linux", "Kali"], ["Kali", "Nmap"], ["Kali", "Hydra"], ["Kali", "John"], ["Wireshark", "GNS3"], ["Firewall", "MikroTik"], ["Ubuntu", "Ubuntu Server"], ["Ubuntu", "GNOME"], ["DNS", "BIND"], ["DNS", "Windows Server"], ["Debian", "BIND"], ["KDE", "Debian"], ["GNOME", "Debian"], ["GNS3", "MikroTik"], ["Kea", "DHCP"], ["Ubuntu Server", "Kea"], ["Ubuntu Server", "VirtualBox"], ["Quickshell", "QML"], ["Hyprland", "Arch"]]
+    extra: [["Unity", "C#"], ["Blender", "Unity"], ["Packet Tracer", "GNS3"], ["VLAN", "MikroTik"], ["Subnetting", "VLAN"], ["OSPF / RIP", "MikroTik"], ["NAT", "Firewall"], ["Dualboot", "Arch"], ["Dualboot", "Windows 11"], ["Windows Server", "PowerShell"], ["RAID", "Clonezilla"], ["linux", "Kali"], ["Kali", "Nmap"], ["Kali", "Hydra"], ["Kali", "John"], ["Wireshark", "GNS3"], ["Firewall", "MikroTik"], ["Ubuntu", "Ubuntu Server"], ["Ubuntu", "GNOME"], ["DNS", "BIND"], ["DNS", "Windows Server"], ["Debian", "BIND"], ["KDE", "Debian"], ["GNOME", "Debian"], ["GNS3", "MikroTik"], ["Kea", "DHCP"], ["Ubuntu Server", "Kea"], ["Ubuntu Server", "VirtualBox"], ["Quickshell", "QML"], ["Hyprland", "Arch"]]
   },
   available: "Open to internships and work placements",   // buit = no es mostrales fixes del bloc de la targeta (després hi va commit, en directe; l'hora i l'estat van a la capçalera)
   tz: "Europe/Madrid",
