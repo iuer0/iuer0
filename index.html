@@ -20,7 +20,7 @@
 <link rel="apple-touch-icon" href="favicon-192.png?v=5">
 <!-- Icones: Font Awesome Free (CC BY 4.0) · https://fontawesome.com/license/free — incrustades com a SVG, no cal connexió -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&family=IBM+Plex+Mono:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
   :root{
     --blue:#c13c58;
@@ -30,14 +30,14 @@
     --oninv:#fff; --card:rgba(255,255,255,.84); --solid:#fff;
     --dots:rgba(28,19,21,.16); --frame:rgba(28,19,21,.55); --ghost:rgba(28,19,21,.30); --ghostfill:rgba(28,19,21,.035);
     --n:0; --d:0;
-    --mono:'JetBrains Mono',ui-monospace,monospace;
-    --sans:'Inter','Helvetica Neue',Helvetica,Arial,sans-serif;
+    --mono:'IBM Plex Mono',ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;
+    --serif:'Newsreader','Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif;
   }
   *{margin:0;padding:0;box-sizing:border-box}
   html{height:100%;-webkit-text-size-adjust:100%}
   body{min-height:100vh;min-height:100dvh;
     background:var(--paper);
-    color:var(--ink);font-family:var(--sans);
+    color:var(--ink);font-family:var(--serif);
     overflow-x:hidden;display:grid;
   }
 
@@ -75,7 +75,7 @@
   .hud{position:fixed;z-index:2;font-family:var(--mono);font-size:.62rem;color:var(--ink);pointer-events:none}
   .hud .line{height:1px;background:var(--ink);margin:6px 0}
   .hud-tl{top:22px;left:26px}
-  .hud-tl b{font-family:var(--sans);font-weight:900;font-size:.95rem;letter-spacing:-.04em}
+  .hud-tl b{font-family:var(--serif);font-weight:500;font-size:1.05rem;letter-spacing:-.02em}
   .hud-tr{top:22px;right:26px;text-align:right}
   .hud-bl{bottom:22px;left:26px}
   .hud-br{bottom:22px;right:26px;display:flex;gap:4px}
@@ -95,23 +95,19 @@
   .wrap.show{animation:rise .9s cubic-bezier(.2,.8,.2,1) forwards}
   @keyframes rise{to{opacity:1;transform:none}}
 
-  .byline{display:flex;align-items:center;gap:14px;margin:0 0 26px}
+  .byline{display:flex;align-items:center;gap:14px;margin:0 0 clamp(18px,3.4vh,34px)}
   .bl-t{min-width:0}
-  .bl-m{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:7px;font-family:var(--mono);font-size:.64rem;color:var(--muted)}
-  .bl-m .role{margin:0}
-  .kv.facts{margin:0 0 28px}
+  .bl-n{display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}
+  .bl-m{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:6px;font-family:var(--mono);font-size:.64rem;color:var(--muted)}
   .avatar{width:64px;height:64px;flex:none;position:relative;border:1px solid var(--ink);background:var(--solid)}
   .avatar img{width:100%;height:100%;object-fit:cover;display:block}
   /* versió de nit (avatar-night.jpg): fons blau com el cel, traç blanc i ull amb el color original */
   .avatar img.night{position:absolute;inset:0;opacity:var(--n)}
   .avatar::after{content:"";position:absolute;inset:0;
     background:linear-gradient(180deg,transparent 60%,rgba(206,87,103,.18))}
-  .title{font-weight:900;font-size:1.9rem;letter-spacing:-.06em;line-height:.9}
+  .title{font-weight:500;font-size:2rem;letter-spacing:-.025em;line-height:.9}
   .title span{color:var(--blue)}
   .meta{font-family:var(--mono);font-size:.64rem;color:var(--muted);margin-top:8px;line-height:1.6}
-  .role{display:inline-block;margin-top:8px;padding:2px 7px;background:var(--ink);color:var(--oninv);
-    font-family:var(--mono);font-size:.62rem;font-weight:600;letter-spacing:.08em}
-  .role::before{content:"■ ";color:var(--blue)}
   .cstatus{max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .dot{display:inline-block;width:7px;height:7px;margin-right:5px;background:#ab9ea0;vertical-align:0}
 
@@ -120,7 +116,7 @@
   .chead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 calc(var(--px) * -1) 20px;padding:10px var(--px);border-bottom:1px dashed var(--ink);
     font-family:var(--mono);font-size:.64rem;letter-spacing:.04em;color:var(--muted)}
   .tags{font-family:var(--mono);font-size:.68rem;color:var(--ink);line-height:1.5}
-  .hline{margin:0 0 30px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px}
+  .hline{margin:0 0 26px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px}
   .tags .sep{color:var(--blue);margin:0 6px}
   .tags .st{color:var(--ink);display:inline-flex;align-items:center;gap:6px}
   .tags .st.on{font-weight:800}
@@ -149,15 +145,7 @@
 
   .ident{position:relative;flex:1;min-width:0}
   /* botons de xarxes: nomes la icona, en fila, a la cantonada inferior dreta del bloc del titol */
-  .links a{display:flex;align-items:center;gap:7px;padding:8px 9px;border:1px solid var(--ink);background:var(--solid);
-    font-family:var(--mono);font-size:.66rem;color:var(--ink);text-decoration:none;
-    transition:background .15s,color .15s,border-color .15s,transform .15s}
   .ic{width:14px;height:14px;fill:currentColor;flex:none;display:inline-block}
-  @media (hover:hover){
-    .links a:hover{background:var(--blue);border-color:var(--blue);color:#fff;transform:translate(-2px,-2px);
-      box-shadow:2px 2px 0 var(--ink)}
-  }
-  .links a:active{background:var(--blue);border-color:var(--blue);color:#fff}
   .links a{-webkit-tap-highlight-color:transparent}
 
 
@@ -176,52 +164,68 @@
     .intro,.col2{will-change:translate,opacity;translate:0 calc(var(--p,0) * -14vh);opacity:calc(1 - var(--p,0) * 1.5)}
   }
   @media (max-width:700px){.flora-bg{opacity:.55!important}}
-  #scrollhint{position:fixed;left:50%;bottom:clamp(22px,5vh,46px);transform:translateX(-50%);z-index:8;display:flex;align-items:center;gap:8px;
-    font-family:var(--mono);font-size:.64rem;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--ink);cursor:pointer;
-    background:var(--solid);border:1px solid var(--ink);box-shadow:3px 3px 0 var(--ink);
-    opacity:0;pointer-events:none;transition:opacity .6s;padding:8px 12px}
+  #scrollhint{position:fixed;right:max(4vw,calc((100vw - 1240px)/2 + 150px));bottom:clamp(18px,4vh,40px);transform:translateX(50%);z-index:8;display:flex;flex-direction:column;align-items:center;gap:6px;
+    color:var(--ink);cursor:pointer;opacity:0;pointer-events:none;transition:opacity .6s,color .2s;padding:6px 14px}
   body:not(.scrolled) #scrollhint{opacity:1;pointer-events:auto;transition-delay:1.2s}
-  #scrollhint svg{flex:none;fill:none;stroke-linecap:square;stroke-linejoin:miter}
-  #scrollhint .fl{width:24px;height:24px;stroke:var(--ink);stroke-width:1.8}
-  #scrollhint .fl .bub{fill:var(--blue);stroke:none}
-  #scrollhint .ar{width:18px;height:18px;stroke:var(--blue);stroke-width:2.4;animation:hintdown 1.5s ease-in-out infinite}
-  @keyframes hintdown{0%,100%{transform:translateY(-3px);opacity:.35}50%{transform:translateY(3px);opacity:1}}
-  @media (prefers-reduced-motion:reduce){#scrollhint .ar{animation:none}}
+  #scrollhint .tx{font-style:italic;font-size:1.1rem;line-height:1;letter-spacing:.01em}
+  #scrollhint .ln{position:relative;display:block;width:1px;height:44px;background:rgba(242,230,232,.55);overflow:hidden}
+  #scrollhint .ln::after{content:"";position:absolute;left:0;top:-40%;width:1px;height:40%;background:var(--blue);animation:hintdown 1.8s cubic-bezier(.5,0,.3,1) infinite}
+  @keyframes hintdown{0%{top:-40%}100%{top:100%}}
+  @media (hover:hover){#scrollhint:hover{color:var(--blue)}}
+  @media (prefers-reduced-motion:reduce){#scrollhint .ln::after{animation:none;top:30%}}
 
   /* ---------- portada: dues columnes ---------- */
-  .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) auto;gap:clamp(36px,6vw,88px);align-items:center;
-    width:min(1140px,92vw);margin:0 auto;padding:calc(var(--bh) + 28px) 0 70px}
-  .intro{min-width:0}
-  .headline{margin:0 0 22px;font-weight:900;font-size:clamp(2.3rem,4.6vw,4rem);letter-spacing:-.055em;line-height:.98}
-  .headline em{font-style:normal;color:var(--blue)}
-  .headline b{color:var(--ink);font-weight:900}
-  .lead{max-width:34em;font-size:1.02rem;line-height:1.65;opacity:.82}
-  .intro .lead{margin:0 0 28px}
-  .hbtns{display:flex;flex-wrap:wrap;gap:10px;margin:0}
-  .hbtns a{display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:0 18px;border:1px solid var(--ink);background:var(--card);
-    font-family:var(--sans);font-size:.92rem;font-weight:700;color:var(--ink);text-decoration:none;
-    transition:background .15s,color .15s,border-color .15s,transform .15s,box-shadow .15s}
-  .hbtns .ic{width:16px;height:16px}
-  .hbtns a[target]::after{content:"↗";font-size:.8em;opacity:.7}
-  @media (hover:hover){
-    .hbtns a:hover{background:var(--blue);border-color:var(--blue);color:#fff;transform:translate(-2px,-2px);box-shadow:3px 3px 0 var(--ink)}
-  }
-  .hbtns a.copied{background:var(--ink);border-color:var(--ink);color:var(--oninv)}
-  /* GitHub: contribucions de l'any (sota els botons) i últims commits (sota la targeta) */
-  .col2{display:grid;gap:18px;width:min(410px,90vw);min-width:0}
-  .gp{--px:22px;position:relative;min-width:0;background:var(--card);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--ink);padding:0 var(--px) 16px}
-  .gp .chead{margin-bottom:14px}
+  .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,300px);column-gap:clamp(48px,8vw,128px);align-items:stretch;
+    width:min(1240px,92vw);margin:0 auto;padding:calc(var(--bh) + 40px) 0 104px}
+  .intro{min-width:0;display:flex;flex-direction:column;justify-content:center}
+  .headline{margin:0 0 26px;font-weight:400;font-size:clamp(2.5rem,4.6vw,4.5rem);letter-spacing:-.025em;line-height:1;font-variation-settings:"opsz" 72}
+  .headline em{font-style:normal}
+  .headline b{color:var(--ink);font-weight:400}
+  .lead{max-width:31em;font-size:1.22rem;line-height:1.5;opacity:.84}
+  .intro .lead{margin:0 0 30px}
+  /* enllaços: text subratllat, sense caixes */
+  .hbtns{display:flex;flex-wrap:wrap;gap:8px 26px;margin:0}
+  .hbtns a{display:inline-flex;align-items:center;gap:8px;padding:4px 0;border:0;background:none;
+    font-family:var(--mono);font-size:.8rem;font-weight:500;color:var(--ink);text-decoration:underline;text-decoration-color:var(--blue);text-decoration-thickness:1px;text-underline-offset:6px;
+    transition:color .15s,text-decoration-color .15s}
+  .hbtns .ic{width:14px;height:14px}
+  .hbtns a[target]::after{content:"↗";font-size:.85em;opacity:.7;text-decoration:none;display:inline-block}
+  .hbtns a[target]::after{transition:transform .2s}
+  @media (hover:hover){.hbtns a:hover{color:var(--blue);text-decoration-thickness:2px}.hbtns a:hover[target]::after{transform:translate(2px,-2px)}}
+  .hbtns a.copied{color:var(--blue)}
+  /* columna de notes al marge: línia fina a l'esquerra, sense caixes ni vidre */
+  .col2{position:relative;display:flex;flex-direction:column;justify-content:flex-end;gap:28px;min-width:0;padding:14px 0 88px}
+  .col2 .note-h{font-style:italic;font-size:1rem;color:var(--muted);margin:0 0 12px;font-weight:400}
+  /* graf de skills (canvas): sense caixa, damunt del fons */
+  .graph{position:relative;width:min(100%,560px);height:clamp(190px,25vh,250px);margin:0 0 4px}
+  .graph canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
+  .graph:not(.big){border:1px solid rgba(242,230,232,.16);transition:border-color .25s}
+  .graph:not(.big):hover,.graph:not(.big):focus-within{border-color:rgba(206,87,103,.65)}
+  .gexp{position:absolute;right:12px;top:-9px;z-index:2;background:rgba(9,5,10,.92);border:0;padding:0 7px;font:inherit;font-family:var(--mono);font-size:.64rem;line-height:16px;letter-spacing:.02em;color:var(--muted);cursor:pointer;transition:color .2s}
+  .graph:hover .gexp,.gexp:focus-visible{color:var(--blue);outline:none}
+  #gov{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;background:rgba(9,3,6,.93);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+  #gov[hidden]{display:none}
+  #gov .graph.big{width:min(1280px,94vw);height:min(80vh,780px);margin:0}
+  .gclose{position:absolute;top:22px;right:28px;z-index:2;background:none;border:0;font-family:var(--mono);font-size:.78rem;color:var(--ink);cursor:pointer;padding:4px 0;border-bottom:1px solid rgba(206,87,103,.6)}
+  .gclose:hover,.gclose:focus-visible{color:var(--blue);border-color:var(--blue);outline:none}
+  html.gopen,html.gopen body{overflow:hidden}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .avail{display:flex;align-items:center;gap:10px;margin:0;font-style:italic;font-size:1.05rem;opacity:.9}
+  @media (min-width:901px){.hline .avail{margin-left:auto}}
+  .gp{position:relative;min-width:0}
+  .gp .chead{display:block;margin:0 0 10px;padding:0;border:0;font-family:var(--serif);font-style:italic;font-size:1rem;letter-spacing:0;color:var(--muted)}
   .feat{margin:0}
-  .feat-h{font-family:var(--mono);font-size:.64rem;letter-spacing:.04em;color:var(--muted);margin-bottom:9px}
-  .feat-g{display:grid;grid-template-columns:1fr;gap:10px}
-  .fcard{position:relative;display:flex;align-items:center;gap:12px;min-width:0;padding:8px 34px 8px 8px;background:var(--card);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--ink);color:var(--ink);text-decoration:none;transition:transform .15s,box-shadow .15s}
-  .fcard:hover{transform:translate(-2px,-2px);box-shadow:3px 3px 0 var(--ink)}
-  .fcard img{width:92px;height:59px;object-fit:cover;flex:none;display:block;border:1px solid var(--ink)}
-  .fcard span{display:grid;gap:3px;min-width:0}
-  .fcard b{font-weight:800;font-size:.95rem;letter-spacing:-.01em;line-height:1.1}
-  .fcard i{font-style:normal;font-family:var(--mono);font-size:.62rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .fcard em{position:absolute;right:11px;top:50%;transform:translateY(-50%);font-style:normal;font-family:var(--mono);color:var(--blue)}
-  .ghc{margin-top:14px;max-width:640px;padding:16px var(--px)}
+  .feat-g{display:grid;grid-template-columns:1fr;gap:20px}
+  .fcard{position:relative;display:block;min-width:0;color:var(--ink);text-decoration:none}
+  .fcard img{display:block;width:100%;aspect-ratio:16/9.4;object-fit:cover;border:1px solid rgba(242,230,232,.35);filter:saturate(.9) brightness(.92);transition:filter .25s,border-color .25s}
+  .fcard span{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-top:9px}
+  .fcard b{font-weight:500;font-size:1.25rem;letter-spacing:-.01em;line-height:1.15}
+  .fcard i{font-style:normal;font-family:var(--mono);font-size:.64rem;color:var(--muted);white-space:nowrap}
+  .fcard em{display:none}
+  @media (hover:hover){.fcard:hover img{filter:none;border-color:var(--blue)}.fcard:hover b{color:var(--blue)}}
+  /* contribucions: només la quadrícula, sota el text principal */
+  .ghc{margin:10px 0 0;max-width:min(100%,780px)}
+  .ghc .gh-cal{gap:3px}
   .gh-cal{display:grid;grid-template-rows:repeat(7,auto);grid-auto-flow:column;grid-auto-columns:1fr;gap:3px}
   .gh-cal i{display:block;aspect-ratio:1;background:rgba(242,230,232,.07)}
   .gh-cal i.l1,.gh-leg i.l1{background:#5a2230} .gh-cal i.l2,.gh-leg i.l2{background:#8f3347}
@@ -243,12 +247,17 @@
   .gh-log .off{flex:1}
   /* finestres baixes: la franja quedaria tallada per sota de la portada */
   @media (min-width:901px) and (max-height:760px){.gp{display:none!important}}
+  @media (min-width:901px) and (max-height:830px){.ghc{display:none!important}}
+  @media (min-width:901px) and (max-height:820px){.graph{height:300px}}
+  @media (min-width:901px) and (max-height:860px){.ghl{display:none!important}}
   @media (max-width:900px){
     #scrollhint{display:none}
-    .feat-g{grid-template-columns:1fr}.feat,.ghc{max-width:none}
-    .gp{--px:16px}.ghc{width:100%}.col2{justify-self:start;width:100%}
-    .wrap{grid-template-columns:minmax(0,1fr);justify-items:start;gap:34px;width:min(560px,100% - 32px);padding:calc(var(--bh) + 26px) 0 110px}
-    .headline{font-size:clamp(2.3rem,10vw,3.4rem)}
+    .gp{width:100%}.ghc{max-width:none}
+    .graph{width:100%;height:460px}
+    .col2{padding-top:0}
+    .wrap{grid-template-columns:minmax(0,1fr);justify-items:stretch;row-gap:44px;width:min(560px,100% - 32px);padding:calc(var(--bh) + 28px) 0 110px}
+    .headline{font-size:clamp(2.2rem,10vw,3.2rem)}
+    .lead{font-size:1.12rem}
   }
   @media (pointer:coarse){
     .ic{width:16px;height:16px}
@@ -271,40 +280,49 @@
     <section class="intro">
       <div class="byline">
         <div class="avatar" id="avatar"></div>
-        <div class="bl-t"><h1 class="title" id="name"></h1><div class="bl-m"><span class="role">IT Student</span><span class="cstatus" id="cstatus"></span></div></div>
+        <div class="bl-t"><div class="bl-n"><h1 class="title" id="name"></h1><div class="tags" id="tags" title="Discord status"></div></div><div class="bl-m"><span class="cstatus" id="cstatus"></span></div></div>
       </div>
       <h2 class="headline">Open source<br>&amp; Linux <em>enthusiast</em><b>.</b></h2>
       <p class="lead">IT student finishing the CFGM in microcomputer systems and networks. I like networking and, above all, cybersecurity: figuring out how things really work underneath. I'm also very into Linux, and lately I've been getting interested in programming.</p>
-      <dl class="kv facts" id="kv"></dl>
-      <div class="hline"><nav class="links hbtns" id="links"></nav><div class="tags" id="tags" title="Discord status"></div></div>
+      <div class="hline"><nav class="links hbtns" id="links"></nav><p class="avail" id="avail"></p></div>
+      <div class="graph" id="graph" aria-label="Skills graph: areas, tools and the projects where I use them">
+        <canvas id="gcv" aria-hidden="true"></canvas>
+        <ul class="sr" id="gsr"></ul>
+        <button class="gexp" id="gexp" type="button" aria-haspopup="dialog"></button>
+      </div>
       <section class="gp ghc" aria-label="GitHub contributions, last year">
-        <div class="gh-cal" id="ghCal"></div>
-      </section>
+      <h3 class="chead">Contributions · last year</h3>
+      <div class="gh-cal" id="ghCal"></div>
+    </section>
     </section>
     <div class="col2">
       <div class="feat">
-        <div class="feat-h">// featured</div>
+        <h3 class="note-h">Selected work</h3>
         <div class="feat-g">
           <a class="fcard" href="#lab" data-golab="rice"><img src="lab/img/feat-rice.jpg" alt="" loading="lazy"><span><b>Smoked Glass</b><i>Arch · Hyprland rice</i></span><em aria-hidden="true">↓</em></a>
           <a class="fcard" href="#lab" data-golab="raulette"><img src="lab/img/feat-raulette.jpg" alt="" loading="lazy"><span><b>Raulette</b><i>game · school project</i></span><em aria-hidden="true">↓</em></a>
         </div>
       </div>
     <section class="gp ghl">
-      <div class="chead"><span>// latest commits</span></div>
+      <h3 class="chead">Recent commits</h3>
       <ol class="gh-log" id="ghLog"></ol>
     </section>
     </div>
   </div>
 
 <section id="lab" aria-label="lab"><div id="floraBox"></div><div id="labshadow"></div></section>
-<div id="scrollhint" aria-hidden="true"><svg class="fl" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5.5 9.5A1.5 1.5 0 0 0 5.8 21h12.4a1.5 1.5 0 0 0 1.3-2.5L14 9V3"/><path d="M7.5 15h9"/><circle class="bub" cx="11" cy="18" r="1.2"/><circle class="bub" cx="14" cy="17" r=".9"/></svg><svg class="ar" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></div>
+<div id="gov" hidden role="dialog" aria-modal="true" aria-label="All skills">
+  <button class="gclose" id="gclose" type="button">close ✕</button>
+  <div class="graph big" id="graphbig"><canvas id="gcvbig" aria-hidden="true"></canvas><ul class="sr" id="gsrbig"></ul></div>
+</div>
+<div id="scrollhint" aria-hidden="true"><span class="tx">lab</span><span class="ln"></span></div>
 <template id="labtpl"><style>
-  :host{all:initial;display:block;position:relative;color:#f2e6e8;font-family:'Inter','Helvetica Neue',Helvetica,Arial,sans-serif;
+  :host{all:initial;display:block;position:relative;color:#f2e6e8;font-family:'Newsreader','Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif;
     background:transparent;-webkit-font-smoothing:antialiased;
     --paper:#0b0507; --ink:#f2e6e8; --muted:#a18c8f; --blue:#ce5767;
     --card:rgba(30,17,18,.7); --line:rgba(222,183,188,.45); --soft:rgba(222,183,188,.16); --dots:rgba(214,166,172,.14);
-    --mono:'JetBrains Mono',ui-monospace,monospace;
-    --sans:'Inter','Helvetica Neue',Helvetica,Arial,sans-serif}
+    --mono:'IBM Plex Mono',ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;
+    --serif:'Newsreader','Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif}
   *{margin:0;padding:0;box-sizing:border-box}
 
   
@@ -324,7 +342,7 @@
   /* top bar */
   .top{display:flex;justify-content:space-between;align-items:baseline;font-family:var(--mono);font-size:.7rem;
     padding-bottom:14px;border-bottom:1px solid var(--line)}
-  .top .logo{font-family:var(--sans);font-weight:900;font-size:1.05rem;letter-spacing:-.04em;text-decoration:none}
+  .top .logo{font-family:var(--serif);font-weight:500;font-size:1.25rem;letter-spacing:-.02em;text-decoration:none}
   .top .logo i{font-style:normal;color:var(--blue)}
   .top nav{display:flex;gap:18px;color:var(--muted)}
   .top nav a,.top nav button{color:inherit;text-decoration:none;background:none;border:0;font:inherit;cursor:pointer}
@@ -334,7 +352,7 @@
   .lab{display:grid;grid-template-columns:300px minmax(0,1fr);gap:56px;padding-top:56px;align-items:start}
   .side{display:flex;flex-direction:column;gap:22px}
   @media (min-width:1000px) and (min-height:780px){.side{position:sticky;top:calc(var(--bh) + 24px)}}
-  h1{font-weight:900;font-size:clamp(3.4rem,7vw,5.2rem);letter-spacing:-.06em;line-height:.95}
+  h1{font-weight:400;font-size:clamp(3.8rem,7.6vw,5.8rem);letter-spacing:-.035em;line-height:.95}
   h1 i{font-style:normal;color:var(--blue)}
   .side>p.lead{font-family:var(--mono);font-size:.78rem;color:var(--muted);margin-top:-4px;line-height:1.7}
   .main{min-width:0}
@@ -391,7 +409,7 @@
   .thumbs button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
   .thumbs .cap{margin-left:auto;text-align:right}
   .info{padding:28px 28px 24px;display:flex;flex-direction:column}
-  .info h2{font-weight:900;font-size:clamp(1.7rem,4vw,2.3rem);letter-spacing:-.05em}
+  .info h2{font-weight:500;font-size:clamp(1.9rem,4.4vw,2.6rem);letter-spacing:-.02em}
   .info h2::before{content:"";display:inline-block;width:.3em;height:.3em;background:var(--blue);margin:0 .28em .12em 0}
   .badge{align-self:flex-start;font-family:var(--mono);font-size:.66rem;letter-spacing:.04em;padding:6px 11px;
     border:1px solid var(--ink);background:var(--card);margin:12px 0 12px}
@@ -401,13 +419,15 @@
   .info li{padding-left:16px;position:relative;margin-top:6px}
   .info li::before{content:"";position:absolute;left:0;top:.6em;width:6px;height:6px;background:var(--blue)}
   .links{display:flex;gap:10px;margin-top:auto;padding-top:22px;flex-wrap:wrap}
-  .links a{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;font-family:var(--sans);font-size:.92rem;font-weight:700;text-decoration:none;
-    border:1px solid var(--ink);background:var(--card);transition:background .15s,color .15s,border-color .15s,transform .15s,box-shadow .15s}
+  .links a{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;font-family:var(--serif);font-size:.92rem;font-weight:700;text-decoration:none;
+    border:1px solid var(--ink);background:var(--card);transition:background .2s,color .2s,border-color .2s}
   .site{margin-top:14px;font-family:var(--mono);font-size:.74rem;line-height:1.6;color:var(--muted)}
   .site a{color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--blue)}
   .site a:hover{color:var(--blue)}
   .priv{font-family:var(--mono);font-size:.72rem;color:var(--muted)}
-  @media (hover:hover){.links a:hover{background:var(--blue);border-color:var(--blue);color:#fff;transform:translate(-2px,-2px);box-shadow:3px 3px 0 var(--ink)}}
+  @media (hover:hover){.links a:hover{border-color:var(--blue);color:var(--blue);background:rgba(206,87,103,.08)}}
+  .links a:active{border-color:var(--blue);color:var(--blue)}
+  .links a:focus-visible,.hbtns a:focus-visible,.fcard:focus-visible{outline:1px solid var(--blue);outline-offset:4px}
   .support{margin-top:56px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-family:var(--mono);font-size:.72rem;color:var(--muted)}
   .side-art{display:none;margin:8px 0 0;font-family:var(--mono);font-size:.64rem;line-height:1.15;color:var(--ink);opacity:.85;
     white-space:pre;user-select:none;overflow:hidden}
@@ -471,6 +491,34 @@
   @media (max-width:560px){
     .page{padding:calc(var(--bh) + 20px) 16px 60px}
   }
+
+  /* estètica editorial, coherent amb la pàgina principal: línies fines, serif cursiva per als títols de secció, enllaços subratllats */
+  :host{--card:transparent;--edge:rgba(242,230,232,.3)}
+  .spec{border:0;border-top:1px solid var(--soft);border-bottom:1px solid var(--soft);background:none;padding:12px 0 14px}
+  .spec-h{margin:0 0 10px;padding:0;border:0;font-family:var(--serif);font-style:italic;font-size:1rem;letter-spacing:0;color:var(--muted)}
+  .spec dt{font-weight:400;color:var(--muted)}
+  .spec .dot{display:none}
+  .devnote{--warn:var(--blue);gap:0;padding:2px 0 2px 14px;background:none;border:0;border-left:1px solid var(--blue);font-family:var(--serif);font-style:italic;font-size:.95rem;line-height:1.5;color:var(--muted)}
+  .devnote svg{display:none}
+  .devnote b{font-family:var(--mono);font-style:normal;font-weight:500;letter-spacing:.02em;text-transform:none;font-size:.68rem;color:var(--blue)}
+  .group-h,.idx-g,.proj-h{font-family:var(--serif);font-style:italic;font-weight:400;text-transform:none;letter-spacing:0;color:var(--muted)}
+  .group-h{font-size:1.1rem} .group-h i{border-top-color:var(--soft)} .group-h b{font-family:var(--mono);font-style:normal;font-size:.7rem}
+  .idx-g{font-size:.95rem;padding:16px 0 6px 14px}
+  .proj-h{font-size:1rem} .proj-h b{font-family:var(--mono);font-style:normal;font-size:.68rem}
+  .tabs{border-bottom:1px solid var(--soft)}
+  .deck,.xlist,.deep{border:1px solid var(--edge);background:none}
+  .media,.thumbs,.xrow,footer{border-color:var(--soft);border-style:solid}
+  .slide.big .media{border-bottom:1px solid var(--soft)}
+  .thumbs button{border:1px solid var(--soft)}
+  .thumbs button.on{background:none;color:var(--ink);border-color:var(--blue)}
+  .badge{border:1px solid var(--soft);background:none}
+  .info .desc{font-size:1rem;line-height:1.65}
+  .links{gap:8px 26px;padding-top:24px}
+  .links a{min-height:0;padding:4px 0;border:0;background:none;font-family:var(--mono);font-size:.8rem;font-weight:500;
+    text-decoration:underline;text-decoration-color:var(--blue);text-decoration-thickness:1px;text-underline-offset:6px;transition:color .15s}
+  @media (hover:hover){.links a:hover{background:none;color:var(--blue);text-decoration-thickness:2px}}
+  @media (max-width:760px){.media{border-bottom:1px solid var(--soft)}}
+  @media (max-width:999px){.idx-g{padding:6px 0}}
 </style>
 <div class="page">
 
@@ -482,13 +530,11 @@
         <dl>
           <div><dt>projects</dt><dd id="specN">03</dd></div>
           <div><dt>rice</dt><dd id="specR">01</dd></div>
-          <div><dt>stack</dt><dd>html · css · js</dd></div>
-          <div><dt>hosting</dt><dd>GitHub Pages</dd></div>
         </dl>
       </div>
       <div class="devnote" role="note"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><polygon fill="currentColor" points="20.9,9.1 18.1,11.9 12.1,5.9 14.9,3.1"/><g fill="none" stroke="currentColor" stroke-linecap="round"><path d="M5.5 20.5 L15.6 10.4" stroke-width="2.4"/><path d="M9.3 9.3 L19.2 19.2" stroke-width="2.6"/><path d="M6.44 3.85 A3.2 3.2 0 1 1 3.85 6.44" stroke-width="2.6" stroke-linecap="butt"/></g></svg><div><b>Under construction</b>This page is not in its final version yet.</div></div>
       <nav class="idx" id="idx" aria-label="projects"></nav>
-      <div class="support support-side"><span>// like what I do? you can support me</span><a href="https://ko-fi.com/K8L129VI21" target="_blank" rel="noopener"><img src="https://ko-fi.com/img/githubbutton_sm.svg" alt="Support me on Ko-fi"></a></div>
+      <div class="support support-side"><span>Like what I do? you can support me</span><a href="https://ko-fi.com/K8L129VI21" target="_blank" rel="noopener"><img src="https://ko-fi.com/img/githubbutton_sm.svg" alt="Support me on Ko-fi"></a></div>
       <pre class="side-art" aria-hidden="true">  -%@@@*       :-====-:
   #@@@@@-   -*@@@@@@@@@@#=
    +*#*-  :#@@@@@@@@@@@@@@%-
@@ -507,7 +553,7 @@
     <main class="main">
       <div id="sections"></div>
       <p class="more">&gt; more soon_</p>
-      <div class="support support-bottom"><span>// like what I do? you can support me</span><a href="https://ko-fi.com/K8L129VI21" target="_blank" rel="noopener"><img src="https://ko-fi.com/img/githubbutton_sm.svg" alt="Support me on Ko-fi"></a></div>
+      <div class="support support-bottom"><span>Like what I do? you can support me</span><a href="https://ko-fi.com/K8L129VI21" target="_blank" rel="noopener"><img src="https://ko-fi.com/img/githubbutton_sm.svg" alt="Support me on Ko-fi"></a></div>
     </main>
   </div>
 
@@ -523,7 +569,27 @@ const CONFIG = {
   avatar: AVATAR_DATA,
   avatarNight: "avatar-night.jpg",      // la pfp va dins del fitxer (base64), no cal cap altre arxiu     // la teva pfp (mateixa carpeta que l'index.html)
   lang: "cat / es / en",      // línia sota "IT Student"
-  info: [["studying", "CFGM · SMX"], ["now", "systemd & boot process"], ["terminal", "kitty"], ["desktop", "Arch · Hyprland"]],   // llista sota la presentació   // files fixes del bloc de la targeta (després hi va commit, en directe; l'hora i l'estat van a la capçalera)
+  // graf de skills: àrees -> eines; els projectes (go = secció del lab) es lliguen a les eines que hi he fet servir
+  graph: {
+    areas: {
+      networks: ["GNS3", "MikroTik", "DHCP", "Kea", "DNS", "BIND", "Windows Server", "VirtualBox", "Ubuntu Server", "Wireshark", "Firewall", "Packet Tracer", "VLAN", "Subnetting", "OSPF / RIP", "NAT", "Wi-Fi", "Cablejat"],
+      hardware: ["Muntatge PC", "BIOS/UEFI", "RAID"],
+      systems: ["Windows 11", "PowerShell", "Clonezilla", "Dualboot", "Office"],
+      security: ["Kali", "Nmap", "Wireshark", "Hydra", "John", "SSH", "OpenVPN", "Firewall", "HTTPS"],
+      linux: ["Arch", "Debian", "Ubuntu", "Hyprland", "KDE", "GNOME", "Bash", "systemd", "Quickshell", "kitty"],
+      web: ["HTML", "CSS", "JavaScript", "Canvas", "Spicetify"],
+      gamedev: ["Unity", "Blender"],
+      code: ["C#", "Python", "Lua", "QML", "Git"]
+    },
+    projects: {
+      "Smoked Glass":  { go: "rice",      uses: ["Arch", "Hyprland", "Quickshell", "QML", "Lua", "Bash", "kitty", "Python", "Git"] },
+      "Raulette":      { go: "raulette",  uses: ["C#", "Python", "Git", "Unity", "Blender"] },
+      "Vectorheart":   { go: "themes",    uses: ["CSS", "JavaScript", "Spicetify", "Git"] },
+      "iuer0.com":     { go: "iuer0-com", uses: ["HTML", "CSS", "JavaScript", "Canvas", "Git"] }
+    },
+    extra: [["Unity", "C#"], ["Blender", "Unity"], ["Packet Tracer", "GNS3"], ["VLAN", "MikroTik"], ["Subnetting", "VLAN"], ["OSPF / RIP", "MikroTik"], ["NAT", "Firewall"], ["Dualboot", "Arch"], ["Dualboot", "Windows 11"], ["Windows Server", "PowerShell"], ["RAID", "Clonezilla"], ["linux", "Kali"], ["Kali", "Nmap"], ["Kali", "Hydra"], ["Kali", "John"], ["Wireshark", "GNS3"], ["Firewall", "MikroTik"], ["Ubuntu", "Ubuntu Server"], ["Ubuntu", "GNOME"], ["DNS", "BIND"], ["DNS", "Windows Server"], ["Debian", "BIND"], ["KDE", "Debian"], ["GNOME", "Debian"], ["GNS3", "MikroTik"], ["Kea", "DHCP"], ["Ubuntu Server", "Kea"], ["Ubuntu Server", "VirtualBox"], ["Quickshell", "QML"], ["Hyprland", "Arch"]]
+  },
+  available: "",   // buit = no es mostrales fixes del bloc de la targeta (després hi va commit, en directe; l'hora i l'estat van a la capçalera)
   tz: "Europe/Madrid",
   discordId: "620169027612049409",            // la teva ID de Discord (via Lanyard) per l'estat en directe
   // url = obre un enllaç · copy = copia el text al porta-retalls (per a IDs sense pàgina pública)
@@ -542,6 +608,120 @@ const MOBILE = matchMedia("(max-width:640px), (pointer:coarse) and (max-width:10
 const REDUCED = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const IOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 const esc = s => { const t = document.createElement("span"); t.textContent = s ?? ""; return t.innerHTML; };
+
+
+// --- graf de skills: simulació de forces en canvas (nodes arrossegables, hover il·lumina els veïns, els projectes porten al lab) ---
+function initGraph(cfg, els = { box: $("graph"), cv: $("gcv"), sr: $("gsr") }, opts = {}){
+  const box = els.box, cv = els.cv, ctx = cv.getContext("2d");
+  const goTo = k => { opts.onGo && opts.onGo(); window.goLab && window.goLab(k); };
+  const nodes = [], idx = new Map(), edges = [];
+  const add = (id, kind, extra = {}) => { if (idx.has(id)) return idx.get(id); const n = { id, kind, x: 0, y: 0, vx: 0, vy: 0, fx: null, fy: null, deg: 0, ...extra }; idx.set(id, n); nodes.push(n); return n; };
+  const link = (a, b, len, k = .03) => { const A = idx.get(a), B = idx.get(b); if (!A || !B || edges.some(e => (e.a === A && e.b === B) || (e.a === B && e.b === A))) return; edges.push({ a: A, b: B, len, k }); A.deg++; B.deg++; };
+  add(CONFIG.name, "root");
+  for (const [area, tools] of Object.entries(cfg.areas)){ add(area, "area"); link(CONFIG.name, area, 130, .02); for (const t of tools){ add(t, "tool"); link(area, t, 64 + Math.max(0, tools.length - 5) * 5); } }
+  for (const [name, p] of Object.entries(cfg.projects)){ add(name, "proj", { go: p.go }); for (const t of p.uses) link(name, t, 150, .005); }
+  for (const [a, b] of cfg.extra || []) link(a, b, opts.extraLen || 70, opts.extraK || .006);
+  nodes.forEach((n, i) => { const t = i / nodes.length * Math.PI * 2; n.x = Math.cos(t) * 90 + (Math.random() - .5) * 20; n.y = Math.sin(t) * 60 + (Math.random() - .5) * 20; });
+  // text alternatiu (lectors de pantalla)
+  els.sr.innerHTML = Object.entries(cfg.areas).map(([a, t]) => `<li>${esc(a)}: ${esc(t.join(", "))}</li>`).join("") + Object.entries(cfg.projects).map(([n, p]) => `<li>${esc(n)}: ${esc(p.uses.join(", "))}</li>`).join("");
+
+  let warmed = false, W = 0, H = 0, dpr = 1, alpha = 1, hover = null, drag = null, moved = 0, blank = false, running = false, visible = true, frame = 0;
+  let C = { ink: "#f2e6e8", blue: "#ce5767", muted: "#817073" };
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches, coarse = matchMedia("(pointer:coarse)").matches;
+  const readColors = () => { const cs = getComputedStyle(document.documentElement); C = { ink: cs.getPropertyValue("--ink").trim() || C.ink, blue: cs.getPropertyValue("--blue").trim() || C.blue, muted: cs.getPropertyValue("--muted").trim() || C.muted }; };
+  const FM = '"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace', FS = '"Newsreader","Iowan Old Style",Georgia,serif';
+  const R = n => n.kind === "root" ? 6 : n.kind === "area" ? 5 : n.kind === "proj" ? 5 : 2.6;
+  const neighbours = n => { const s = new Set([n]); edges.forEach(e => { if (e.a === n) s.add(e.b); if (e.b === n) s.add(e.a); }); return s; };
+
+  const resize = () => {
+    const w = box.clientWidth, h = box.clientHeight; if (!w || !h) return;
+    dpr = Math.min(2, devicePixelRatio || 1); cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); const ow = W, oh = H; W = w; H = h;
+    if (warmed && ow && oh) nodes.forEach(n => { n.x *= W / ow; n.y *= H / oh; if (n.fx !== null){ n.fx *= W / ow; n.fy *= H / oh; } });   // en canviar la mida, el graf s'adapta i no es queda desplaçat
+    if (!warmed){ warmed = true; nodes.forEach((n, i) => { const t = i / nodes.length * Math.PI * 2; n.x = W / 2 + Math.cos(t) * W * .42; n.y = H / 2 + Math.sin(t) * H * .3; }); alpha = 1; for (let i = 0; i < 320; i++){ step(); alpha *= .985; } alpha = .2; }
+    else alpha = Math.max(alpha, .4);
+    kick();
+  };
+  const step = () => {
+    const a = alpha, cx = W / 2, cy = H / 2, SX = W > 560 ? Math.min(1.9, Math.max(1, W / H / 1.7)) : 1;
+    for (let i = 0; i < nodes.length; i++){ const p = nodes[i];
+      for (let j = i + 1; j < nodes.length; j++){ const q = nodes[j]; let dx = (p.x - q.x) / SX, dy = p.y - q.y, d2 = dx * dx + dy * dy + .01; if (d2 > 90000) continue; const f = (opts.rep || 3000) * (W < 560 ? .45 : 1) * (p.kind !== "tool" && q.kind !== "tool" ? 4 : 1) / d2 * a, d = Math.sqrt(d2); if (p.kind !== "tool" && q.kind !== "tool"){ const ax = Math.abs(p.x - q.x), ay = Math.abs(p.y - q.y); if (ax < 125 && ay < 22){ const sg = p.y >= q.y ? 1 : -1, u = (22 - ay) * .06 * Math.max(a, .15); p.vy += sg * u; q.vy -= sg * u; } }   // les etiquetes de temes i projectes no s'han de tapar
+      dx = dx / d * f; dy = dy / d * f; p.vx += dx; p.vy += dy; q.vx -= dx; q.vy -= dy; } }
+    for (const e of edges){ const dx = e.b.x - e.a.x, dy = e.b.y - e.a.y, d = Math.sqrt(dx * dx + dy * dy) || 1, f = (d - e.len) * e.k * a, fx = dx / d * f, fy = dy / d * f; e.a.vx += fx; e.a.vy += fy; e.b.vx -= fx; e.b.vy -= fy; }
+    for (const n of nodes){
+      n.vx += (cx - n.x) * .0014 * a * (n.kind === "root" ? 4 : 1); n.vy += (cy - n.y) * .0045 * a * (n.kind === "root" ? 8 : 1);
+      if (n.fx !== null){ n.x = n.fx; n.y = n.fy; n.vx = n.vy = 0; continue; }
+      n.vx *= .82; n.vy *= .82; n.x += n.vx; n.y += n.vy;
+      n.x = Math.max(34, Math.min(W - 34, n.x)); n.y = Math.max(16, Math.min(H - 16, n.y)); }
+  };
+  const label = (n, dim, boxes, forced) => {
+    const left = n.sx > W - 110; ctx.textAlign = left ? "right" : "left"; ctx.textBaseline = "middle"; const ox = (left ? -1 : 1) * (R(n) + 6);
+    ctx.globalAlpha = dim;
+    if (n.kind === "tool"){ ctx.font = `10.5px ${FM}`; ctx.fillStyle = C.ink; }
+    else if (n.kind === "area"){ ctx.font = `italic 15px ${FS}`; ctx.fillStyle = C.ink; }
+    else if (n.kind === "proj"){ ctx.font = `500 15px ${FS}`; ctx.fillStyle = C.ink; }
+    else { ctx.font = `500 17px ${FS}`; ctx.fillStyle = C.ink; }
+    const w = ctx.measureText(n.id).width, x0 = left ? n.sx + ox - w : n.sx + ox, rc = [x0 - 3, n.y - 8, x0 + w + 3, n.y + 8];
+    if (!forced && boxes.some(b => rc[0] < b[2] && rc[2] > b[0] && rc[1] < b[3] && rc[3] > b[1])) return;   // sense encavalcar: si no hi cap, només surt en passar-hi per sobre
+    boxes.push(rc); ctx.fillText(n.id, n.sx + ox, n.y);
+  };
+  const view = { k: 1, o: 0 };
+  const lw = n => n.kind === "tool" ? n.id.length * 6.3 + 8 : n.kind === "root" ? n.id.length * 8.6 + 12 : n.id.length * 7.2 + 12;
+  const fit = () => {   // només a l'hora de dibuixar: estira i desplaça el conjunt perquè ocupi exactament l'ample de la caixa (etiquetes incloses)
+    if (W < 560) { view.k = 1; view.o = 0; return; }
+    let lo = 1e9, hi = -1e9, xm = -1e9; for (const n of nodes) xm = Math.max(xm, n.x);
+    for (const n of nodes){ lo = Math.min(lo, n.x - R(n) - 2); hi = Math.max(hi, n.x + R(n) + (n.x > xm - 90 ? 2 : lw(n))); }   // els de la vora dreta giren l'etiqueta cap a l'esquerra
+    const pad = 14, k = Math.max(.85, Math.min(1.7, (W - 2 * pad) / Math.max(hi - lo, 1))), o = pad - lo * k;
+    const t = drag ? 0 : .1; view.k += (k - view.k) * t; view.o += (o - view.o) * t;
+  };
+  const draw = () => {
+    fit(); for (const n of nodes) n.sx = n.x * view.k + view.o;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
+    const focus = hover ? neighbours(hover) : null;
+    ctx.lineWidth = 1;
+    for (const e of edges){ const on = focus && (e.a === hover || e.b === hover); ctx.globalAlpha = focus ? (on ? .9 : .06) : .22; ctx.strokeStyle = on ? C.blue : C.ink; ctx.beginPath(); ctx.moveTo(e.a.sx, e.a.y); ctx.lineTo(e.b.sx, e.b.y); ctx.stroke(); }
+    for (const n of nodes){
+      const on = !focus || focus.has(n), al = on ? 1 : .18; ctx.globalAlpha = al;
+      if (n.kind === "tool"){ ctx.fillStyle = on && focus ? C.blue : C.ink; ctx.beginPath(); ctx.arc(n.sx, n.y, R(n), 0, 7); ctx.fill(); }
+      else if (n.kind === "proj"){ ctx.fillStyle = C.blue; const r = R(n); ctx.fillRect(n.sx - r, n.y - r, r * 2, r * 2); }
+      else { ctx.strokeStyle = n.kind === "root" ? C.blue : C.ink; ctx.fillStyle = n.kind === "root" ? C.blue : "transparent"; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.arc(n.sx, n.y, R(n), 0, 7); n.kind === "root" ? ctx.fill() : ctx.stroke(); ctx.lineWidth = 1; }
+    }
+    const boxes = [];   // primer root, àrees i projectes; després les eines que hi caben
+    for (const n of nodes.filter(m => m.kind !== "tool").concat(nodes.filter(m => m.kind === "tool"))){
+      const on = !focus || focus.has(n), forced = n.kind !== "tool" || !!(focus && focus.has(n));
+      label(n, n.kind === "tool" ? (on ? (focus ? 1 : .62) : .12) : (on ? 1 : .18), boxes, forced);
+    }
+    ctx.globalAlpha = 1;
+  };
+  const tick = () => {
+    running = false; if (!visible || document.hidden || !W) return;
+    if (!(frame++ % 40)) readColors();
+    step();
+    if (!drag){ let mx = 0, my = 0; for (const n of nodes){ mx += n.x; my += n.y; } mx /= nodes.length; my /= nodes.length;   // el centre de masses sempre torna al mig (desplaçament rígid, no deforma el graf)
+      const dx = (W / 2 - mx) * .06, dy = (H / 2 - my) * .06; for (const n of nodes){ n.x += dx; n.y += dy; } }
+    draw(); alpha = Math.max(alpha * .985, drag ? .3 : .045);
+    if (!reduce || alpha > .06 || drag) kickSoft();
+  };
+  const kickSoft = () => { if (!running){ running = true; requestAnimationFrame(tick); } };
+  const kick = () => { if (reduce){ for (let i = 0; i < 260; i++) step(); readColors(); draw(); } else kickSoft(); };
+  if (reduce){ alpha = 1; }
+  const pos = e => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+  const pick = (x, y) => { let best = null, bd = 16 * 16; for (const n of nodes){ const d = (n.sx - x) ** 2 + (n.y - y) ** 2; if (d < bd){ bd = d; best = n; } } return best; };
+  cv.addEventListener("pointermove", e => {
+    const [x, y] = pos(e);
+    if (drag){ drag.fx = (x - view.o) / view.k; drag.fy = y; moved += 1; alpha = Math.max(alpha, .3); kick(); return; }
+    const h = pick(x, y); if (h !== hover){ hover = h; cv.style.cursor = h ? (h.go ? "pointer" : "grab") : ""; kick(); if (reduce) draw(); }
+  });
+  cv.addEventListener("pointerleave", () => { if (!drag){ hover = null; cv.style.cursor = ""; kick(); if (reduce) draw(); } });
+  cv.addEventListener("pointerdown", e => { const [x, y] = pos(e); const n = pick(x, y); moved = 0; blank = !n; if (!n) return; hover = n; if (coarse){ kick(); return; } drag = n; n.fx = (x - view.o) / view.k; n.fy = y; cv.setPointerCapture(e.pointerId); cv.style.cursor = "grabbing"; });
+  const release = e => { if (drag){ const n = drag; n.fx = n.fy = null; drag = null; cv.style.cursor = n.go ? "pointer" : "grab"; if (moved < 4){ if (n.go) goTo(n.go); else opts.onClick && opts.onClick(); } alpha = Math.max(alpha, .4); kick(); } else if (blank){ blank = false; opts.onClick && opts.onClick(); } else if (hover && coarse){ if (hover.go) goTo(hover.go); else opts.onClick && opts.onClick(); } };
+  cv.addEventListener("pointerup", release);
+  cv.addEventListener("pointercancel", () => { if (drag){ drag.fx = drag.fy = null; drag = null; } });
+  new ResizeObserver(resize).observe(box);
+  new IntersectionObserver(en => { visible = en[0].isIntersecting; if (visible) kick(); }, { threshold: 0 }).observe(box);
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) kick(); });
+  document.fonts && document.fonts.ready.then(() => kick());
+  readColors();
+}
 
 // --- contingut ---
 $("name").innerHTML = `${esc(CONFIG.name)}<span>.</span>`;
@@ -643,7 +823,26 @@ function clouds(el, n){
 $("wrap").classList.add("show");
 
 $("cstatus").textContent = CONFIG.lang;
-$("kv").innerHTML = CONFIG.info.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("");
+const tagsHTML = list => list.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${String(v).split(" · ").map(t => `<span class="tg">${esc(t)}</span>`).join("")}</dd></div>`).join("");
+{   // versió petita (només les eines clau) a la portada; el botó "expand" obre el graf complet en gran
+  const G = CONFIG.graph;
+  // versió petita: només els temes (àrees) i els projectes; cada projecte s'enllaça amb les àrees de les eines que hi fa servir
+  const small = { areas: Object.fromEntries(Object.keys(G.areas).map(a => [a, []])), projects: G.projects,
+    extra: Object.entries(G.projects).flatMap(([n, p]) => Object.entries(G.areas).filter(([, t]) => p.uses.some(u => t.includes(u))).map(([a]) => [n, a])) };
+  initGraph(small, undefined, { rep: 2800, extraLen: 120, extraK: .012, onClick: () => open() });
+  const gov = $("gov"), btn = $("gexp"), closeBtn = $("gclose"); let big = false, last = null;
+  const close = () => { if (gov.hidden) return; gov.hidden = true; document.documentElement.classList.remove("gopen"); last && last.focus && last.focus(); };
+  const open = () => { last = document.activeElement; gov.hidden = false; document.documentElement.classList.add("gopen");
+    if (!big){ big = true; initGraph(G, { box: $("graphbig"), cv: $("gcvbig"), sr: $("gsrbig") }, { rep: 3400, onGo: close }); }
+    closeBtn.focus(); };
+  btn.addEventListener("click", open); closeBtn.addEventListener("click", close);
+  gov.addEventListener("click", e => { if (e.target === gov) close(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") close(); });
+  gov.addEventListener("wheel", e => { e.stopPropagation(); e.preventDefault(); }, { passive: false });
+  gov.addEventListener("touchmove", e => e.stopPropagation(), { passive: true });
+  btn.textContent = "expand · all " + new Set(Object.values(G.areas).flat()).size + " tools ↗";
+}
+if (CONFIG.available) $("avail").innerHTML = esc(CONFIG.available); else $("avail").hidden = true;
  ;
 // franja de GitHub: contribucions de l'últim any (API pública de tercers) i últims commits (API de GitHub); cada part s'amaga si falla
 {
@@ -653,8 +852,8 @@ $("kv").innerHTML = CONFIG.info.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${es
     $("ghLog").innerHTML = '<li><span class="off">loading…</span></li>';
   fetch("https://github-contributions-api.jogruber.de/v4/" + CONFIG.name + "?y=last").then(r => r.ok ? r.json() : Promise.reject()).then(j => {
     let days = (j.contributions || []).filter(d => d && d.date); if (!days.length) throw 0;
-    const total = days.reduce((a, d) => a + (d.count || 0), 0);
     if (innerWidth < 700) days = days.slice(-26 * 7);   // mòbil: mig any, perquè les caselles no quedin minúscules
+    const total = days.reduce((a, d) => a + (d.count || 0), 0);
     const dow = new Date(days[0].date + "T00:00:00Z").getUTCDay();
     $("ghCal").innerHTML = '<i class="e"></i>'.repeat(dow) + days.map(d => `<i class="l${Math.min(4, d.level | 0)}" data-c="${d.count | 0}" data-d="${esc(d.date)}"></i>`).join("");
     $("ghCal").setAttribute("aria-label", total.toLocaleString("en-GB") + " contributions in the last year");
@@ -783,7 +982,9 @@ function asciiDraw(t){
   const smo = (a, b, v) => sm(Math.max(0, Math.min(1, (v - a) / (b - a))));
   // vel fosc darrere del text perquè es llegeixi (la resta es veu a tota la intensitat)
   const veil = (x, y) => { if (W <= 900) return .4; const fx = x / cols, fy = y / rows;
-    const ax = Math.min(smo(.05, .1, fx), 1 - smo(.5, .58, fx)), ay = Math.min(smo(.2, .26, fy), 1 - smo(.72, .78, fy)); return 1 - .7 * ax * ay; };
+    const L = Math.min(smo(.05, .1, fx), 1 - smo(.58, .66, fx)) * Math.min(smo(.1, .18, fy), 1 - smo(.84, .92, fy));
+    const R = Math.min(smo(.66, .72, fx), 1 - smo(.97, 1, fx)) * Math.min(smo(.12, .2, fy), 1 - smo(.9, .96, fy));
+    return 1 - .7 * Math.max(L, R * .85); };
   const cl = [aInk, aInk2, [236, 160, 92]];
   const flush = (c2, B) => {
     for (const [k, arr] of B){
@@ -997,12 +1198,13 @@ function asciiDraw(t){
   };
   const jumpTo = y => scrollTo({ top: y, behavior: "instant" });
   $("scrollhint").addEventListener("click", () => goTo(labSec.offsetTop));
-  document.querySelectorAll("[data-golab]").forEach(a => a.addEventListener("click", e => {
-    e.preventDefault();
-    const sec = window.labRoot ? window.labRoot.getElementById("sec-" + a.dataset.golab) : null;   // baixa directament a la secció del lab
+  const goLab = key => {
+    const sec = window.labRoot ? window.labRoot.getElementById("sec-" + key) : null;   // baixa directament a la secció del lab
     const g = sec && sec.previousElementSibling, off = 24 + (g && g.classList.contains("group-h") ? g.offsetHeight + 26 : 0);
     goTo(sec ? Math.max(labSec.offsetTop, Math.round(sec.getBoundingClientRect().top + scrollY - off)) : labSec.offsetTop);
-  }));
+  };
+  window.goLab = goLab;
+  document.querySelectorAll("[data-golab]").forEach(a => a.addEventListener("click", e => { e.preventDefault(); goLab(a.dataset.golab); }));
   // entre la principal i el lab no es pot quedar a mitges: sempre salta de l'una a l'altre
   // (rodeta/trackpad: un sol gest; tàctil, teclat i barra de scroll: en deixar anar, s'acaba el tram segons la direcció)
   const body = document.body;
@@ -1091,7 +1293,7 @@ const PROJECTS = [
       "Hosted on GitHub Pages with my own domain."
     ],
     shots: [
-      ["img/site-v13.jpg", "Home page"]
+      ["img/site-v14.jpg", "Home page"]
     ],
     links: [["code ↗", "https://github.com/iuer0/iuer0"]]
   },
@@ -1117,14 +1319,14 @@ const PROJECTS = [
     ],
     deep: {
       blocks: [
-        { side: "w", h: "// what it is built with", kv: [
+        { side: "w", h: "what it is built with", kv: [
           ["C# · Unity 6 + URP", "The game itself: match rules, table, camera, interface, audio and effects. Around 9.7k lines in 59 scripts, split between the match and the menu."],
           ["Python · Blender API", "Scripts that generate each character animation (shoot, empty chamber, shoot yourself, handcuffs, smoke) and export it to Unity. Around 5.9k lines."],
           ["Blender · Rigify", "Modelling and rigging of the characters. The rig of one of the models has 661 bones."],
           ["Mixamo", "Base animations for the arrival in the staff room."],
           ["Git · GitHub", "One repository shared between all the members: code, models, animations and builds."]
         ]},
-        { side: "w", h: "// my part", list: [
+        { side: "w", h: "my part", list: [
           "Development of the game together with the rest of the team.",
           "The gameplay animations of the characters (shoot, empty chamber, shoot yourself, handcuffs and smoke) and their export to Unity.",
           "The soundtrack of the game.",
@@ -1153,14 +1355,14 @@ const PROJECTS = [
     ],
     deep: {
       blocks: [
-        { side: "w", h: "// how it is built", kv: [
+        { side: "w", h: "how it is built", kv: [
           ["Hyprland · Lua", "Monitors, GPUs, input, window rules and keybindings live in one Lua config. Games get their own rules: no blur, fully opaque and direct scanout."],
           ["Quickshell · QML", "One entry file and a shared-state singleton that holds audio, network, battery, weather, notifications and media. Quickshell reloads itself when a file is saved."],
           ["Bash helpers", "More than twenty small scripts do the rest: switching palette, the blurred wallpaper copy, screenshots, the screen-share picker, the clipboard, the update count, the position for the weather and more."],
           ["Palettes", "Colours are written once, in the reference palette, and one command switches Quickshell, GTK, Qt, kitty, the cursor and more to another one."],
           ["Gaming", "Steam and Epic start on the NVIDIA GPU with their own settings, while video decoding stays on the AMD one. An FPS overlay toggles with Right Shift + F12."]
         ]},
-        { side: "w", h: "// running it", p: [
+        { side: "w", h: "running it", p: [
           "Made for Arch Linux with Hyprland 0.55 or newer (tested on 0.57), on an AMD + NVIDIA laptop with a 2560×1600 display; other hardware will need some tweaking. An install script copies the config into ~/.config and backs up whatever it overwrites. The repository lists every file, script and keybinding."
         ]}
       ]
@@ -1205,7 +1407,7 @@ const card = p => `
       <p class="desc">${esc(p.desc)}</p>
       <ul>${p.points.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
       ${p.wip ? `<div class="devnote" role="note">${ICON}<div><b>Under development</b>${esc(p.wip)}</div></div>` : ""}
-      <div class="links">${p.links.length ? p.links.map(([l, u]) => `<a href="${u}"${u.startsWith("http") ? ' target="_blank" rel="noopener"' : ""}>${l}</a>`).join("") : `<span class="priv">// source code is private</span>`}</div>
+      <div class="links">${p.links.length ? p.links.map(([l, u]) => `<a href="${u}"${u.startsWith("http") ? ' target="_blank" rel="noopener"' : ""}>${l}</a>`).join("") : `<span class="priv">source code is private</span>`}</div>
       ${p.site ? `<p class="site">Find more info about this project at <a href="${p.site[1]}" target="_blank" rel="noopener">${p.site[0]}</a>${p.site[2] ? `<br>Website made by <a href="${p.site[3]}" target="_blank" rel="noopener">${p.site[2]}</a>.` : ""}</p>` : ""}
     </div>
   </article>`;
@@ -1223,7 +1425,7 @@ const partHead = (s, i, fn) => (i === 0 || SECTIONS[i - 1].part !== s.part) ? fn
 R.getElementById("idx").innerHTML = SECTIONS.map((s, i) => partHead(s, i, () => `<span class="idx-g">${esc(s.part)}</span>`) + `<a href="#sec-${s.key}" data-key="${s.key}">${pad(s.n)} ${esc(s.title)}</a>`).join("");
 R.getElementById("sections").innerHTML = SECTIONS.map((s, i) => partHead(s, i, n => `<div class="group-h"><span>${esc(s.part)}</span><i></i><b>${pad(n)}</b></div>`) + `
   <section class="proj" id="sec-${s.key}" data-key="${s.key}">
-    <div class="proj-h"><b>${pad(s.n)}</b>// ${esc(s.title)}</div>
+    <div class="proj-h"><b>${pad(s.n)}</b>&ensp;${esc(s.title)}</div>
     ${s.items.length > 1 ? `<div class="tabs" role="tablist">${s.items.map(p => `<button class="tab" role="tab" type="button" data-id="${p.id}">${esc(p.title)}</button>`).join("")}</div>` : ""}
     ${s.items.map(p => `<div class="item" data-id="${p.id}"><div class="deck">${card(p)}</div>${p.deep ? deepHtml(p.deep) : ""}</div>`).join("")}
   </section>`).join("");
