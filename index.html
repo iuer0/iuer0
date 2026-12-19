@@ -199,7 +199,10 @@
   /* columna de notes al marge: línia fina a l'esquerra, sense caixes ni vidre */
   .col2{position:relative;display:flex;flex-direction:column;justify-content:center;gap:34px;min-width:0;padding-top:clamp(0px,12vh,120px)}
   .col2 .note-h{font-style:italic;font-size:1rem;color:var(--muted);margin:0 0 12px;font-weight:400}
-  .kv.facts{margin:0 0 26px}
+  .facts-row{display:flex;flex-wrap:wrap;align-items:flex-start;gap:14px 56px;margin:0 0 22px}
+  .kv.facts{margin:0 0 6px}
+  .avail{display:flex;align-items:center;gap:10px;margin:0 0 20px;font-style:italic;font-size:1.05rem;opacity:.9}
+  .avail .live{display:inline-block;width:8px;height:8px;border-radius:50%;background:#23a55a;box-shadow:0 0 0 2px rgba(35,165,90,.25);animation:live 2s ease-in-out infinite}
   .gp{position:relative;min-width:0}
   .gp .chead{display:block;margin:0 0 10px;padding:0;border:0;font-family:var(--serif);font-style:italic;font-size:1rem;letter-spacing:0;color:var(--muted)}
   .feat{margin:0}
@@ -212,7 +215,7 @@
   .fcard em{display:none}
   @media (hover:hover){.fcard:hover img{filter:none;border-color:var(--blue)}.fcard:hover b{color:var(--blue)}}
   /* contribucions: només la quadrícula, sota el text principal */
-  .ghc{margin-top:34px;max-width:660px}
+  .ghc{margin-top:26px;max-width:540px}
   .gh-cal{display:grid;grid-template-rows:repeat(7,auto);grid-auto-flow:column;grid-auto-columns:1fr;gap:3px}
   .gh-cal i{display:block;aspect-ratio:1;background:rgba(242,230,232,.07)}
   .gh-cal i.l1,.gh-leg i.l1{background:#5a2230} .gh-cal i.l2,.gh-leg i.l2{background:#8f3347}
@@ -268,7 +271,8 @@
       </div>
       <h2 class="headline">Open source<br>&amp; Linux <em>enthusiast</em><b>.</b></h2>
       <p class="lead">IT student finishing the CFGM in microcomputer systems and networks. I like networking and, above all, cybersecurity: figuring out how things really work underneath. I'm also very into Linux, and lately I've been getting interested in programming.</p>
-      <dl class="kv facts" id="kv"></dl>
+      <div class="facts-row"><dl class="kv facts" id="kv"></dl><dl class="kv facts" id="stack"></dl></div>
+      <p class="avail" id="avail"></p>
       <div class="hline"><nav class="links hbtns" id="links"></nav></div>
       <section class="gp ghc" aria-label="GitHub contributions, last year">
         <div class="gh-cal" id="ghCal"></div>
@@ -518,7 +522,9 @@ const CONFIG = {
   avatar: AVATAR_DATA,
   avatarNight: "avatar-night.jpg",      // la pfp va dins del fitxer (base64), no cal cap altre arxiu     // la teva pfp (mateixa carpeta que l'index.html)
   lang: "cat / es / en",      // línia sota "IT Student"
-  info: [["studying", "CFGM · SMX"], ["now", "systemd & boot process"], ["terminal", "kitty"], ["desktop", "Arch · Hyprland"]],   // llista sota la presentació   // files fixes del bloc de la targeta (després hi va commit, en directe; l'hora i l'estat van a la capçalera)
+  info: [["studying", "CFGM · SMX"], ["now", "systemd & boot process"]],   // primera llista sota la presentació
+  stack: [["networks", "DHCP · Kea · VirtualBox"], ["linux", "Arch · Hyprland · Bash"], ["web", "HTML · CSS · JavaScript"], ["tools", "Git · Spicetify · QML · Lua"]],   // segona llista: què faig servir
+  available: "Open to internships and work placements",   // buit = no es mostrales fixes del bloc de la targeta (després hi va commit, en directe; l'hora i l'estat van a la capçalera)
   tz: "Europe/Madrid",
   discordId: "620169027612049409",            // la teva ID de Discord (via Lanyard) per l'estat en directe
   // url = obre un enllaç · copy = copia el text al porta-retalls (per a IDs sense pàgina pública)
@@ -638,7 +644,10 @@ function clouds(el, n){
 $("wrap").classList.add("show");
 
 $("cstatus").textContent = CONFIG.lang;
-$("kv").innerHTML = CONFIG.info.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("");
+const kvHTML = list => list.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("");
+$("kv").innerHTML = kvHTML(CONFIG.info);
+$("stack").innerHTML = kvHTML(CONFIG.stack);
+if (CONFIG.available) $("avail").innerHTML = `<i class="live"></i>${esc(CONFIG.available)}`; else $("avail").hidden = true;
  ;
 // franja de GitHub: contribucions de l'últim any (API pública de tercers) i últims commits (API de GitHub); cada part s'amaga si falla
 {
