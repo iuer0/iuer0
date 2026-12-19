@@ -199,8 +199,10 @@
   /* graf de skills (canvas): sense caixa, damunt del fons */
   .graph{position:relative;width:min(100%,560px);height:clamp(190px,25vh,250px);margin:0 0 4px}
   .graph canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
-  .gexp{position:absolute;right:0;top:-26px;z-index:2;background:none;border:0;padding:4px 0;font:inherit;font-family:var(--mono);font-size:.7rem;letter-spacing:.02em;color:var(--muted);cursor:pointer;border-bottom:1px solid rgba(206,87,103,.6);transition:color .2s,border-color .2s}
-  .gexp:hover,.gexp:focus-visible{color:var(--blue);border-color:var(--blue);outline:none}
+  .graph:not(.big){border:1px solid rgba(242,230,232,.16);transition:border-color .25s}
+  .graph:not(.big):hover,.graph:not(.big):focus-within{border-color:rgba(206,87,103,.65)}
+  .gexp{position:absolute;right:12px;top:-9px;z-index:2;background:rgba(9,5,10,.92);border:0;padding:0 7px;font:inherit;font-family:var(--mono);font-size:.64rem;line-height:16px;letter-spacing:.02em;color:var(--muted);cursor:pointer;transition:color .2s}
+  .graph:hover .gexp,.gexp:focus-visible{color:var(--blue);outline:none}
   #gov{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;background:rgba(9,3,6,.93);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
   #gov[hidden]{display:none}
   #gov .graph.big{width:min(1280px,94vw);height:min(80vh,780px);margin:0}
@@ -597,7 +599,7 @@ function initGraph(cfg, els = { box: $("graph"), cv: $("gcv"), sr: $("gsr") }, o
   // text alternatiu (lectors de pantalla)
   els.sr.innerHTML = Object.entries(cfg.areas).map(([a, t]) => `<li>${esc(a)}: ${esc(t.join(", "))}</li>`).join("") + Object.entries(cfg.projects).map(([n, p]) => `<li>${esc(n)}: ${esc(p.uses.join(", "))}</li>`).join("");
 
-  let warmed = false, W = 0, H = 0, dpr = 1, alpha = 1, hover = null, drag = null, moved = 0, running = false, visible = true, frame = 0;
+  let warmed = false, W = 0, H = 0, dpr = 1, alpha = 1, hover = null, drag = null, moved = 0, blank = false, running = false, visible = true, frame = 0;
   let C = { ink: "#f2e6e8", blue: "#ce5767", muted: "#817073" };
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches, coarse = matchMedia("(pointer:coarse)").matches;
   const readColors = () => { const cs = getComputedStyle(document.documentElement); C = { ink: cs.getPropertyValue("--ink").trim() || C.ink, blue: cs.getPropertyValue("--blue").trim() || C.blue, muted: cs.getPropertyValue("--muted").trim() || C.muted }; };
@@ -684,8 +686,8 @@ function initGraph(cfg, els = { box: $("graph"), cv: $("gcv"), sr: $("gsr") }, o
     const h = pick(x, y); if (h !== hover){ hover = h; cv.style.cursor = h ? (h.go ? "pointer" : "grab") : ""; kick(); if (reduce) draw(); }
   });
   cv.addEventListener("pointerleave", () => { if (!drag){ hover = null; cv.style.cursor = ""; kick(); if (reduce) draw(); } });
-  cv.addEventListener("pointerdown", e => { const [x, y] = pos(e); const n = pick(x, y); moved = 0; if (!n) return; hover = n; if (coarse){ kick(); return; } drag = n; n.fx = (x - view.o) / view.k; n.fy = y; cv.setPointerCapture(e.pointerId); cv.style.cursor = "grabbing"; });
-  const release = e => { if (drag){ const n = drag; n.fx = n.fy = null; drag = null; cv.style.cursor = n.go ? "pointer" : "grab"; if (moved < 4 && n.go) goTo(n.go); alpha = Math.max(alpha, .4); kick(); } else if (hover && hover.go && coarse) goTo(hover.go); };
+  cv.addEventListener("pointerdown", e => { const [x, y] = pos(e); const n = pick(x, y); moved = 0; blank = !n; if (!n) return; hover = n; if (coarse){ kick(); return; } drag = n; n.fx = (x - view.o) / view.k; n.fy = y; cv.setPointerCapture(e.pointerId); cv.style.cursor = "grabbing"; });
+  const release = e => { if (drag){ const n = drag; n.fx = n.fy = null; drag = null; cv.style.cursor = n.go ? "pointer" : "grab"; if (moved < 4){ if (n.go) goTo(n.go); else opts.onClick && opts.onClick(); } alpha = Math.max(alpha, .4); kick(); } else if (blank){ blank = false; opts.onClick && opts.onClick(); } else if (hover && coarse){ if (hover.go) goTo(hover.go); else opts.onClick && opts.onClick(); } };
   cv.addEventListener("pointerup", release);
   cv.addEventListener("pointercancel", () => { if (drag){ drag.fx = drag.fy = null; drag = null; } });
   new ResizeObserver(resize).observe(box);
@@ -801,7 +803,7 @@ const tagsHTML = list => list.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${Stri
   // versió petita: només els temes (àrees) i els projectes; cada projecte s'enllaça amb les àrees de les eines que hi fa servir
   const small = { areas: Object.fromEntries(Object.keys(G.areas).map(a => [a, []])), projects: G.projects,
     extra: Object.entries(G.projects).flatMap(([n, p]) => Object.entries(G.areas).filter(([, t]) => p.uses.some(u => t.includes(u))).map(([a]) => [n, a])) };
-  initGraph(small, undefined, { rep: 2800, extraLen: 120, extraK: .012 });
+  initGraph(small, undefined, { rep: 2800, extraLen: 120, extraK: .012, onClick: () => open() });
   const gov = $("gov"), btn = $("gexp"), closeBtn = $("gclose"); let big = false, last = null;
   const close = () => { if (gov.hidden) return; gov.hidden = true; document.documentElement.classList.remove("gopen"); last && last.focus && last.focus(); };
   const open = () => { last = document.activeElement; gov.hidden = false; document.documentElement.classList.add("gopen");
