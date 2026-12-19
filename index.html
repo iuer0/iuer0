@@ -8,16 +8,16 @@
 <meta property="og:url" content="https://iuer0.com/">
 <meta property="og:site_name" content="iuer0.com">
 <meta property="og:title" content="me@iuer0.com">
-<meta property="og:image" content="https://iuer0.com/og.png?v=8">
+<meta property="og:image" content="https://iuer0.com/og.png?v=9">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="300">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="me@iuer0.com">
-<meta name="twitter:image" content="https://iuer0.com/og.png?v=8">
+<meta name="twitter:image" content="https://iuer0.com/og.png?v=9">
 <meta name="theme-color" content="#c13c58">
-<link rel="icon" href="favicon.ico?v=5" sizes="any">
-<link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=5">
-<link rel="apple-touch-icon" href="favicon-192.png?v=5">
+<link rel="icon" href="favicon.ico?v=6" sizes="any">
+<link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=6">
+<link rel="apple-touch-icon" href="favicon-192.png?v=6">
 <!-- Icones: Font Awesome Free (CC BY 4.0) · https://fontawesome.com/license/free — incrustades com a SVG, no cal connexió -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&family=IBM+Plex+Mono:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -524,7 +524,7 @@
 
   <div class="lab">
     <aside class="side">
-      <h1>lab<i>.</i></h1>
+      <h1>lab</h1>
       <div class="spec" aria-label="lab summary">
         <div class="spec-h"><span>v0.1</span><span><i class="dot"></i>in progress</span></div>
         <dl>
@@ -535,19 +535,26 @@
       <div class="devnote" role="note"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><polygon fill="currentColor" points="20.9,9.1 18.1,11.9 12.1,5.9 14.9,3.1"/><g fill="none" stroke="currentColor" stroke-linecap="round"><path d="M5.5 20.5 L15.6 10.4" stroke-width="2.4"/><path d="M9.3 9.3 L19.2 19.2" stroke-width="2.6"/><path d="M6.44 3.85 A3.2 3.2 0 1 1 3.85 6.44" stroke-width="2.6" stroke-linecap="butt"/></g></svg><div><b>Under construction</b>This page is not in its final version yet.</div></div>
       <nav class="idx" id="idx" aria-label="projects"></nav>
       <div class="support support-side"><span>Like what I do? you can support me</span><a href="https://ko-fi.com/K8L129VI21" target="_blank" rel="noopener"><img src="https://ko-fi.com/img/githubbutton_sm.svg" alt="Support me on Ko-fi"></a></div>
-      <pre class="side-art" aria-hidden="true">  -%@@@*       :-====-:
-  #@@@@@-   -*@@@@@@@@@@#=
-   +*#*-  :#@@@@@@@@@@@@@@%-
-  -=====::%@@@@@%=::-#@@@@@@-
-  %@@@@@=#@@@@@%      #@@@@@%
-  %@@@@@=@@@@@@+      -@@@@@@:
-  %@@@@@+@@@@@@=      :@@@@@@-
-  %@@@@@=@@@@@@+      -@@@@@@:
-  %@@@@@=#@@@@@%      #@@@@@%
-  %@@@@@=:@@@@@@#-  -*@@@@@@-   <b>=++=</b>
-  %@@@@@= :%@@@@@@@@@@@@@@%-   <b>#%%%%%</b>
-  %@@@@@=   =#@@@@@@@@@@#=     <b>#%%%%%</b>
-  ------:      :==++==-         <b>-==-</b></pre>
+      <pre class="side-art" aria-hidden="true">       <b>:--.</b>
+     <b>-%@@@@%:</b>
+    <b>.@@@@@@@@</b>              -*%@@@@%#=.
+     <b>@@@@@@@%</b>           .*@@@@@@@@@@@@%-
+     <b>.*@@@@*</b>           =@@@@@@#+=*@@@@@@%.
+                      *@@@@@@:     +@@@@@@:
+                     *@@@@@@.       +@@@@@@:
+                    =@@@@@@-         %@@@@@%
+  =========:        @@@@@@%          -@@@@@@=
+  %%%%@@@@@+       -@@@@@@+           @@@@@@%
+      #@@@@+       +@@@@@@-           %@@@@@@
+      #@@@@+       +@@@@@@-           #@@@@@@.
+      #@@@@+       +@@@@@@=           %@@@@@@
+      #@@@@+       :@@@@@@*           @@@@@@%
+      #@@@@+        %@@@@@@          =@@@@@@=
+      #@@@@+        -@@@@@@=         %@@@@@%
+      #@@@@+         +@@@@@@.       *@@@@@@.
+      #@@@@+          +@@@@@@-    .*@@@@@@:
+ +####@@@@@@####=      -@@@@@@%*+#@@@@@@#.
+ -==============:        =%@@@@@@@@@@@#:</pre>
     </aside>
 
     <main class="main">
@@ -724,7 +731,7 @@ function initGraph(cfg, els = { box: $("graph"), cv: $("gcv"), sr: $("gsr") }, o
 }
 
 // --- contingut ---
-$("name").innerHTML = `${esc(CONFIG.name)}<span>.</span>`;
+$("name").textContent = CONFIG.name;
 const img = new Image(); img.alt = CONFIG.name; img.src = CONFIG.avatar; $("avatar").appendChild(img);
 { const n = new Image(); n.alt = ""; n.className = "night"; n.src = CONFIG.avatarNight || CONFIG.avatar; $("avatar").appendChild(n);
   const d = document.createElement("i"); d.className = "dusk"; $("avatar").appendChild(d); }
