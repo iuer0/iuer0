@@ -597,7 +597,7 @@ function initGraph(cfg){
     kick();
   };
   const step = () => {
-    const a = alpha, cx = W * .46, cy = H / 2, SX = W > 560 ? Math.min(1.9, Math.max(1, W / H / 1.7)) : 1;
+    const a = alpha, cx = W / 2, cy = H / 2, SX = W > 560 ? Math.min(1.9, Math.max(1, W / H / 1.7)) : 1;
     for (let i = 0; i < nodes.length; i++){ const p = nodes[i];
       for (let j = i + 1; j < nodes.length; j++){ const q = nodes[j]; let dx = (p.x - q.x) / SX, dy = p.y - q.y, d2 = dx * dx + dy * dy + .01; if (d2 > 70000) continue; const f = (W < 560 ? 2600 : 2100) * (p.kind !== "tool" && q.kind !== "tool" ? 2.2 : 1) / d2 * a, d = Math.sqrt(d2); dx = dx / d * f; dy = dy / d * f; p.vx += dx; p.vy += dy; q.vx -= dx; q.vy -= dy; } }
     for (const e of edges){ const dx = e.b.x - e.a.x, dy = e.b.y - e.a.y, d = Math.sqrt(dx * dx + dy * dy) || 1, f = (d - e.len) * e.k * a, fx = dx / d * f, fy = dy / d * f; e.a.vx += fx; e.a.vy += fy; e.b.vx -= fx; e.b.vy -= fy; }
@@ -608,24 +608,33 @@ function initGraph(cfg){
       n.x = Math.max(34, Math.min(W - 34, n.x)); n.y = Math.max(16, Math.min(H - 16, n.y)); }
   };
   const label = (n, dim) => {
-    const left = n.x > W - 110; ctx.textAlign = left ? "right" : "left"; ctx.textBaseline = "middle"; const ox = (left ? -1 : 1) * (R(n) + 6);
+    const left = n.sx > W - 110; ctx.textAlign = left ? "right" : "left"; ctx.textBaseline = "middle"; const ox = (left ? -1 : 1) * (R(n) + 6);
     ctx.globalAlpha = dim;
     if (n.kind === "tool"){ ctx.font = `10.5px ${FM}`; ctx.fillStyle = C.ink; }
     else if (n.kind === "area"){ ctx.font = `italic 15px ${FS}`; ctx.fillStyle = C.ink; }
     else if (n.kind === "proj"){ ctx.font = `500 15px ${FS}`; ctx.fillStyle = C.ink; }
     else { ctx.font = `500 17px ${FS}`; ctx.fillStyle = C.ink; }
-    ctx.fillText(n.id, n.x + ox, n.y);
+    ctx.fillText(n.id, n.sx + ox, n.y);
+  };
+  const view = { k: 1, o: 0 };
+  const lw = n => n.kind === "tool" ? n.id.length * 6.3 + 8 : n.kind === "root" ? n.id.length * 8.6 + 12 : n.id.length * 7.2 + 12;
+  const fit = () => {   // només a l'hora de dibuixar: estira i desplaça el conjunt perquè ocupi exactament l'ample de la caixa (etiquetes incloses)
+    if (W < 560) { view.k = 1; view.o = 0; return; }
+    let lo = 1e9, hi = -1e9; for (const n of nodes){ lo = Math.min(lo, n.x - R(n) - 2); hi = Math.max(hi, n.x + R(n) + lw(n)); }
+    const pad = 14, k = Math.max(.85, Math.min(1.7, (W - 2 * pad) / Math.max(hi - lo, 1))), o = pad - lo * k;
+    const t = drag ? 0 : .1; view.k += (k - view.k) * t; view.o += (o - view.o) * t;
   };
   const draw = () => {
+    fit(); for (const n of nodes) n.sx = n.x * view.k + view.o;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.clearRect(0, 0, W, H);
     const focus = hover ? neighbours(hover) : null;
     ctx.lineWidth = 1;
-    for (const e of edges){ const on = focus && (e.a === hover || e.b === hover); ctx.globalAlpha = focus ? (on ? .9 : .06) : .22; ctx.strokeStyle = on ? C.blue : C.ink; ctx.beginPath(); ctx.moveTo(e.a.x, e.a.y); ctx.lineTo(e.b.x, e.b.y); ctx.stroke(); }
+    for (const e of edges){ const on = focus && (e.a === hover || e.b === hover); ctx.globalAlpha = focus ? (on ? .9 : .06) : .22; ctx.strokeStyle = on ? C.blue : C.ink; ctx.beginPath(); ctx.moveTo(e.a.sx, e.a.y); ctx.lineTo(e.b.sx, e.b.y); ctx.stroke(); }
     for (const n of nodes){
       const on = !focus || focus.has(n), al = on ? 1 : .18; ctx.globalAlpha = al;
-      if (n.kind === "tool"){ ctx.fillStyle = on && focus ? C.blue : C.ink; ctx.beginPath(); ctx.arc(n.x, n.y, R(n), 0, 7); ctx.fill(); }
-      else if (n.kind === "proj"){ ctx.fillStyle = C.blue; const r = R(n); ctx.fillRect(n.x - r, n.y - r, r * 2, r * 2); }
-      else { ctx.strokeStyle = n.kind === "root" ? C.blue : C.ink; ctx.fillStyle = n.kind === "root" ? C.blue : "transparent"; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.arc(n.x, n.y, R(n), 0, 7); n.kind === "root" ? ctx.fill() : ctx.stroke(); ctx.lineWidth = 1; }
+      if (n.kind === "tool"){ ctx.fillStyle = on && focus ? C.blue : C.ink; ctx.beginPath(); ctx.arc(n.sx, n.y, R(n), 0, 7); ctx.fill(); }
+      else if (n.kind === "proj"){ ctx.fillStyle = C.blue; const r = R(n); ctx.fillRect(n.sx - r, n.y - r, r * 2, r * 2); }
+      else { ctx.strokeStyle = n.kind === "root" ? C.blue : C.ink; ctx.fillStyle = n.kind === "root" ? C.blue : "transparent"; ctx.lineWidth = 1.4; ctx.beginPath(); ctx.arc(n.sx, n.y, R(n), 0, 7); n.kind === "root" ? ctx.fill() : ctx.stroke(); ctx.lineWidth = 1; }
       if (n.kind === "tool" && W < 560 && !(focus && focus.has(n))) continue;   // a pantalles estretes només es veuen les etiquetes de les eines tocades
       label(n, n.kind === "tool" ? (on ? (focus ? 1 : .62) : .12) : (on ? 1 : .18));
     }
@@ -636,7 +645,7 @@ function initGraph(cfg){
     if (!(frame++ % 40)) readColors();
     step();
     if (!drag){ let mx = 0, my = 0; for (const n of nodes){ mx += n.x; my += n.y; } mx /= nodes.length; my /= nodes.length;   // el centre de masses sempre torna al mig (desplaçament rígid, no deforma el graf)
-      const dx = (W * .46 - mx) * .06, dy = (H / 2 - my) * .06; for (const n of nodes){ n.x += dx; n.y += dy; } }
+      const dx = (W / 2 - mx) * .06, dy = (H / 2 - my) * .06; for (const n of nodes){ n.x += dx; n.y += dy; } }
     draw(); alpha = Math.max(alpha * .985, drag ? .3 : .045);
     if (!reduce || alpha > .06 || drag) kickSoft();
   };
@@ -644,14 +653,14 @@ function initGraph(cfg){
   const kick = () => { if (reduce){ for (let i = 0; i < 260; i++) step(); readColors(); draw(); } else kickSoft(); };
   if (reduce){ alpha = 1; }
   const pos = e => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
-  const pick = (x, y) => { let best = null, bd = 16 * 16; for (const n of nodes){ const d = (n.x - x) ** 2 + (n.y - y) ** 2; if (d < bd){ bd = d; best = n; } } return best; };
+  const pick = (x, y) => { let best = null, bd = 16 * 16; for (const n of nodes){ const d = (n.sx - x) ** 2 + (n.y - y) ** 2; if (d < bd){ bd = d; best = n; } } return best; };
   cv.addEventListener("pointermove", e => {
     const [x, y] = pos(e);
-    if (drag){ drag.fx = x; drag.fy = y; moved += 1; alpha = Math.max(alpha, .3); kick(); return; }
+    if (drag){ drag.fx = (x - view.o) / view.k; drag.fy = y; moved += 1; alpha = Math.max(alpha, .3); kick(); return; }
     const h = pick(x, y); if (h !== hover){ hover = h; cv.style.cursor = h ? (h.go ? "pointer" : "grab") : ""; kick(); if (reduce) draw(); }
   });
   cv.addEventListener("pointerleave", () => { if (!drag){ hover = null; cv.style.cursor = ""; kick(); if (reduce) draw(); } });
-  cv.addEventListener("pointerdown", e => { const [x, y] = pos(e); const n = pick(x, y); moved = 0; if (!n) return; hover = n; if (coarse){ kick(); return; } drag = n; n.fx = x; n.fy = y; cv.setPointerCapture(e.pointerId); cv.style.cursor = "grabbing"; });
+  cv.addEventListener("pointerdown", e => { const [x, y] = pos(e); const n = pick(x, y); moved = 0; if (!n) return; hover = n; if (coarse){ kick(); return; } drag = n; n.fx = (x - view.o) / view.k; n.fy = y; cv.setPointerCapture(e.pointerId); cv.style.cursor = "grabbing"; });
   const release = e => { if (drag){ const n = drag; n.fx = n.fy = null; drag = null; cv.style.cursor = n.go ? "pointer" : "grab"; if (moved < 4 && n.go) window.goLab && window.goLab(n.go); alpha = Math.max(alpha, .4); kick(); } else if (hover && hover.go && coarse) window.goLab && window.goLab(hover.go); };
   cv.addEventListener("pointerup", release);
   cv.addEventListener("pointercancel", () => { if (drag){ drag.fx = drag.fy = null; drag = null; } });
