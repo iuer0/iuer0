@@ -116,7 +116,7 @@
   .chead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 calc(var(--px) * -1) 20px;padding:10px var(--px);border-bottom:1px dashed var(--ink);
     font-family:var(--mono);font-size:.64rem;letter-spacing:.04em;color:var(--muted)}
   .tags{font-family:var(--mono);font-size:.68rem;color:var(--ink);line-height:1.5}
-  .hline{margin:0 0 30px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px}
+  .hline{margin:0 0 26px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px}
   .tags .sep{color:var(--blue);margin:0 6px}
   .tags .st{color:var(--ink);display:inline-flex;align-items:center;gap:6px}
   .tags .st.on{font-weight:800}
@@ -273,9 +273,9 @@
       </div>
       <h2 class="headline">Open source<br>&amp; Linux <em>enthusiast</em><b>.</b></h2>
       <p class="lead">IT student finishing the CFGM in microcomputer systems and networks. I like networking and, above all, cybersecurity: figuring out how things really work underneath. I'm also very into Linux, and lately I've been getting interested in programming.</p>
+      <div class="hline"><nav class="links hbtns" id="links"></nav></div>
       <dl class="kv facts" id="kv"></dl>
       <p class="avail" id="avail"></p>
-      <div class="hline"><nav class="links hbtns" id="links"></nav></div>
       <section class="gp ghc" aria-label="GitHub contributions, last year">
         <div class="gh-cal" id="ghCal"></div>
       </section>
@@ -524,7 +524,6 @@ const CONFIG = {
   avatar: AVATAR_DATA,
   avatarNight: "avatar-night.jpg",      // la pfp va dins del fitxer (base64), no cal cap altre arxiu     // la teva pfp (mateixa carpeta que l'index.html)
   lang: "cat / es / en",      // línia sota "IT Student"
-  info: [["studying", "CFGM · SMX"], ["now", "systemd & boot process"]],   // primera llista sota la presentació
   stack: [["networks", "DHCP · Kea · VirtualBox"], ["linux", "Arch · Hyprland · Bash"], ["web", "HTML · CSS · JavaScript"], ["tools", "Git · Spicetify · QML · Lua"]],   // segona llista: què faig servir
   available: "Open to internships and work placements",   // buit = no es mostrales fixes del bloc de la targeta (després hi va commit, en directe; l'hora i l'estat van a la capçalera)
   tz: "Europe/Madrid",
@@ -646,8 +645,8 @@ function clouds(el, n){
 $("wrap").classList.add("show");
 
 $("cstatus").textContent = CONFIG.lang;
-const tagsHTML = (list, split) => list.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${(split ? String(v).split(" · ") : [v]).map(t => `<span class="tg">${esc(t)}</span>`).join("")}</dd></div>`).join("");
-$("kv").innerHTML = tagsHTML(CONFIG.info, false) + tagsHTML(CONFIG.stack, true);
+const tagsHTML = list => list.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${String(v).split(" · ").map(t => `<span class="tg">${esc(t)}</span>`).join("")}</dd></div>`).join("");
+$("kv").innerHTML = tagsHTML(CONFIG.stack);
 if (CONFIG.available) $("avail").innerHTML = `<i class="live"></i>${esc(CONFIG.available)}`; else $("avail").hidden = true;
  ;
 // franja de GitHub: contribucions de l'últim any (API pública de tercers) i últims commits (API de GitHub); cada part s'amaga si falla
