@@ -20,7 +20,7 @@
 <link rel="apple-touch-icon" href="favicon-192.png?v=5">
 <!-- Icones: Font Awesome Free (CC BY 4.0) · https://fontawesome.com/license/free — incrustades com a SVG, no cal connexió -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&family=IBM+Plex+Mono:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
   :root{
     --blue:#c13c58;
@@ -30,14 +30,14 @@
     --oninv:#fff; --card:rgba(255,255,255,.84); --solid:#fff;
     --dots:rgba(28,19,21,.16); --frame:rgba(28,19,21,.55); --ghost:rgba(28,19,21,.30); --ghostfill:rgba(28,19,21,.035);
     --n:0; --d:0;
-    --mono:'JetBrains Mono',ui-monospace,monospace;
-    --sans:'Inter','Helvetica Neue',Helvetica,Arial,sans-serif;
+    --mono:'IBM Plex Mono',ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;
+    --serif:'Newsreader','Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif;
   }
   *{margin:0;padding:0;box-sizing:border-box}
   html{height:100%;-webkit-text-size-adjust:100%}
   body{min-height:100vh;min-height:100dvh;
     background:var(--paper);
-    color:var(--ink);font-family:var(--sans);
+    color:var(--ink);font-family:var(--serif);
     overflow-x:hidden;display:grid;
   }
 
@@ -75,7 +75,7 @@
   .hud{position:fixed;z-index:2;font-family:var(--mono);font-size:.62rem;color:var(--ink);pointer-events:none}
   .hud .line{height:1px;background:var(--ink);margin:6px 0}
   .hud-tl{top:22px;left:26px}
-  .hud-tl b{font-family:var(--sans);font-weight:900;font-size:.95rem;letter-spacing:-.04em}
+  .hud-tl b{font-family:var(--serif);font-weight:500;font-size:1.05rem;letter-spacing:-.02em}
   .hud-tr{top:22px;right:26px;text-align:right}
   .hud-bl{bottom:22px;left:26px}
   .hud-br{bottom:22px;right:26px;display:flex;gap:4px}
@@ -95,23 +95,21 @@
   .wrap.show{animation:rise .9s cubic-bezier(.2,.8,.2,1) forwards}
   @keyframes rise{to{opacity:1;transform:none}}
 
-  .byline{display:flex;align-items:center;gap:14px;margin:0 0 26px}
+  .byline{display:flex;align-items:center;gap:14px;margin:0 0 clamp(18px,3.4vh,34px)}
   .bl-t{min-width:0}
-  .bl-m{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:7px;font-family:var(--mono);font-size:.64rem;color:var(--muted)}
+  .bl-m{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:6px;font-family:var(--mono);font-size:.64rem;color:var(--muted)}
   .bl-m .role{margin:0}
-  .kv.facts{margin:0 0 28px}
   .avatar{width:64px;height:64px;flex:none;position:relative;border:1px solid var(--ink);background:var(--solid)}
   .avatar img{width:100%;height:100%;object-fit:cover;display:block}
   /* versió de nit (avatar-night.jpg): fons blau com el cel, traç blanc i ull amb el color original */
   .avatar img.night{position:absolute;inset:0;opacity:var(--n)}
   .avatar::after{content:"";position:absolute;inset:0;
     background:linear-gradient(180deg,transparent 60%,rgba(206,87,103,.18))}
-  .title{font-weight:900;font-size:1.9rem;letter-spacing:-.06em;line-height:.9}
+  .title{font-weight:500;font-size:2rem;letter-spacing:-.025em;line-height:.9}
   .title span{color:var(--blue)}
   .meta{font-family:var(--mono);font-size:.64rem;color:var(--muted);margin-top:8px;line-height:1.6}
-  .role{display:inline-block;margin-top:8px;padding:2px 7px;background:var(--ink);color:var(--oninv);
-    font-family:var(--mono);font-size:.62rem;font-weight:600;letter-spacing:.08em}
-  .role::before{content:"■ ";color:var(--blue)}
+  .role{display:inline-block;color:var(--ink);font-family:var(--mono);font-size:.64rem;letter-spacing:.02em}
+  .role::before{content:"";display:inline-block;width:6px;height:6px;margin-right:7px;background:var(--blue);vertical-align:1px}
   .cstatus{max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .dot{display:inline-block;width:7px;height:7px;margin-right:5px;background:#ab9ea0;vertical-align:0}
 
@@ -189,39 +187,40 @@
   @media (prefers-reduced-motion:reduce){#scrollhint .ar{animation:none}}
 
   /* ---------- portada: dues columnes ---------- */
-  .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) auto;gap:clamp(36px,6vw,88px);align-items:center;
-    width:min(1140px,92vw);margin:0 auto;padding:calc(var(--bh) + 28px) 0 70px}
-  .intro{min-width:0}
-  .headline{margin:0 0 22px;font-weight:900;font-size:clamp(2.3rem,4.6vw,4rem);letter-spacing:-.055em;line-height:.98}
-  .headline em{font-style:normal;color:var(--blue)}
-  .headline b{color:var(--ink);font-weight:900}
-  .lead{max-width:34em;font-size:1.02rem;line-height:1.65;opacity:.82}
-  .intro .lead{margin:0 0 28px}
-  .hbtns{display:flex;flex-wrap:wrap;gap:10px;margin:0}
-  .hbtns a{display:inline-flex;align-items:center;gap:9px;min-height:46px;padding:0 18px;border:1px solid var(--ink);background:var(--card);
-    font-family:var(--sans);font-size:.92rem;font-weight:700;color:var(--ink);text-decoration:none;
-    transition:background .15s,color .15s,border-color .15s,transform .15s,box-shadow .15s}
-  .hbtns .ic{width:16px;height:16px}
-  .hbtns a[target]::after{content:"↗";font-size:.8em;opacity:.7}
-  @media (hover:hover){
-    .hbtns a:hover{background:var(--blue);border-color:var(--blue);color:#fff;transform:translate(-2px,-2px);box-shadow:3px 3px 0 var(--ink)}
-  }
-  .hbtns a.copied{background:var(--ink);border-color:var(--ink);color:var(--oninv)}
-  /* GitHub: contribucions de l'any (sota els botons) i últims commits (sota la targeta) */
-  .col2{display:grid;gap:18px;width:min(410px,90vw);min-width:0}
-  .gp{--px:22px;position:relative;min-width:0;background:var(--card);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--ink);padding:0 var(--px) 16px}
-  .gp .chead{margin-bottom:14px}
+  .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(250px,300px);column-gap:clamp(48px,8vw,128px);align-items:stretch;
+    width:min(1240px,92vw);margin:0 auto;padding:calc(var(--bh) + 40px) 0 84px}
+  .intro{min-width:0;display:flex;flex-direction:column;justify-content:center}
+  .headline{margin:0 0 26px;font-weight:400;font-size:clamp(3rem,7.2vw,7rem);letter-spacing:-.035em;line-height:.93;font-variation-settings:"opsz" 72}
+  .headline em{font-style:italic;color:var(--blue);padding-right:.04em}
+  .headline b{color:var(--ink);font-weight:400}
+  .lead{max-width:31em;font-size:1.22rem;line-height:1.5;opacity:.84}
+  .intro .lead{margin:0 0 30px}
+  /* enllaços: text subratllat, sense caixes */
+  .hbtns{display:flex;flex-wrap:wrap;gap:8px 26px;margin:0}
+  .hbtns a{display:inline-flex;align-items:center;gap:8px;padding:4px 0;border:0;background:none;
+    font-family:var(--mono);font-size:.8rem;font-weight:500;color:var(--ink);text-decoration:underline;text-decoration-color:var(--blue);text-decoration-thickness:1px;text-underline-offset:6px;
+    transition:color .15s,text-decoration-color .15s}
+  .hbtns .ic{width:14px;height:14px}
+  .hbtns a[target]::after{content:"↗";font-size:.85em;opacity:.7;text-decoration:none;display:inline-block}
+  @media (hover:hover){.hbtns a:hover{color:var(--blue)}}
+  .hbtns a.copied{color:var(--blue)}
+  /* columna de notes al marge: línia fina a l'esquerra, sense caixes ni vidre */
+  .col2{position:relative;display:flex;flex-direction:column;justify-content:flex-end;gap:34px;min-width:0;padding:0 0 4px 26px;border-left:1px solid rgba(242,230,232,.28)}
+  .col2 .note-h{font-style:italic;font-size:1rem;color:var(--muted);margin:0 0 10px;font-weight:400}
+  .col2 .kv{margin:0}
+  .gp{position:relative;min-width:0}
+  .gp .chead{display:block;margin:0 0 10px;padding:0;border:0;font-family:var(--serif);font-style:italic;font-size:1rem;letter-spacing:0;color:var(--muted)}
   .feat{margin:0}
-  .feat-h{font-family:var(--mono);font-size:.64rem;letter-spacing:.04em;color:var(--muted);margin-bottom:9px}
-  .feat-g{display:grid;grid-template-columns:1fr;gap:10px}
-  .fcard{position:relative;display:flex;align-items:center;gap:12px;min-width:0;padding:8px 34px 8px 8px;background:var(--card);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--ink);color:var(--ink);text-decoration:none;transition:transform .15s,box-shadow .15s}
-  .fcard:hover{transform:translate(-2px,-2px);box-shadow:3px 3px 0 var(--ink)}
-  .fcard img{width:92px;height:59px;object-fit:cover;flex:none;display:block;border:1px solid var(--ink)}
-  .fcard span{display:grid;gap:3px;min-width:0}
-  .fcard b{font-weight:800;font-size:.95rem;letter-spacing:-.01em;line-height:1.1}
-  .fcard i{font-style:normal;font-family:var(--mono);font-size:.62rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .fcard em{position:absolute;right:11px;top:50%;transform:translateY(-50%);font-style:normal;font-family:var(--mono);color:var(--blue)}
-  .ghc{margin-top:14px;max-width:640px;padding:16px var(--px)}
+  .feat-g{display:grid;grid-template-columns:1fr}
+  .fcard{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:2px 12px;min-width:0;padding:10px 0;border-top:1px solid rgba(242,230,232,.18);color:var(--ink);text-decoration:none}
+  .fcard:last-child{border-bottom:1px solid rgba(242,230,232,.18)}
+  .fcard span{display:grid;gap:2px;min-width:0}
+  .fcard b{font-weight:500;font-size:1.2rem;letter-spacing:-.01em;line-height:1.15}
+  .fcard i{font-style:normal;font-family:var(--mono);font-size:.64rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .fcard em{font-style:normal;font-family:var(--mono);color:var(--blue);transition:transform .15s}
+  @media (hover:hover){.fcard:hover b{color:var(--blue)}.fcard:hover em{transform:translateY(3px)}}
+  /* contribucions: només la quadrícula, sota el text principal */
+  .ghc{margin-top:34px;max-width:660px}
   .gh-cal{display:grid;grid-template-rows:repeat(7,auto);grid-auto-flow:column;grid-auto-columns:1fr;gap:3px}
   .gh-cal i{display:block;aspect-ratio:1;background:rgba(242,230,232,.07)}
   .gh-cal i.l1,.gh-leg i.l1{background:#5a2230} .gh-cal i.l2,.gh-leg i.l2{background:#8f3347}
@@ -245,10 +244,11 @@
   @media (min-width:901px) and (max-height:760px){.gp{display:none!important}}
   @media (max-width:900px){
     #scrollhint{display:none}
-    .feat-g{grid-template-columns:1fr}.feat,.ghc{max-width:none}
-    .gp{--px:16px}.ghc{width:100%}.col2{justify-self:start;width:100%}
-    .wrap{grid-template-columns:minmax(0,1fr);justify-items:start;gap:34px;width:min(560px,100% - 32px);padding:calc(var(--bh) + 26px) 0 110px}
-    .headline{font-size:clamp(2.3rem,10vw,3.4rem)}
+    .gp{width:100%}.ghc{max-width:none}
+    .wrap{grid-template-columns:minmax(0,1fr);justify-items:stretch;row-gap:44px;width:min(560px,100% - 32px);padding:calc(var(--bh) + 28px) 0 110px}
+    .col2{padding:0 0 0 18px}
+    .headline{font-size:clamp(2.8rem,14vw,4.2rem)}
+    .lead{font-size:1.12rem}
   }
   @media (pointer:coarse){
     .ic{width:16px;height:16px}
@@ -275,22 +275,22 @@
       </div>
       <h2 class="headline">Open source<br>&amp; Linux <em>enthusiast</em><b>.</b></h2>
       <p class="lead">IT student finishing the CFGM in microcomputer systems and networks. I like networking and, above all, cybersecurity: figuring out how things really work underneath. I'm also very into Linux, and lately I've been getting interested in programming.</p>
-      <dl class="kv facts" id="kv"></dl>
       <div class="hline"><nav class="links hbtns" id="links"></nav><div class="tags" id="tags" title="Discord status"></div></div>
       <section class="gp ghc" aria-label="GitHub contributions, last year">
         <div class="gh-cal" id="ghCal"></div>
       </section>
     </section>
     <div class="col2">
+      <dl class="kv" id="kv"></dl>
       <div class="feat">
-        <div class="feat-h">// featured</div>
+        <h3 class="note-h">Selected work</h3>
         <div class="feat-g">
-          <a class="fcard" href="#lab" data-golab="rice"><img src="lab/img/feat-rice.jpg" alt="" loading="lazy"><span><b>Smoked Glass</b><i>Arch · Hyprland rice</i></span><em aria-hidden="true">↓</em></a>
-          <a class="fcard" href="#lab" data-golab="raulette"><img src="lab/img/feat-raulette.jpg" alt="" loading="lazy"><span><b>Raulette</b><i>game · school project</i></span><em aria-hidden="true">↓</em></a>
+          <a class="fcard" href="#lab" data-golab="rice"><span><b>Smoked Glass</b><i>Arch · Hyprland rice</i></span><em aria-hidden="true">↓</em></a>
+          <a class="fcard" href="#lab" data-golab="raulette"><span><b>Raulette</b><i>game · school project</i></span><em aria-hidden="true">↓</em></a>
         </div>
       </div>
     <section class="gp ghl">
-      <div class="chead"><span>// latest commits</span></div>
+      <h3 class="chead">Recent commits</h3>
       <ol class="gh-log" id="ghLog"></ol>
     </section>
     </div>
@@ -299,12 +299,12 @@
 <section id="lab" aria-label="lab"><div id="floraBox"></div><div id="labshadow"></div></section>
 <div id="scrollhint" aria-hidden="true"><svg class="fl" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5.5 9.5A1.5 1.5 0 0 0 5.8 21h12.4a1.5 1.5 0 0 0 1.3-2.5L14 9V3"/><path d="M7.5 15h9"/><circle class="bub" cx="11" cy="18" r="1.2"/><circle class="bub" cx="14" cy="17" r=".9"/></svg><svg class="ar" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></svg></div>
 <template id="labtpl"><style>
-  :host{all:initial;display:block;position:relative;color:#f2e6e8;font-family:'Inter','Helvetica Neue',Helvetica,Arial,sans-serif;
+  :host{all:initial;display:block;position:relative;color:#f2e6e8;font-family:'Newsreader','Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif;
     background:transparent;-webkit-font-smoothing:antialiased;
     --paper:#0b0507; --ink:#f2e6e8; --muted:#a18c8f; --blue:#ce5767;
     --card:rgba(30,17,18,.7); --line:rgba(222,183,188,.45); --soft:rgba(222,183,188,.16); --dots:rgba(214,166,172,.14);
-    --mono:'JetBrains Mono',ui-monospace,monospace;
-    --sans:'Inter','Helvetica Neue',Helvetica,Arial,sans-serif}
+    --mono:'IBM Plex Mono',ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;
+    --serif:'Newsreader','Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif}
   *{margin:0;padding:0;box-sizing:border-box}
 
   
@@ -324,7 +324,7 @@
   /* top bar */
   .top{display:flex;justify-content:space-between;align-items:baseline;font-family:var(--mono);font-size:.7rem;
     padding-bottom:14px;border-bottom:1px solid var(--line)}
-  .top .logo{font-family:var(--sans);font-weight:900;font-size:1.05rem;letter-spacing:-.04em;text-decoration:none}
+  .top .logo{font-family:var(--serif);font-weight:500;font-size:1.25rem;letter-spacing:-.02em;text-decoration:none}
   .top .logo i{font-style:normal;color:var(--blue)}
   .top nav{display:flex;gap:18px;color:var(--muted)}
   .top nav a,.top nav button{color:inherit;text-decoration:none;background:none;border:0;font:inherit;cursor:pointer}
@@ -334,7 +334,7 @@
   .lab{display:grid;grid-template-columns:300px minmax(0,1fr);gap:56px;padding-top:56px;align-items:start}
   .side{display:flex;flex-direction:column;gap:22px}
   @media (min-width:1000px) and (min-height:780px){.side{position:sticky;top:calc(var(--bh) + 24px)}}
-  h1{font-weight:900;font-size:clamp(3.4rem,7vw,5.2rem);letter-spacing:-.06em;line-height:.95}
+  h1{font-weight:400;font-size:clamp(3.8rem,7.6vw,5.8rem);letter-spacing:-.035em;line-height:.95}
   h1 i{font-style:normal;color:var(--blue)}
   .side>p.lead{font-family:var(--mono);font-size:.78rem;color:var(--muted);margin-top:-4px;line-height:1.7}
   .main{min-width:0}
@@ -391,7 +391,7 @@
   .thumbs button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
   .thumbs .cap{margin-left:auto;text-align:right}
   .info{padding:28px 28px 24px;display:flex;flex-direction:column}
-  .info h2{font-weight:900;font-size:clamp(1.7rem,4vw,2.3rem);letter-spacing:-.05em}
+  .info h2{font-weight:500;font-size:clamp(1.9rem,4.4vw,2.6rem);letter-spacing:-.02em}
   .info h2::before{content:"";display:inline-block;width:.3em;height:.3em;background:var(--blue);margin:0 .28em .12em 0}
   .badge{align-self:flex-start;font-family:var(--mono);font-size:.66rem;letter-spacing:.04em;padding:6px 11px;
     border:1px solid var(--ink);background:var(--card);margin:12px 0 12px}
@@ -401,7 +401,7 @@
   .info li{padding-left:16px;position:relative;margin-top:6px}
   .info li::before{content:"";position:absolute;left:0;top:.6em;width:6px;height:6px;background:var(--blue)}
   .links{display:flex;gap:10px;margin-top:auto;padding-top:22px;flex-wrap:wrap}
-  .links a{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;font-family:var(--sans);font-size:.92rem;font-weight:700;text-decoration:none;
+  .links a{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;font-family:var(--serif);font-size:.92rem;font-weight:700;text-decoration:none;
     border:1px solid var(--ink);background:var(--card);transition:background .15s,color .15s,border-color .15s,transform .15s,box-shadow .15s}
   .site{margin-top:14px;font-family:var(--mono);font-size:.74rem;line-height:1.6;color:var(--muted)}
   .site a{color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--blue)}
@@ -488,7 +488,7 @@
       </div>
       <div class="devnote" role="note"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><polygon fill="currentColor" points="20.9,9.1 18.1,11.9 12.1,5.9 14.9,3.1"/><g fill="none" stroke="currentColor" stroke-linecap="round"><path d="M5.5 20.5 L15.6 10.4" stroke-width="2.4"/><path d="M9.3 9.3 L19.2 19.2" stroke-width="2.6"/><path d="M6.44 3.85 A3.2 3.2 0 1 1 3.85 6.44" stroke-width="2.6" stroke-linecap="butt"/></g></svg><div><b>Under construction</b>This page is not in its final version yet.</div></div>
       <nav class="idx" id="idx" aria-label="projects"></nav>
-      <div class="support support-side"><span>// like what I do? you can support me</span><a href="https://ko-fi.com/K8L129VI21" target="_blank" rel="noopener"><img src="https://ko-fi.com/img/githubbutton_sm.svg" alt="Support me on Ko-fi"></a></div>
+      <div class="support support-side"><span>Like what I do? you can support me</span><a href="https://ko-fi.com/K8L129VI21" target="_blank" rel="noopener"><img src="https://ko-fi.com/img/githubbutton_sm.svg" alt="Support me on Ko-fi"></a></div>
       <pre class="side-art" aria-hidden="true">  -%@@@*       :-====-:
   #@@@@@-   -*@@@@@@@@@@#=
    +*#*-  :#@@@@@@@@@@@@@@%-
@@ -507,7 +507,7 @@
     <main class="main">
       <div id="sections"></div>
       <p class="more">&gt; more soon_</p>
-      <div class="support support-bottom"><span>// like what I do? you can support me</span><a href="https://ko-fi.com/K8L129VI21" target="_blank" rel="noopener"><img src="https://ko-fi.com/img/githubbutton_sm.svg" alt="Support me on Ko-fi"></a></div>
+      <div class="support support-bottom"><span>Like what I do? you can support me</span><a href="https://ko-fi.com/K8L129VI21" target="_blank" rel="noopener"><img src="https://ko-fi.com/img/githubbutton_sm.svg" alt="Support me on Ko-fi"></a></div>
     </main>
   </div>
 
@@ -783,7 +783,9 @@ function asciiDraw(t){
   const smo = (a, b, v) => sm(Math.max(0, Math.min(1, (v - a) / (b - a))));
   // vel fosc darrere del text perquè es llegeixi (la resta es veu a tota la intensitat)
   const veil = (x, y) => { if (W <= 900) return .4; const fx = x / cols, fy = y / rows;
-    const ax = Math.min(smo(.05, .1, fx), 1 - smo(.5, .58, fx)), ay = Math.min(smo(.2, .26, fy), 1 - smo(.72, .78, fy)); return 1 - .7 * ax * ay; };
+    const L = Math.min(smo(.05, .1, fx), 1 - smo(.58, .66, fx)) * Math.min(smo(.1, .18, fy), 1 - smo(.84, .92, fy));
+    const R = Math.min(smo(.66, .72, fx), 1 - smo(.97, 1, fx)) * Math.min(smo(.26, .34, fy), 1 - smo(.9, .96, fy));
+    return 1 - .7 * Math.max(L, R * .85); };
   const cl = [aInk, aInk2, [236, 160, 92]];
   const flush = (c2, B) => {
     for (const [k, arr] of B){
@@ -1091,7 +1093,7 @@ const PROJECTS = [
       "Hosted on GitHub Pages with my own domain."
     ],
     shots: [
-      ["img/site-v13.jpg", "Home page"]
+      ["img/site-v14.jpg", "Home page"]
     ],
     links: [["code ↗", "https://github.com/iuer0/iuer0"]]
   },
@@ -1117,14 +1119,14 @@ const PROJECTS = [
     ],
     deep: {
       blocks: [
-        { side: "w", h: "// what it is built with", kv: [
+        { side: "w", h: "what it is built with", kv: [
           ["C# · Unity 6 + URP", "The game itself: match rules, table, camera, interface, audio and effects. Around 9.7k lines in 59 scripts, split between the match and the menu."],
           ["Python · Blender API", "Scripts that generate each character animation (shoot, empty chamber, shoot yourself, handcuffs, smoke) and export it to Unity. Around 5.9k lines."],
           ["Blender · Rigify", "Modelling and rigging of the characters. The rig of one of the models has 661 bones."],
           ["Mixamo", "Base animations for the arrival in the staff room."],
           ["Git · GitHub", "One repository shared between all the members: code, models, animations and builds."]
         ]},
-        { side: "w", h: "// my part", list: [
+        { side: "w", h: "my part", list: [
           "Development of the game together with the rest of the team.",
           "The gameplay animations of the characters (shoot, empty chamber, shoot yourself, handcuffs and smoke) and their export to Unity.",
           "The soundtrack of the game.",
@@ -1153,14 +1155,14 @@ const PROJECTS = [
     ],
     deep: {
       blocks: [
-        { side: "w", h: "// how it is built", kv: [
+        { side: "w", h: "how it is built", kv: [
           ["Hyprland · Lua", "Monitors, GPUs, input, window rules and keybindings live in one Lua config. Games get their own rules: no blur, fully opaque and direct scanout."],
           ["Quickshell · QML", "One entry file and a shared-state singleton that holds audio, network, battery, weather, notifications and media. Quickshell reloads itself when a file is saved."],
           ["Bash helpers", "More than twenty small scripts do the rest: switching palette, the blurred wallpaper copy, screenshots, the screen-share picker, the clipboard, the update count, the position for the weather and more."],
           ["Palettes", "Colours are written once, in the reference palette, and one command switches Quickshell, GTK, Qt, kitty, the cursor and more to another one."],
           ["Gaming", "Steam and Epic start on the NVIDIA GPU with their own settings, while video decoding stays on the AMD one. An FPS overlay toggles with Right Shift + F12."]
         ]},
-        { side: "w", h: "// running it", p: [
+        { side: "w", h: "running it", p: [
           "Made for Arch Linux with Hyprland 0.55 or newer (tested on 0.57), on an AMD + NVIDIA laptop with a 2560×1600 display; other hardware will need some tweaking. An install script copies the config into ~/.config and backs up whatever it overwrites. The repository lists every file, script and keybinding."
         ]}
       ]
@@ -1205,7 +1207,7 @@ const card = p => `
       <p class="desc">${esc(p.desc)}</p>
       <ul>${p.points.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
       ${p.wip ? `<div class="devnote" role="note">${ICON}<div><b>Under development</b>${esc(p.wip)}</div></div>` : ""}
-      <div class="links">${p.links.length ? p.links.map(([l, u]) => `<a href="${u}"${u.startsWith("http") ? ' target="_blank" rel="noopener"' : ""}>${l}</a>`).join("") : `<span class="priv">// source code is private</span>`}</div>
+      <div class="links">${p.links.length ? p.links.map(([l, u]) => `<a href="${u}"${u.startsWith("http") ? ' target="_blank" rel="noopener"' : ""}>${l}</a>`).join("") : `<span class="priv">source code is private</span>`}</div>
       ${p.site ? `<p class="site">Find more info about this project at <a href="${p.site[1]}" target="_blank" rel="noopener">${p.site[0]}</a>${p.site[2] ? `<br>Website made by <a href="${p.site[3]}" target="_blank" rel="noopener">${p.site[2]}</a>.` : ""}</p>` : ""}
     </div>
   </article>`;
@@ -1223,7 +1225,7 @@ const partHead = (s, i, fn) => (i === 0 || SECTIONS[i - 1].part !== s.part) ? fn
 R.getElementById("idx").innerHTML = SECTIONS.map((s, i) => partHead(s, i, () => `<span class="idx-g">${esc(s.part)}</span>`) + `<a href="#sec-${s.key}" data-key="${s.key}">${pad(s.n)} ${esc(s.title)}</a>`).join("");
 R.getElementById("sections").innerHTML = SECTIONS.map((s, i) => partHead(s, i, n => `<div class="group-h"><span>${esc(s.part)}</span><i></i><b>${pad(n)}</b></div>`) + `
   <section class="proj" id="sec-${s.key}" data-key="${s.key}">
-    <div class="proj-h"><b>${pad(s.n)}</b>// ${esc(s.title)}</div>
+    <div class="proj-h"><b>${pad(s.n)}</b>&ensp;${esc(s.title)}</div>
     ${s.items.length > 1 ? `<div class="tabs" role="tablist">${s.items.map(p => `<button class="tab" role="tab" type="button" data-id="${p.id}">${esc(p.title)}</button>`).join("")}</div>` : ""}
     ${s.items.map(p => `<div class="item" data-id="${p.id}"><div class="deck">${card(p)}</div>${p.deep ? deepHtml(p.deep) : ""}</div>`).join("")}
   </section>`).join("");
