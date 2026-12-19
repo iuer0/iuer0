@@ -199,6 +199,14 @@
   /* graf de skills (canvas): sense caixa, damunt del fons */
   .graph{position:relative;width:calc(100% + clamp(48px,8vw,128px) - 24px);max-width:1040px;height:clamp(280px,44vh,430px);margin:0 0 4px}
   .graph canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
+  .gexp{position:absolute;right:0;top:-26px;z-index:2;background:none;border:0;padding:4px 0;font:inherit;font-family:var(--mono);font-size:.7rem;letter-spacing:.02em;color:var(--muted);cursor:pointer;border-bottom:1px solid rgba(206,87,103,.6);transition:color .2s,border-color .2s}
+  .gexp:hover,.gexp:focus-visible{color:var(--blue);border-color:var(--blue);outline:none}
+  #gov{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;background:rgba(9,3,6,.93);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+  #gov[hidden]{display:none}
+  #gov .graph.big{width:min(1280px,94vw);height:min(80vh,780px);margin:0}
+  .gclose{position:absolute;top:22px;right:28px;z-index:2;background:none;border:0;font-family:var(--mono);font-size:.78rem;color:var(--ink);cursor:pointer;padding:4px 0;border-bottom:1px solid rgba(206,87,103,.6)}
+  .gclose:hover,.gclose:focus-visible{color:var(--blue);border-color:var(--blue);outline:none}
+  html.gopen,html.gopen body{overflow:hidden}
   .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   .avail{display:flex;align-items:center;gap:10px;margin:0;font-style:italic;font-size:1.05rem;opacity:.9}
   .avail .live{display:inline-block;width:8px;height:8px;border-radius:50%;background:#23a55a;box-shadow:0 0 0 2px rgba(35,165,90,.25);animation:live 2s ease-in-out infinite}
@@ -243,7 +251,7 @@
   @media (max-width:900px){
     #scrollhint{display:none}
     .gp{width:100%}.ghc{max-width:none}
-    .graph{width:100%;height:560px}
+    .graph{width:100%;height:460px}
     .col2{padding-top:0}
     .wrap{grid-template-columns:minmax(0,1fr);justify-items:stretch;row-gap:44px;width:min(560px,100% - 32px);padding:calc(var(--bh) + 28px) 0 110px}
     .headline{font-size:clamp(2.2rem,10vw,3.2rem)}
@@ -278,6 +286,7 @@
       <div class="graph" id="graph" aria-label="Skills graph: areas, tools and the projects where I use them">
         <canvas id="gcv" aria-hidden="true"></canvas>
         <ul class="sr" id="gsr"></ul>
+        <button class="gexp" id="gexp" type="button" aria-haspopup="dialog"></button>
       </div>
     </section>
     <div class="col2">
@@ -300,6 +309,10 @@
   </div>
 
 <section id="lab" aria-label="lab"><div id="floraBox"></div><div id="labshadow"></div></section>
+<div id="gov" hidden role="dialog" aria-modal="true" aria-label="All skills">
+  <button class="gclose" id="gclose" type="button">close ✕</button>
+  <div class="graph big" id="graphbig"><canvas id="gcvbig" aria-hidden="true"></canvas><ul class="sr" id="gsrbig"></ul></div>
+</div>
 <div id="scrollhint" aria-hidden="true"><span class="tx">lab</span><span class="ln"></span></div>
 <template id="labtpl"><style>
   :host{all:initial;display:block;position:relative;color:#f2e6e8;font-family:'Newsreader','Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif;
@@ -533,7 +546,7 @@ const CONFIG = {
     areas: {
       networks: ["GNS3", "MikroTik", "DHCP", "Kea", "DNS", "BIND", "Windows Server", "VirtualBox", "Ubuntu Server", "Wireshark", "Firewall", "Packet Tracer", "VLAN", "Subnetting", "OSPF / RIP", "NAT", "Wi-Fi", "Cablejat"],
       hardware: ["Muntatge PC", "BIOS/UEFI", "RAID"],
-      systems: ["Windows 11", "PowerShell", "Clonezilla", "VMware", "Dualboot", "Office"],
+      systems: ["Windows 11", "PowerShell", "Clonezilla", "Dualboot", "Office"],
       security: ["Kali", "Nmap", "Wireshark", "Hydra", "John", "SSH", "OpenVPN", "Firewall", "HTTPS"],
       linux: ["Arch", "Debian", "Ubuntu", "Hyprland", "KDE", "GNOME", "Bash", "systemd", "Quickshell", "kitty"],
       web: ["HTML", "CSS", "JavaScript", "Canvas", "Spicetify"],
@@ -545,7 +558,8 @@ const CONFIG = {
       "Vectorheart":   { go: "themes",    uses: ["CSS", "JavaScript", "Spicetify", "Git"] },
       "iuer0.com":     { go: "iuer0-com", uses: ["HTML", "CSS", "JavaScript", "Canvas", "Git"] }
     },
-    extra: [["Packet Tracer", "GNS3"], ["VLAN", "MikroTik"], ["Subnetting", "VLAN"], ["OSPF / RIP", "MikroTik"], ["NAT", "Firewall"], ["Dualboot", "Arch"], ["Dualboot", "Windows 11"], ["VMware", "VirtualBox"], ["Windows Server", "PowerShell"], ["RAID", "Clonezilla"], ["linux", "Kali"], ["Kali", "Nmap"], ["Kali", "Hydra"], ["Kali", "John"], ["Wireshark", "GNS3"], ["Firewall", "MikroTik"], ["Ubuntu", "Ubuntu Server"], ["Ubuntu", "GNOME"], ["DNS", "BIND"], ["DNS", "Windows Server"], ["Debian", "BIND"], ["KDE", "Debian"], ["GNOME", "Debian"], ["GNS3", "MikroTik"], ["Kea", "DHCP"], ["Ubuntu Server", "Kea"], ["Ubuntu Server", "VirtualBox"], ["Quickshell", "QML"], ["Hyprland", "Arch"]]
+    core: ["Arch", "Hyprland", "Quickshell", "Debian", "Kali", "Nmap", "Wireshark", "Firewall", "GNS3", "MikroTik", "Packet Tracer", "BIND", "Windows Server", "Ubuntu Server", "VirtualBox", "BIOS/UEFI", "Windows 11", "Dualboot", "Python", "C#", "JavaScript", "CSS", "Git"],   // les que es veuen a la versió petita
+    extra: [["Packet Tracer", "GNS3"], ["VLAN", "MikroTik"], ["Subnetting", "VLAN"], ["OSPF / RIP", "MikroTik"], ["NAT", "Firewall"], ["Dualboot", "Arch"], ["Dualboot", "Windows 11"], ["Windows Server", "PowerShell"], ["RAID", "Clonezilla"], ["linux", "Kali"], ["Kali", "Nmap"], ["Kali", "Hydra"], ["Kali", "John"], ["Wireshark", "GNS3"], ["Firewall", "MikroTik"], ["Ubuntu", "Ubuntu Server"], ["Ubuntu", "GNOME"], ["DNS", "BIND"], ["DNS", "Windows Server"], ["Debian", "BIND"], ["KDE", "Debian"], ["GNOME", "Debian"], ["GNS3", "MikroTik"], ["Kea", "DHCP"], ["Ubuntu Server", "Kea"], ["Ubuntu Server", "VirtualBox"], ["Quickshell", "QML"], ["Hyprland", "Arch"]]
   },
   available: "Open to internships and work placements",   // buit = no es mostrales fixes del bloc de la targeta (després hi va commit, en directe; l'hora i l'estat van a la capçalera)
   tz: "Europe/Madrid",
@@ -569,8 +583,9 @@ const esc = s => { const t = document.createElement("span"); t.textContent = s ?
 
 
 // --- graf de skills: simulació de forces en canvas (nodes arrossegables, hover il·lumina els veïns, els projectes porten al lab) ---
-function initGraph(cfg){
-  const box = $("graph"), cv = $("gcv"), ctx = cv.getContext("2d");
+function initGraph(cfg, els = { box: $("graph"), cv: $("gcv"), sr: $("gsr") }, opts = {}){
+  const box = els.box, cv = els.cv, ctx = cv.getContext("2d");
+  const goTo = k => { opts.onGo && opts.onGo(); window.goLab && window.goLab(k); };
   const nodes = [], idx = new Map(), edges = [];
   const add = (id, kind, extra = {}) => { if (idx.has(id)) return idx.get(id); const n = { id, kind, x: 0, y: 0, vx: 0, vy: 0, fx: null, fy: null, deg: 0, ...extra }; idx.set(id, n); nodes.push(n); return n; };
   const link = (a, b, len, k = .03) => { const A = idx.get(a), B = idx.get(b); if (!A || !B || edges.some(e => (e.a === A && e.b === B) || (e.a === B && e.b === A))) return; edges.push({ a: A, b: B, len, k }); A.deg++; B.deg++; };
@@ -580,7 +595,7 @@ function initGraph(cfg){
   for (const [a, b] of cfg.extra || []) link(a, b, 70, .006);
   nodes.forEach((n, i) => { const t = i / nodes.length * Math.PI * 2; n.x = Math.cos(t) * 90 + (Math.random() - .5) * 20; n.y = Math.sin(t) * 60 + (Math.random() - .5) * 20; });
   // text alternatiu (lectors de pantalla)
-  $("gsr").innerHTML = Object.entries(cfg.areas).map(([a, t]) => `<li>${esc(a)}: ${esc(t.join(", "))}</li>`).join("") + Object.entries(cfg.projects).map(([n, p]) => `<li>${esc(n)}: ${esc(p.uses.join(", "))}</li>`).join("");
+  els.sr.innerHTML = Object.entries(cfg.areas).map(([a, t]) => `<li>${esc(a)}: ${esc(t.join(", "))}</li>`).join("") + Object.entries(cfg.projects).map(([n, p]) => `<li>${esc(n)}: ${esc(p.uses.join(", "))}</li>`).join("");
 
   let warmed = false, W = 0, H = 0, dpr = 1, alpha = 1, hover = null, drag = null, moved = 0, running = false, visible = true, frame = 0;
   let C = { ink: "#f2e6e8", blue: "#ce5767", muted: "#817073" };
@@ -601,7 +616,7 @@ function initGraph(cfg){
   const step = () => {
     const a = alpha, cx = W / 2, cy = H / 2, SX = W > 560 ? Math.min(1.9, Math.max(1, W / H / 1.7)) : 1;
     for (let i = 0; i < nodes.length; i++){ const p = nodes[i];
-      for (let j = i + 1; j < nodes.length; j++){ const q = nodes[j]; let dx = (p.x - q.x) / SX, dy = p.y - q.y, d2 = dx * dx + dy * dy + .01; if (d2 > 90000) continue; const f = (W < 560 ? 3200 : 3000) * (p.kind !== "tool" && q.kind !== "tool" ? 4 : 1) / d2 * a, d = Math.sqrt(d2); dx = dx / d * f; dy = dy / d * f; p.vx += dx; p.vy += dy; q.vx -= dx; q.vy -= dy; } }
+      for (let j = i + 1; j < nodes.length; j++){ const q = nodes[j]; let dx = (p.x - q.x) / SX, dy = p.y - q.y, d2 = dx * dx + dy * dy + .01; if (d2 > 90000) continue; const f = (opts.rep || 3000) * (W < 560 ? .45 : 1) * (p.kind !== "tool" && q.kind !== "tool" ? 4 : 1) / d2 * a, d = Math.sqrt(d2); dx = dx / d * f; dy = dy / d * f; p.vx += dx; p.vy += dy; q.vx -= dx; q.vy -= dy; } }
     for (const e of edges){ const dx = e.b.x - e.a.x, dy = e.b.y - e.a.y, d = Math.sqrt(dx * dx + dy * dy) || 1, f = (d - e.len) * e.k * a, fx = dx / d * f, fy = dy / d * f; e.a.vx += fx; e.a.vy += fy; e.b.vx -= fx; e.b.vy -= fy; }
     for (const n of nodes){
       n.vx += (cx - n.x) * .0014 * a * (n.kind === "root" ? 4 : 1); n.vy += (cy - n.y) * .0045 * a * (n.kind === "root" ? 8 : 1);
@@ -669,7 +684,7 @@ function initGraph(cfg){
   });
   cv.addEventListener("pointerleave", () => { if (!drag){ hover = null; cv.style.cursor = ""; kick(); if (reduce) draw(); } });
   cv.addEventListener("pointerdown", e => { const [x, y] = pos(e); const n = pick(x, y); moved = 0; if (!n) return; hover = n; if (coarse){ kick(); return; } drag = n; n.fx = (x - view.o) / view.k; n.fy = y; cv.setPointerCapture(e.pointerId); cv.style.cursor = "grabbing"; });
-  const release = e => { if (drag){ const n = drag; n.fx = n.fy = null; drag = null; cv.style.cursor = n.go ? "pointer" : "grab"; if (moved < 4 && n.go) window.goLab && window.goLab(n.go); alpha = Math.max(alpha, .4); kick(); } else if (hover && hover.go && coarse) window.goLab && window.goLab(hover.go); };
+  const release = e => { if (drag){ const n = drag; n.fx = n.fy = null; drag = null; cv.style.cursor = n.go ? "pointer" : "grab"; if (moved < 4 && n.go) goTo(n.go); alpha = Math.max(alpha, .4); kick(); } else if (hover && hover.go && coarse) goTo(hover.go); };
   cv.addEventListener("pointerup", release);
   cv.addEventListener("pointercancel", () => { if (drag){ drag.fx = drag.fy = null; drag = null; } });
   new ResizeObserver(resize).observe(box);
@@ -780,7 +795,22 @@ $("wrap").classList.add("show");
 
 $("cstatus").textContent = CONFIG.lang;
 const tagsHTML = list => list.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${String(v).split(" · ").map(t => `<span class="tg">${esc(t)}</span>`).join("")}</dd></div>`).join("");
-initGraph(CONFIG.graph);
+{   // versió petita (només les eines clau) a la portada; el botó "expand" obre el graf complet en gran
+  const G = CONFIG.graph, keep = new Set(G.core);
+  const small = { ...G, areas: Object.fromEntries(Object.entries(G.areas).map(([a, t]) => [a, t.filter(x => keep.has(x))])) };
+  initGraph(small, undefined, { rep: 2200 });
+  const gov = $("gov"), btn = $("gexp"), closeBtn = $("gclose"); let big = false, last = null;
+  const close = () => { if (gov.hidden) return; gov.hidden = true; document.documentElement.classList.remove("gopen"); last && last.focus && last.focus(); };
+  const open = () => { last = document.activeElement; gov.hidden = false; document.documentElement.classList.add("gopen");
+    if (!big){ big = true; initGraph(G, { box: $("graphbig"), cv: $("gcvbig"), sr: $("gsrbig") }, { rep: 3400, onGo: close }); }
+    closeBtn.focus(); };
+  btn.addEventListener("click", open); closeBtn.addEventListener("click", close);
+  gov.addEventListener("click", e => { if (e.target === gov) close(); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") close(); });
+  gov.addEventListener("wheel", e => { e.stopPropagation(); e.preventDefault(); }, { passive: false });
+  gov.addEventListener("touchmove", e => e.stopPropagation(), { passive: true });
+  btn.textContent = "expand · all " + new Set(Object.values(G.areas).flat()).size + " tools ↗";
+}
 if (CONFIG.available) $("avail").innerHTML = `<i class="live"></i>${esc(CONFIG.available)}`; else $("avail").hidden = true;
  ;
 // franja de GitHub: contribucions de l'últim any (API pública de tercers) i últims commits (API de GitHub); cada part s'amaga si falla
