@@ -529,19 +529,19 @@ const CONFIG = {
   // graf de skills: àrees -> eines; els projectes (go = secció del lab) es lliguen a les eines que hi he fet servir
   graph: {
     areas: {
-      networks: ["GNS3", "MikroTik", "DHCP", "Kea", "DNS", "BIND", "Windows Server", "VirtualBox", "Ubuntu Server"],
+      networks: ["GNS3", "MikroTik", "DHCP", "Kea", "DNS", "BIND", "Windows Server", "VirtualBox", "Ubuntu Server", "Wireshark", "Firewall"],
       security: ["Kali", "Nmap", "Wireshark", "Hydra", "John", "SSH", "OpenVPN", "Firewall", "HTTPS"],
       linux: ["Arch", "Debian", "Ubuntu", "Hyprland", "KDE", "GNOME", "Bash", "systemd", "Quickshell", "kitty"],
       web: ["HTML", "CSS", "JavaScript", "Canvas", "Spicetify"],
       code: ["C#", "Python", "Lua", "QML", "Git"]
     },
     projects: {
-      "Smoked Glass":  { go: "rice",      uses: ["Arch", "Hyprland", "Quickshell", "QML", "Lua", "Bash"] },
+      "Smoked Glass":  { go: "rice",      uses: ["Arch", "Hyprland", "Quickshell", "QML", "Lua", "Bash", "kitty", "Python", "Git"] },
       "Raulette":      { go: "raulette",  uses: ["C#", "Python", "Git"] },
-      "Vectorheart":   { go: "themes",    uses: ["CSS", "JavaScript", "Spicetify"] },
-      "iuer0.com":     { go: "iuer0-com", uses: ["HTML", "CSS", "JavaScript", "Canvas"] }
+      "Vectorheart":   { go: "themes",    uses: ["CSS", "JavaScript", "Spicetify", "Git"] },
+      "iuer0.com":     { go: "iuer0-com", uses: ["HTML", "CSS", "JavaScript", "Canvas", "Git"] }
     },
-    extra: [["linux", "Kali"], ["Kali", "Nmap"], ["Kali", "Hydra"], ["Kali", "John"], ["Kali", "VirtualBox"], ["Wireshark", "GNS3"], ["Firewall", "MikroTik"], ["OpenVPN", "MikroTik"], ["Ubuntu", "Ubuntu Server"], ["DNS", "BIND"], ["DNS", "Windows Server"], ["Debian", "BIND"], ["GNS3", "MikroTik"], ["GNS3", "VirtualBox"], ["MikroTik", "DHCP"], ["Kea", "DHCP"], ["Ubuntu Server", "Kea"], ["Ubuntu Server", "VirtualBox"], ["Quickshell", "QML"], ["Hyprland", "Arch"]]
+    extra: [["linux", "Kali"], ["Kali", "Nmap"], ["Kali", "Hydra"], ["Kali", "John"], ["Wireshark", "GNS3"], ["Firewall", "MikroTik"], ["Ubuntu", "Ubuntu Server"], ["DNS", "BIND"], ["DNS", "Windows Server"], ["Debian", "BIND"], ["KDE", "Debian"], ["GNS3", "MikroTik"], ["Kea", "DHCP"], ["Ubuntu Server", "Kea"], ["Ubuntu Server", "VirtualBox"], ["Quickshell", "QML"], ["Hyprland", "Arch"]]
   },
   available: "Open to internships and work placements",   // buit = no es mostrales fixes del bloc de la targeta (després hi va commit, en directe; l'hora i l'estat van a la capçalera)
   tz: "Europe/Madrid",
