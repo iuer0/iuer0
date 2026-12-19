@@ -197,7 +197,7 @@
   .col2{position:relative;display:flex;flex-direction:column;justify-content:flex-start;gap:30px;min-width:0;padding-top:14px}
   .col2 .note-h{font-style:italic;font-size:1rem;color:var(--muted);margin:0 0 12px;font-weight:400}
   /* graf de skills (canvas): sense caixa, damunt del fons */
-  .graph{position:relative;width:calc(100% + clamp(48px,8vw,128px) - 24px);max-width:1040px;height:clamp(280px,44vh,430px);margin:0 0 4px}
+  .graph{position:relative;width:min(100%,560px);height:clamp(250px,36vh,350px);margin:0 0 4px}
   .graph canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
   .gexp{position:absolute;right:0;top:-26px;z-index:2;background:none;border:0;padding:4px 0;font:inherit;font-family:var(--mono);font-size:.7rem;letter-spacing:.02em;color:var(--muted);cursor:pointer;border-bottom:1px solid rgba(206,87,103,.6);transition:color .2s,border-color .2s}
   .gexp:hover,.gexp:focus-visible{color:var(--blue);border-color:var(--blue);outline:none}
@@ -558,7 +558,6 @@ const CONFIG = {
       "Vectorheart":   { go: "themes",    uses: ["CSS", "JavaScript", "Spicetify", "Git"] },
       "iuer0.com":     { go: "iuer0-com", uses: ["HTML", "CSS", "JavaScript", "Canvas", "Git"] }
     },
-    core: ["Arch", "Hyprland", "Quickshell", "Debian", "Kali", "Nmap", "Wireshark", "Firewall", "GNS3", "MikroTik", "Packet Tracer", "BIND", "Windows Server", "Ubuntu Server", "VirtualBox", "BIOS/UEFI", "Windows 11", "Dualboot", "Python", "C#", "JavaScript", "CSS", "Git"],   // les que es veuen a la versió petita
     extra: [["Packet Tracer", "GNS3"], ["VLAN", "MikroTik"], ["Subnetting", "VLAN"], ["OSPF / RIP", "MikroTik"], ["NAT", "Firewall"], ["Dualboot", "Arch"], ["Dualboot", "Windows 11"], ["Windows Server", "PowerShell"], ["RAID", "Clonezilla"], ["linux", "Kali"], ["Kali", "Nmap"], ["Kali", "Hydra"], ["Kali", "John"], ["Wireshark", "GNS3"], ["Firewall", "MikroTik"], ["Ubuntu", "Ubuntu Server"], ["Ubuntu", "GNOME"], ["DNS", "BIND"], ["DNS", "Windows Server"], ["Debian", "BIND"], ["KDE", "Debian"], ["GNOME", "Debian"], ["GNS3", "MikroTik"], ["Kea", "DHCP"], ["Ubuntu Server", "Kea"], ["Ubuntu Server", "VirtualBox"], ["Quickshell", "QML"], ["Hyprland", "Arch"]]
   },
   available: "Open to internships and work placements",   // buit = no es mostrales fixes del bloc de la targeta (després hi va commit, en directe; l'hora i l'estat van a la capçalera)
@@ -592,7 +591,7 @@ function initGraph(cfg, els = { box: $("graph"), cv: $("gcv"), sr: $("gsr") }, o
   add(CONFIG.name, "root");
   for (const [area, tools] of Object.entries(cfg.areas)){ add(area, "area"); link(CONFIG.name, area, 130, .02); for (const t of tools){ add(t, "tool"); link(area, t, 64 + Math.max(0, tools.length - 5) * 5); } }
   for (const [name, p] of Object.entries(cfg.projects)){ add(name, "proj", { go: p.go }); for (const t of p.uses) link(name, t, 150, .005); }
-  for (const [a, b] of cfg.extra || []) link(a, b, 70, .006);
+  for (const [a, b] of cfg.extra || []) link(a, b, opts.extraLen || 70, opts.extraK || .006);
   nodes.forEach((n, i) => { const t = i / nodes.length * Math.PI * 2; n.x = Math.cos(t) * 90 + (Math.random() - .5) * 20; n.y = Math.sin(t) * 60 + (Math.random() - .5) * 20; });
   // text alternatiu (lectors de pantalla)
   els.sr.innerHTML = Object.entries(cfg.areas).map(([a, t]) => `<li>${esc(a)}: ${esc(t.join(", "))}</li>`).join("") + Object.entries(cfg.projects).map(([n, p]) => `<li>${esc(n)}: ${esc(p.uses.join(", "))}</li>`).join("");
@@ -796,9 +795,11 @@ $("wrap").classList.add("show");
 $("cstatus").textContent = CONFIG.lang;
 const tagsHTML = list => list.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${String(v).split(" · ").map(t => `<span class="tg">${esc(t)}</span>`).join("")}</dd></div>`).join("");
 {   // versió petita (només les eines clau) a la portada; el botó "expand" obre el graf complet en gran
-  const G = CONFIG.graph, keep = new Set(G.core);
-  const small = { ...G, areas: Object.fromEntries(Object.entries(G.areas).map(([a, t]) => [a, t.filter(x => keep.has(x))])) };
-  initGraph(small, undefined, { rep: 2200 });
+  const G = CONFIG.graph;
+  // versió petita: només els temes (àrees) i els projectes; cada projecte s'enllaça amb les àrees de les eines que hi fa servir
+  const small = { areas: Object.fromEntries(Object.keys(G.areas).map(a => [a, []])), projects: G.projects,
+    extra: Object.entries(G.projects).flatMap(([n, p]) => Object.entries(G.areas).filter(([, t]) => p.uses.some(u => t.includes(u))).map(([a]) => [n, a])) };
+  initGraph(small, undefined, { rep: 1500, extraLen: 120, extraK: .012 });
   const gov = $("gov"), btn = $("gexp"), closeBtn = $("gclose"); let big = false, last = null;
   const close = () => { if (gov.hidden) return; gov.hidden = true; document.documentElement.classList.remove("gopen"); last && last.focus && last.focus(); };
   const open = () => { last = document.activeElement; gov.hidden = false; document.documentElement.classList.add("gopen");
