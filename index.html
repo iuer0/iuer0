@@ -590,13 +590,14 @@ function initGraph(cfg){
 
   const resize = () => {
     const w = box.clientWidth, h = box.clientHeight; if (!w || !h) return;
-    dpr = Math.min(2, devicePixelRatio || 1); cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); W = w; H = h;
+    dpr = Math.min(2, devicePixelRatio || 1); cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); const ow = W, oh = H; W = w; H = h;
+    if (warmed && ow && oh) nodes.forEach(n => { n.x *= W / ow; n.y *= H / oh; if (n.fx !== null){ n.fx *= W / ow; n.fy *= H / oh; } });   // en canviar la mida, el graf s'adapta i no es queda desplaçat
     if (!warmed){ warmed = true; nodes.forEach((n, i) => { const t = i / nodes.length * Math.PI * 2; n.x = W / 2 + Math.cos(t) * W * .42; n.y = H / 2 + Math.sin(t) * H * .3; }); alpha = 1; for (let i = 0; i < 320; i++){ step(); alpha *= .985; } alpha = .2; }
     else alpha = Math.max(alpha, .4);
     kick();
   };
   const step = () => {
-    const a = alpha, cx = W / 2, cy = H / 2, SX = W > 560 ? Math.min(1.9, Math.max(1, W / H / 1.7)) : 1;
+    const a = alpha, cx = W * .46, cy = H / 2, SX = W > 560 ? Math.min(1.9, Math.max(1, W / H / 1.7)) : 1;
     for (let i = 0; i < nodes.length; i++){ const p = nodes[i];
       for (let j = i + 1; j < nodes.length; j++){ const q = nodes[j]; let dx = (p.x - q.x) / SX, dy = p.y - q.y, d2 = dx * dx + dy * dy + .01; if (d2 > 70000) continue; const f = (W < 560 ? 2600 : 2100) * (p.kind !== "tool" && q.kind !== "tool" ? 2.2 : 1) / d2 * a, d = Math.sqrt(d2); dx = dx / d * f; dy = dy / d * f; p.vx += dx; p.vy += dy; q.vx -= dx; q.vy -= dy; } }
     for (const e of edges){ const dx = e.b.x - e.a.x, dy = e.b.y - e.a.y, d = Math.sqrt(dx * dx + dy * dy) || 1, f = (d - e.len) * e.k * a, fx = dx / d * f, fy = dy / d * f; e.a.vx += fx; e.a.vy += fy; e.b.vx -= fx; e.b.vy -= fy; }
@@ -633,7 +634,10 @@ function initGraph(cfg){
   const tick = () => {
     running = false; if (!visible || document.hidden || !W) return;
     if (!(frame++ % 40)) readColors();
-    step(); draw(); alpha = Math.max(alpha * .985, drag ? .3 : .045);
+    step();
+    if (!drag){ let mx = 0, my = 0; for (const n of nodes){ mx += n.x; my += n.y; } mx /= nodes.length; my /= nodes.length;   // el centre de masses sempre torna al mig (desplaçament rígid, no deforma el graf)
+      const dx = (W * .46 - mx) * .06, dy = (H / 2 - my) * .06; for (const n of nodes){ n.x += dx; n.y += dy; } }
+    draw(); alpha = Math.max(alpha * .985, drag ? .3 : .045);
     if (!reduce || alpha > .06 || drag) kickSoft();
   };
   const kickSoft = () => { if (!running){ running = true; requestAnimationFrame(tick); } };
