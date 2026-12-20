@@ -8,27 +8,27 @@
 <meta property="og:url" content="https://iuer0.com/">
 <meta property="og:site_name" content="iuer0.com">
 <meta property="og:title" content="me@iuer0.com">
-<meta property="og:image" content="https://iuer0.com/og.png?v=9">
+<meta property="og:image" content="https://iuer0.com/og.png?v=10">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="300">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="me@iuer0.com">
-<meta name="twitter:image" content="https://iuer0.com/og.png?v=9">
-<meta name="theme-color" content="#c13c58">
-<link rel="icon" href="favicon.ico?v=6" sizes="any">
-<link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=6">
-<link rel="apple-touch-icon" href="favicon-192.png?v=6">
+<meta name="twitter:image" content="https://iuer0.com/og.png?v=10">
+<meta name="theme-color" content="#c0392f">
+<link rel="icon" href="favicon.ico?v=7" sizes="any">
+<link rel="icon" type="image/png" sizes="64x64" href="favicon.png?v=7">
+<link rel="apple-touch-icon" href="favicon-192.png?v=7">
 <!-- Icones: Font Awesome Free (CC BY 4.0) · https://fontawesome.com/license/free — incrustades com a SVG, no cal connexió -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&family=IBM+Plex+Mono:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
   :root{
-    --blue:#c13c58;
-    --ink:#1c1315;
-    --paper:#faedee;
+    --blue:#c0392f;
+    --ink:#151a18;
+    --paper:#f0f7f4;
     --muted:#817073;
     --oninv:#fff; --card:rgba(255,255,255,.84); --solid:#fff;
-    --dots:rgba(28,19,21,.16); --frame:rgba(28,19,21,.55); --ghost:rgba(28,19,21,.30); --ghostfill:rgba(28,19,21,.035);
+    --dots:rgba(21,26,24,.16); --frame:rgba(21,26,24,.55); --ghost:rgba(21,26,24,.30); --ghostfill:rgba(21,26,24,.035);
     --n:0; --d:0;
     --mono:'IBM Plex Mono',ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;
     --serif:'Newsreader','Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif;
@@ -45,9 +45,9 @@
   .sky{position:fixed;z-index:0;left:50%;top:50%;
     width:min(780px,92vw);height:min(500px,66vh);
     transform:translate(-44%,-54%);overflow:hidden;
-    background:radial-gradient(rgba(28,19,21,.55) .9px,transparent 1.4px) 0 0/37px 41px,radial-gradient(rgba(28,19,21,.35) .7px,transparent 1.2px) 13px 19px/53px 47px,linear-gradient(172deg,#a63a52 0%,#d1707d 40%,#f0b9b0 76%,#fdeee6 100%)}
+    background:radial-gradient(rgba(21,26,24,.55) .9px,transparent 1.4px) 0 0/37px 41px,radial-gradient(rgba(21,26,24,.35) .7px,transparent 1.2px) 13px 19px/53px 47px,linear-gradient(172deg,#528e76 0%,#86bba6 40%,#bee2d4 76%,#ebf8f3 100%)}
   .sky.small{width:min(230px,30vw);height:min(150px,18vh);transform:translate(150%,95%);
-    background:radial-gradient(rgba(28,19,21,.55) .9px,transparent 1.4px) 0 0/37px 41px,radial-gradient(rgba(28,19,21,.35) .7px,transparent 1.2px) 13px 19px/53px 47px,linear-gradient(180deg,#c13c58,#f0b9b0)}
+    background:radial-gradient(rgba(21,26,24,.55) .9px,transparent 1.4px) 0 0/37px 41px,radial-gradient(rgba(21,26,24,.35) .7px,transparent 1.2px) 13px 19px/53px 47px,linear-gradient(180deg,#c0392f,#bee2d4)}
   .cloud{position:absolute;border-radius:50%;background:#fff;filter:blur(26px);opacity:.7;
     animation:drift linear infinite}
   @keyframes drift{from{transform:translateX(-30px)}to{transform:translateX(60px)}}
@@ -55,17 +55,17 @@
   .sky::after,.sky::before{content:"";position:absolute;inset:0;pointer-events:none}
   .sky::after{z-index:1;opacity:var(--n);
     background:radial-gradient(rgba(255,255,255,.85) .9px,transparent 1.4px) 0 0/37px 41px,
-               radial-gradient(rgba(242,203,208,.55) .7px,transparent 1.2px) 13px 19px/53px 47px,
-               linear-gradient(172deg,#0b0507 0%,#3a141b 45%,#6a2a35 80%,#8e4352 100%)}
+               radial-gradient(rgba(212,233,225,.55) .7px,transparent 1.2px) 13px 19px/53px 47px,
+               linear-gradient(172deg,#060a08 0%,#1d3129 45%,#385c4e 80%,#547d6d 100%)}
   .sky::before{z-index:2;opacity:var(--d);
     background:radial-gradient(rgba(255,255,255,.7) .8px,transparent 1.3px) 7px 3px/43px 37px,
-               linear-gradient(172deg,#1a0a0d 0%,#6e2b3a 36%,#b0505f 66%,#e08a80 88%,#f6bc9f 100%)}
-  .sky.small::after{background:linear-gradient(180deg,#44181e,#91444e)}
-  .sky.small::before{background:linear-gradient(180deg,#6e2b3a,#e08a80)}
-  .sky.tall::after{background:linear-gradient(180deg,#91444e,#44181e 55%,#0b0507)}
-  .sky.tall::before{background:linear-gradient(180deg,#f6bc9f,#b0505f 45%,#1a0a0d)}
-  .sky.strip::after{background:linear-gradient(90deg,#44181e,#91444e 60%,transparent)}
-  .sky.strip::before{background:linear-gradient(90deg,#6e2b3a,#e08a80 60%,transparent)}
+               linear-gradient(172deg,#0e1613 0%,#3a5f50 36%,#669a85 66%,#96cab5 88%,#b3e2cf 100%)}
+  .sky.small::after{background:linear-gradient(180deg,#223a30,#55806f)}
+  .sky.small::before{background:linear-gradient(180deg,#3a5f50,#96cab5)}
+  .sky.tall::after{background:linear-gradient(180deg,#55806f,#223a30 55%,#060a08)}
+  .sky.tall::before{background:linear-gradient(180deg,#b3e2cf,#669a85 45%,#0e1613)}
+  .sky.strip::after{background:linear-gradient(90deg,#223a30,#55806f 60%,transparent)}
+  .sky.strip::before{background:linear-gradient(90deg,#3a5f50,#96cab5 60%,transparent)}
   .sky-label{position:absolute;z-index:3;left:18px;top:16px;font-family:var(--mono);font-size:.6rem;color:#fff;opacity:.9;
     letter-spacing:.08em}
 
@@ -104,7 +104,7 @@
   /* versió de nit (avatar-night.jpg): fons blau com el cel, traç blanc i ull amb el color original */
   .avatar img.night{position:absolute;inset:0;opacity:var(--n)}
   .avatar::after{content:"";position:absolute;inset:0;
-    background:linear-gradient(180deg,transparent 60%,rgba(206,87,103,.18))}
+    background:linear-gradient(180deg,transparent 60%,rgba(214,84,76,.18))}
   .title{font-weight:500;font-size:2rem;letter-spacing:-.025em;line-height:.9}
   .title span{color:var(--blue)}
   .meta{font-family:var(--mono);font-size:.64rem;color:var(--muted);margin-top:8px;line-height:1.6}
@@ -125,9 +125,9 @@
   @keyframes live{50%{box-shadow:0 0 0 4px rgba(35,165,90,0)}}
   .tags .moon{color:#8b939e;width:12px;height:12px}
   /* icones com les de Discord: dnd (cercle vermell amb ratlla) i idle (lluna groga) */
-  .tags .dnd{position:relative;display:inline-block;width:10px;height:10px;border-radius:50%;background:#f23f43}
+  .tags .dnd{position:relative;display:inline-block;width:10px;height:10px;border-radius:50%;background:#67caa2}
   .tags .dnd::after{content:"";position:absolute;left:2px;right:2px;top:4px;height:2px;border-radius:1px;background:var(--paper)}
-  .tags .moon.idle{color:#f0b232}
+  .tags .moon.idle{color:#5dc59b}
   #yt{position:fixed;width:200px;height:200px;left:0;bottom:0;opacity:0;pointer-events:none;z-index:-1}
   .links a.copied{background:var(--ink);border-color:var(--ink);color:var(--oninv)}
 
@@ -154,11 +154,11 @@
   body{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(100dvh,auto) auto}
   html{scrollbar-width:thin;scrollbar-color:var(--blue) transparent}
   @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
-  #lab{position:relative;z-index:10;background:#0b0507;min-width:0}
+  #lab{position:relative;z-index:10;background:#060a08;min-width:0}
   #floraBox{position:sticky;top:0;height:100vh;height:100dvh;margin-bottom:-100vh;margin-bottom:-100dvh;z-index:0;pointer-events:none}
   #labshadow{position:relative;z-index:1;display:block}
   /* baixada de càmera: en passar de la muntanya al camp de flors l'escena puja i s'acosta, el text s'esvaeix i el lab entra entre boira */
-  #lab::before{content:"";position:absolute;left:0;right:0;top:-26vh;height:26vh;pointer-events:none;background:linear-gradient(to bottom,transparent,rgba(11,5,7,.55) 55%,#0b0507)}
+  #lab::before{content:"";position:absolute;left:0;right:0;top:-26vh;height:26vh;pointer-events:none;background:linear-gradient(to bottom,transparent,rgba(6,10,8,.55) 55%,#060a08)}
   @media (prefers-reduced-motion:no-preference){
     #fx{transform-origin:50% 0;will-change:transform;transform:translate3d(0,calc(var(--p,0) * -36vh),0) scale(calc(1 + var(--p,0) * .24))}
     .intro,.col2{will-change:translate,opacity;translate:0 calc(var(--p,0) * -14vh);opacity:calc(1 - var(--p,0) * 1.5)}
@@ -168,7 +168,7 @@
     color:var(--ink);cursor:pointer;opacity:0;pointer-events:none;transition:opacity .6s,color .2s;padding:6px 14px}
   body:not(.scrolled) #scrollhint{opacity:1;pointer-events:auto;transition-delay:1.2s}
   #scrollhint .tx{font-style:italic;font-size:1.1rem;line-height:1;letter-spacing:.01em}
-  #scrollhint .ln{position:relative;display:block;width:1px;height:44px;background:rgba(242,230,232,.55);overflow:hidden}
+  #scrollhint .ln{position:relative;display:block;width:1px;height:44px;background:rgba(233,239,237,.55);overflow:hidden}
   #scrollhint .ln::after{content:"";position:absolute;left:0;top:-40%;width:1px;height:40%;background:var(--blue);animation:hintdown 1.8s cubic-bezier(.5,0,.3,1) infinite}
   @keyframes hintdown{0%{top:-40%}100%{top:100%}}
   @media (hover:hover){#scrollhint:hover{color:var(--blue)}}
@@ -199,14 +199,14 @@
   /* graf de skills (canvas): sense caixa, damunt del fons */
   .graph{position:relative;width:min(100%,560px);height:clamp(190px,25vh,250px);margin:0 0 4px}
   .graph canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
-  .graph:not(.big){border:1px solid rgba(242,230,232,.16);transition:border-color .25s}
-  .graph:not(.big):hover,.graph:not(.big):focus-within{border-color:rgba(206,87,103,.65)}
+  .graph:not(.big){border:1px solid rgba(233,239,237,.16);transition:border-color .25s}
+  .graph:not(.big):hover,.graph:not(.big):focus-within{border-color:rgba(214,84,76,.65)}
   .gexp{position:absolute;right:12px;top:-9px;z-index:2;background:rgba(9,5,10,.92);border:0;padding:0 7px;font:inherit;font-family:var(--mono);font-size:.64rem;line-height:16px;letter-spacing:.02em;color:var(--muted);cursor:pointer;transition:color .2s}
   .graph:hover .gexp,.gexp:focus-visible{color:var(--blue);outline:none}
-  #gov{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;background:rgba(9,3,6,.93);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+  #gov{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;background:rgba(4,8,6,.93);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
   #gov[hidden]{display:none}
   #gov .graph.big{width:min(1280px,94vw);height:min(80vh,780px);margin:0}
-  .gclose{position:absolute;top:22px;right:28px;z-index:2;background:none;border:0;font-family:var(--mono);font-size:.78rem;color:var(--ink);cursor:pointer;padding:4px 0;border-bottom:1px solid rgba(206,87,103,.6)}
+  .gclose{position:absolute;top:22px;right:28px;z-index:2;background:none;border:0;font-family:var(--mono);font-size:.78rem;color:var(--ink);cursor:pointer;padding:4px 0;border-bottom:1px solid rgba(214,84,76,.6)}
   .gclose:hover,.gclose:focus-visible{color:var(--blue);border-color:var(--blue);outline:none}
   html.gopen,html.gopen body{overflow:hidden}
   .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -217,7 +217,7 @@
   .feat{margin:0}
   .feat-g{display:grid;grid-template-columns:1fr;gap:20px}
   .fcard{position:relative;display:block;min-width:0;color:var(--ink);text-decoration:none}
-  .fcard img{display:block;width:100%;aspect-ratio:16/9.4;object-fit:cover;border:1px solid rgba(242,230,232,.35);filter:saturate(.9) brightness(.92);transition:filter .25s,border-color .25s}
+  .fcard img{display:block;width:100%;aspect-ratio:16/9.4;object-fit:cover;border:1px solid rgba(233,239,237,.35);filter:saturate(.9) brightness(.92);transition:filter .25s,border-color .25s}
   .fcard span{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-top:9px}
   .fcard b{font-weight:500;font-size:1.25rem;letter-spacing:-.01em;line-height:1.15}
   .fcard i{font-style:normal;font-family:var(--mono);font-size:.64rem;color:var(--muted);white-space:nowrap}
@@ -227,17 +227,17 @@
   .ghc{margin:10px 0 0;max-width:min(100%,780px)}
   .ghc .gh-cal{gap:3px}
   .gh-cal{display:grid;grid-template-rows:repeat(7,auto);grid-auto-flow:column;grid-auto-columns:1fr;gap:3px}
-  .gh-cal i{display:block;aspect-ratio:1;background:rgba(242,230,232,.07)}
-  .gh-cal i.l1,.gh-leg i.l1{background:#5a2230} .gh-cal i.l2,.gh-leg i.l2{background:#8f3347}
-  .gh-cal i.l3,.gh-leg i.l3{background:#ce5767} .gh-cal i.l4,.gh-leg i.l4{background:#f08a98}
+  .gh-cal i{display:block;aspect-ratio:1;background:rgba(233,239,237,.07)}
+  .gh-cal i.l1,.gh-leg i.l1{background:#4a1f1c} .gh-cal i.l2,.gh-leg i.l2{background:#8a2f2b}
+  .gh-cal i.l3,.gh-leg i.l3{background:#d6544c} .gh-cal i.l4,.gh-leg i.l4{background:#f08a80}
   .gh-cal i.e{background:none}
   .gh-cal i[data-d]:hover{outline:1px solid var(--ink);outline-offset:1px}
-  .gh-tip{position:fixed;z-index:40;pointer-events:none;padding:8px 12px;background:rgba(11,5,7,.88);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(242,230,232,.3);font-family:var(--mono);font-size:.68rem;line-height:1.5;white-space:nowrap;color:var(--ink)}
+  .gh-tip{position:fixed;z-index:40;pointer-events:none;padding:8px 12px;background:rgba(6,10,8,.88);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(233,239,237,.3);font-family:var(--mono);font-size:.68rem;line-height:1.5;white-space:nowrap;color:var(--ink)}
   .gh-tip[hidden]{display:none}
   .gh-tip b{color:var(--blue);font-weight:500}
   .gh-tip span{display:block;color:var(--muted);font-family:var(--serif);font-style:italic;font-size:.82rem}
   .gh-leg{display:flex;align-items:center;justify-content:flex-end;gap:3px;margin-top:9px;font-family:var(--mono);font-size:.6rem;color:var(--muted)}
-  .gh-leg span{margin:0 4px}.gh-leg i{width:10px;height:10px;background:rgba(242,230,232,.07)}
+  .gh-leg span{margin:0 4px}.gh-leg i{width:10px;height:10px;background:rgba(233,239,237,.07)}
   .gh-log{margin:0;padding:0;list-style:none;font-family:var(--mono);font-size:.7rem;line-height:1.5;display:grid;gap:6px;min-width:0}
   .gh-log li{display:flex;gap:10px;min-width:0;align-items:baseline}
   .gh-log a{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink);text-decoration:none}
@@ -317,10 +317,10 @@
 </div>
 <div id="scrollhint" aria-hidden="true"><span class="tx">lab</span><span class="ln"></span></div>
 <template id="labtpl"><style>
-  :host{all:initial;display:block;position:relative;color:#f2e6e8;font-family:'Newsreader','Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif;
+  :host{all:initial;display:block;position:relative;color:#e9efed;font-family:'Newsreader','Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif;
     background:transparent;-webkit-font-smoothing:antialiased;
-    --paper:#0b0507; --ink:#f2e6e8; --muted:#a18c8f; --blue:#ce5767;
-    --card:rgba(30,17,18,.7); --line:rgba(222,183,188,.45); --soft:rgba(222,183,188,.16); --dots:rgba(214,166,172,.14);
+    --paper:#060a08; --ink:#e9efed; --muted:#919c98; --blue:#d6544c;
+    --card:rgba(20,27,24,.7); --line:rgba(192,213,205,.45); --soft:rgba(192,213,205,.16); --dots:rgba(177,203,193,.14);
     --mono:'IBM Plex Mono',ui-monospace,'SFMono-Regular',Menlo,Consolas,monospace;
     --serif:'Newsreader','Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif}
   *{margin:0;padding:0;box-sizing:border-box}
@@ -334,9 +334,9 @@
   .page{position:relative;z-index:1;max-width:none;margin:0;padding:calc(var(--bh) + 28px) clamp(20px,3.5vw,64px) 80px}
   /* de nit, un vel fosc darrere el text perque el fons animat (flora-bg.js) no molesti la lectura */
   .page::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
-    background:linear-gradient(90deg,rgba(11,5,7,.5),rgba(11,5,7,.14) 40%,rgba(11,5,7,.08))}
+    background:linear-gradient(90deg,rgba(6,10,8,.5),rgba(6,10,8,.14) 40%,rgba(6,10,8,.08))}
   @media (max-width:700px){
-    .page::before{background:rgba(11,5,7,.5)}
+    .page::before{background:rgba(6,10,8,.5)}
   }
 
   /* top bar */
@@ -401,7 +401,7 @@
   .media{border-right:1px dashed var(--ink);display:flex;flex-direction:column}
   .stage{position:relative;flex:1;display:flex;align-items:center;justify-content:center;padding:16px;min-height:340px;
     background-image:radial-gradient(var(--dots) 1px, transparent 1.3px);background-size:18px 18px}
-  .stage img,.stage video{position:absolute;inset:16px;width:calc(100% - 32px);height:calc(100% - 32px);object-fit:contain;background:#090406}
+  .stage img,.stage video{position:absolute;inset:16px;width:calc(100% - 32px);height:calc(100% - 32px);object-fit:contain;background:#050807}
   @media (max-width:760px){.stage{min-height:0;aspect-ratio:16/10}}
   .stage.empty{font-family:var(--mono);font-size:.72rem;color:var(--muted);letter-spacing:.06em}
   .thumbs{display:flex;gap:8px;padding:10px 14px;border-top:1px dashed var(--ink);font-family:var(--mono);font-size:.62rem;align-items:center;color:var(--muted)}
@@ -425,7 +425,7 @@
   .site a{color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--blue)}
   .site a:hover{color:var(--blue)}
   .priv{font-family:var(--mono);font-size:.72rem;color:var(--muted)}
-  @media (hover:hover){.links a:hover{border-color:var(--blue);color:var(--blue);background:rgba(206,87,103,.08)}}
+  @media (hover:hover){.links a:hover{border-color:var(--blue);color:var(--blue);background:rgba(214,84,76,.08)}}
   .links a:active{border-color:var(--blue);color:var(--blue)}
   .links a:focus-visible,.hbtns a:focus-visible,.fcard:focus-visible{outline:1px solid var(--blue);outline-offset:4px}
   .support{margin-top:56px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-family:var(--mono);font-size:.72rem;color:var(--muted)}
@@ -493,7 +493,7 @@
   }
 
   /* estètica editorial, coherent amb la pàgina principal: línies fines, serif cursiva per als títols de secció, enllaços subratllats */
-  :host{--card:transparent;--edge:rgba(242,230,232,.3)}
+  :host{--card:transparent;--edge:rgba(233,239,237,.3)}
   .spec{border:0;border-top:1px solid var(--soft);border-bottom:1px solid var(--soft);background:none;padding:12px 0 14px}
   .spec-h{margin:0 0 10px;padding:0;border:0;font-family:var(--serif);font-style:italic;font-size:1rem;letter-spacing:0;color:var(--muted)}
   .spec dt{font-weight:400;color:var(--muted)}
@@ -633,7 +633,7 @@ function initGraph(cfg, els = { box: $("graph"), cv: $("gcv"), sr: $("gsr") }, o
   els.sr.innerHTML = Object.entries(cfg.areas).map(([a, t]) => `<li>${esc(a)}: ${esc(t.join(", "))}</li>`).join("") + Object.entries(cfg.projects).map(([n, p]) => `<li>${esc(n)}: ${esc(p.uses.join(", "))}</li>`).join("");
 
   let warmed = false, W = 0, H = 0, dpr = 1, alpha = 1, hover = null, drag = null, moved = 0, blank = false, running = false, visible = true, frame = 0;
-  let C = { ink: "#f2e6e8", blue: "#ce5767", muted: "#817073" };
+  let C = { ink: "#e9efed", blue: "#d6544c", muted: "#817073" };
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches, coarse = matchMedia("(pointer:coarse)").matches;
   const readColors = () => { const cs = getComputedStyle(document.documentElement); C = { ink: cs.getPropertyValue("--ink").trim() || C.ink, blue: cs.getPropertyValue("--blue").trim() || C.blue, muted: cs.getPropertyValue("--muted").trim() || C.muted }; };
   const FM = '"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace', FS = '"Newsreader","Iowan Old Style",Georgia,serif';
@@ -746,11 +746,11 @@ renderTags("offline");   // per defecte afk, fins que Discord digui que ets conn
 
 // --- tema segons l'estat de Discord: dia (online/dnd), capvespre (idle), nit (offline) ---
 const PAL = {   // [dia, nit] en rgba
-  paper:[[245,247,250,1],[114,68,74,1],[11,5,7,1]],      ink:[[28,19,21,1],[226,233,244,1]],
-  muted:[[129,112,115,1],[161,140,143,1]],  oninv:[[255,255,255,1],[11,5,7,1]],
-  card:[[255,255,255,.84],[98,58,63,.8],[18,10,13,.78]],  solid:[[255,255,255,1],[106,62,68,1],[30,17,18,1]],
-  dots:[[28,19,21,.16],[214,166,172,.16]],  frame:[[28,19,21,.55],[222,183,188,.35]],
-  ghost:[[28,19,21,.30],[238,187,194,.30]], ghostfill:[[28,19,21,.035],[238,187,194,.045]]
+  paper:[[245,247,250,1],[78,104,94,1],[6,10,8,1]],      ink:[[21,26,24,1],[226,233,244,1]],
+  muted:[[129,112,115,1],[145,156,152,1]],  oninv:[[255,255,255,1],[6,10,8,1]],
+  card:[[255,255,255,.84],[67,89,80,.8],[12,16,14,.78]],  solid:[[255,255,255,1],[72,96,86,1],[20,27,24,1]],
+  dots:[[21,26,24,.16],[177,203,193,.16]],  frame:[[21,26,24,.55],[192,213,205,.35]],
+  ghost:[[21,26,24,.30],[198,227,215,.30]], ghostfill:[[21,26,24,.035],[198,227,215,.045]]
 };
 const THEMES = { online:[1,0], dnd:[1,0], idle:[1,0], offline:[1,0] };   // només el tema fosc, sigui quin sigui l'estat
 const lerp = (a, b, t) => a + (b - a) * t;
@@ -905,7 +905,7 @@ function presence(d){
   try{
     if (FORCE) d.discord_status = FORCE;
     setTheme(d.discord_status);
-    const col = { online:"#23a55a", idle:"#f0b232", dnd:"#f23f43", offline:"#ab9ea0" };
+    const col = { online:"#23a55a", idle:"#5dc59b", dnd:"#67caa2", offline:"#ab9ea0" };
     renderTags(d.discord_status);
   }catch(e){}
 }
@@ -948,14 +948,14 @@ addEventListener("mousemove", e => { tmx = e.clientX / W - .5; tmy = e.clientY /
 let frameN = 0, labCovers = false, gliding = false;
 // --- fons ASCII: ones de xarxa que es mouen soles i reaccionen al ratolí ---
 const RAMP = " .:-=+*#%@";
-let aLast = 0, aInk = [193, 60, 88], aCol = 0;
-const rgb = v => { v = String(v).trim(); let m = v.match(/^#([\da-f]{6})$/i); if (m) return [0, 2, 4].map(i => parseInt(m[1].substr(i, 2), 16)); m = v.match(/[\d.]+/g); return m && m.length >= 3 ? m.slice(0, 3).map(Number) : [193, 60, 88]; };
+let aLast = 0, aInk = [192,57,47], aCol = 0;
+const rgb = v => { v = String(v).trim(); let m = v.match(/^#([\da-f]{6})$/i); if (m) return [0,2,4].map(i => parseInt(m[1].substr(i, 2), 16)); m = v.match(/[\d.]+/g); return m && m.length >= 3 ? m.slice(0, 3).map(Number) : [192,57,47]; };
 const hsh = (x, y) => { let h = (Math.floor(x) * 374761393 + Math.floor(y) * 668265263) | 0; h = (h ^ (h >>> 13)) * 1274126177 | 0; return ((h ^ (h >>> 16)) >>> 0) / 4294967295; };
 const sm = t => t * t * (3 - 2 * t);
 const vn = (x, y) => { const xi = Math.floor(x), yi = Math.floor(y), fx = sm(x - xi), fy = sm(y - yi);
   return (hsh(xi, yi) * (1 - fx) + hsh(xi + 1, yi) * fx) * (1 - fy) + (hsh(xi, yi + 1) * (1 - fx) + hsh(xi + 1, yi + 1) * fx) * fy; };
 const fbm = (x, y, o = 4) => { let v = 0, a = .5, f = 1; for (let i = 0; i < o; i++){ v += a * vn(x * f, y * f); a *= .5; f *= 2.03; } return v; };
-let aInk2 = [242, 230, 232];
+let aInk2 = [233,239,237];
 let aStat = null, aKey = "", aStars = [], aSb = null, aLights = [], aWin = [];
 // Composició de Montserrat (vista des de dalt, amb la vall al fons): mapa gruixut roca/bosc/llum de la composició + perfils de les crestes
 const MZW = 96, MZH = 60, MZC = "222222222222222222222222222222222220000000000000000000000000000000000000000000000000000000000000222222222222222222222222222222222222000000000000000000000000000000000000000000000000000000000000222222222222222222222222222222222222220000000000000000000000000000000000000000000000000000000000222222222222222222222222222222222222222200000000000000000000000000000000000000000000000000000000222222222222222222222222222222222222222222000000000000000000000000000000000000000000000000000000222222222222222222222222222222222222222222222000000000000000000000000000000000000000000000000000222222222222222222222222222222222222222222222220000000000000000000000000000000000000000000000000220222002222222222222222222222222222222222222222200000000000000000000000000000000000000000000000222220002222222222222222222222222222222222222222222000000000000000000000000000000000000000000000220220002022222222222222222222222222222222222222222222000000000000000000000000000000000000000000002222200022222222222222222222222222222222222222000000000000000000000000000000000000000000000000000222200022222222222222222222222222222222222220000000000000200000000000000000000000000000000000000222222222222222222222222222222222222222002222202000000000000000000000000000000000000000000222222222222222222222222222222222222222222220022222222222000000000000000000000000000000000000000000023333222222222220222222222222222222222220000000000000000000000000000000000000000000000000000000202333332222222222222222222222222222222220000000000000000000000000000000000000000000000000000000222233333232332222222223222222222222222222200002000000000000000000000000000000000000000000000000222223223333232222222222222222222222222200220002200000000000000000000000000000000000000000000000202222222222222222222222222222222222002202220200200000000000000000000000000000000000000000000000200222222222222222222222222222222222022202222222220000000000000000000000000000000000000000000000202223332332222222222222222222222222222222222222222200000000000000000000000000000000000000000000222002222333333323222222222220202222222220202200222200000000000000000000000000000000000000000000322222232233333333332222222232222002222320002200022222000000000000000000000000000000022222222200322232233333333333333322000000022002222222222222200222222222222222222222222222222222222222222222333333233333333333323332200002222222222220022222000000022222222222222222222222222222222222211111222222222333233333333322333222222222022223222222200000020222222211111111111112222222221222111111333223332233333333333223333332222222222222222222222222200222222111111111111111112221112111111111333333333333333333302233333322222222222223223222222222200002222211111111111111111111111111111111333333333222233332333332333333322222220222222222322222222322222221111111111111111111111111111111333333333322233333322333333333333222232223332222232222333222223222111111111111111111111111111111333333233332333333332333333233222222222222332232222222233222222222221122111111111111111100000111333333333333333333322022222222233322222222222232222222233222222222222122222211111111111110000001333333333333333333233322222222223222222222222222222222222222222222222221121111221122111111110000333333333333333323222333322222222222222222233223233222222322222223223221111111111122111111111111333332332233333333222222222222222222223333333333222222233320222232002332221221111221111111111111022223222223333222222222222222222222222232333333322233333320222223333323322223222222211111111111222220222222222222222222222332232222222233233223222232223332232333333223332222222222221111111111222222233332323232220223232333222222332223222323222202233332333322333223333222222222222111111111222222222323322223222322222223322232222233332322223223323332322322332223332222222222222211111111232220320222222222222222222222222222222233233222333233322322222322332223232222222220202111111111332222222222222222222222222222222222222222322222233233222222223222332222232202222220022211111111222222222222222222222222222222222222322333332222232223222222222222332222232002222232222222211111322222200022222222222222222222222222332333322222332222222222233222222222222002222333333322222011332222222222222222222222222222222322223322222222232222222223232222222222222002222333333333122222333222222222222222222222222222222333222222222222222222232222232223222232222002323333333333331112222332223222222222222222222222222232322222222222222222232223332333222333300333333333333333333222222233302222222222222222222222202233232233322222222222332223332233333333333333333333333332233332222022022222222222222222222233220232222233323222223333332233223333333333333332333333333233322332202222022222222222222223222223322002223222332332223333332222222222233333223333323333322222232322222022222222222222232223333323322022233223222333223333322200223332223333333332333222222322333333222022022232233332223222233333322222023322222222333333322200222222223322233222022222222222232022322222223232333323322222333333222220222322233222233333322002222202223222232233302223232222222022232222333333333333222222222333333323322202222322233333220222220202222222222222222222022222222222222233333333322323322222222233333233333322232333233333222222222202223222222222222222222222222222333333333333322233222222222222333332333332322332220332202222200202232232222232222222220022202022233333332233322223222222332222333222222222222232222222222202202220022222222222222222222222222220323332222333322333222232332222322222232223333220222222222222022200222322202222232222222222000000332322222333222333322233333333322222223223333200222222222222220000022322222202222222222022000022322322222333332332232332233333332222232232333202222222220222200000022220222202202222222000000022222222223333333333222332233333332222322200333222222222222222200000222222202222222222222020020022", MZL = "667778888888888888888888777777666555443332222111111111111111111111111122222211111111111000000000667778888888888888888888877777766655544333222222222221111111111111111122222221111111110000000000667788888988888998877888788887776666555443333222222222222222222111111222222221111111110000000000457788889987778988777777778888877776665544433333322222222222222222222222222221111111111100000000346788889887667877656666677888888777766655544443333322222222222222222222222221111111111111110000235677888876556665445555566778888888777666555444433333333222222222232222222222111111111111111111223456666654444444344444555678899888887776666554444433333333222333333322222222222221111111111111122334444443333333334444444567899999888877776665544444443333333333333333222222222222111111111111222223333333333223333334444456788999998888777666555544444444333333333333333322222222222111111111222222333333222223333333334444567899999988877766665555444444444444333333333333333222222222222222322222333333332233333333333444455678888888777777666655555444444444444444443333333333333333333222333222334433333333333333333444444566777777766777766666555555444444444444444444444444433333333332233222334443333444433344444444433444555555556677777666655555555554445444444444444444444443333333222222234444334455543344444444433333444444555567777776666555555555555555555555555444444444333333222111233444334455544344444554443333344444555567787777766666666555555555555555555444444444443333222111123344334455554334445554444333444555555567888777777776666666666665555555555554444444444444333222222333334455554444455555444444555555555567888888777777777766666666666655555555555554444444444332223333344455555455556665555445566565555666788888888888777777777666666666665555555555554444444433333333445555555566666666655555565566655556789998888888888777777777776666666666555555555544334433333334455555566666665566666555555566665555689999998888888888877777777766666666666665555555333333333333444555555667665556666555544556665555678999999988888888888887777777776666666666655555233333333323333444444566665556666655544456665555567888888888888888888888777777777766666666666555223333333322233333334456665556677666555556655555556777778888888888887777777777777766666666666555222333333222223333333455555556677777777666665555445566666777777777777777777777777776666666665555222233333222233333333344445566778888888876666665544555556666666666666666666666777776666666555555222333333333333333333333334556778888888876655665554555555555555555555555555666667766666665555544222222333333333323333443333455667777777766555555544555665555544555554445555556666666666555554444112222223333333333334433333344555556666665544555444455555444444444444444445555566665555555544444111122222334333333333333333334444455556655444555444455443344444444444444445555555555555555444444111122222333333333333333333334444455555554444554444554433344444444555555555555555554444444444444111112222233333333333344334444444455555554444444445554333345555555555566655555555555444444444443111111221222222333334444444555544455555555444444455555433456666655566666666666555555544444333333111111111122222233344455555555554455655554444444455665433456776655555566666666555566544443333333211122222222222333445555555555555556654444433334455555443456776654455555556655555555544433333333222222223332223334455555555555555556654333333333445554433456666544444444455554444555444433333333333333334443333334556655555444455555554333333333455544333345555443333333344444445555544433333333333333334443333334555555555433445555554433333334455444333344444433333333333445555555554443333333233443333333333334555445554433345555454443333344455444443344444444333433233455666666655444333333223333333333344444555455554443445555555544333444444444444344444444334443334566666666665544333332122333344444445545555556655544556655555554334444444444444445544444334443334567766666665544333322122233345555555555566666666555666665555544444555444444444455554444444544344677666655555544333322122333445555566665566666666666666665544444445555444444444555544444445554445677665544444444433332123333444555566666556666677777666655444444445665444555544455444454456655556777665433333333444333122333344555666666655666667777665554444444556665444555444444444444556655566766554322222233333333112233334455666666655556666666654444444455566665444555444444444444456554556655443322222222233333111222333455666666655555666666544333444445556665544444444554344443445433445444333222222222222233221122233455566655555555565555444333444444455555554444445554344333343333333333322222222222222222221222234455555544555544444443333334444444444555544333345554444333333322333333322222222222222222222223344444444444444443333332334444444444444445543222345655544434333323333333332233333222222222222233344434433333344433222222344555443344444444433222356665555444433333333333333333333333222222223333333332222223334433222222345555433344444444432222456666666554443333333333333333333333222223222332222222222223344444332222344444433344444444432223466656666655543334433333333333333333322333112221111112222233455555433332333333333334443334432223566655666666543344444433444433333333333333111111111122233333456665444332222333333333433334443234566544556666543344444433444433333333333333100011111222333333445554444433223333333333333334554444565543456666543344554433343333333333333333000111222222233333344433334443333444433322222235666556655444445666544344554443333333322333333433111122333322223333333322233444444554433322222235666666655444445555544444555444333333333334334433112233443322222222222222223333345554333322222245677666655555544555544444555544333333333444444333112334443221122222211122222223344544333322222346666666655566544555544444555554433334444444333333122344433221112222111112222222234543223332222356666666655666654555444444555555444444444444333333";
@@ -992,7 +992,7 @@ function asciiDraw(t){
     const L = Math.min(smo(.05, .1, fx), 1 - smo(.58, .66, fx)) * Math.min(smo(.1, .18, fy), 1 - smo(.84, .92, fy));
     const R = Math.min(smo(.66, .72, fx), 1 - smo(.97, 1, fx)) * Math.min(smo(.12, .2, fy), 1 - smo(.9, .96, fy));
     return 1 - .7 * Math.max(L, R * .85); };
-  const cl = [aInk, aInk2, [236, 160, 92]];
+  const cl = [aInk, aInk2, [124,204,172]];
   const flush = (c2, B) => {
     for (const [k, arr] of B){
       const c = cl[k >> 6], a = ((k & 63) / 40);
